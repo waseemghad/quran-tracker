@@ -121,3 +121,69 @@ export async function addKnownPages(pages: number[]): Promise<number> {
     return toAdd.length;
   });
 }
+
+// ---- Manual editing (History, Progress) ----
+// Each edit changes or removes one stored fact. Because every schedule is
+// worked out from the facts, they all update at once after an edit.
+
+/**
+ * Records a page as memorised on a chosen date, or with no date (null) for a
+ * page known from before. Unlike recordMemorisedPages this does not answer
+ * the daily question. Returns false if the page is already recorded.
+ */
+export async function addMemorisation(page: number, date: LocalDate | null): Promise<boolean> {
+  return db.transaction('rw', db.memorisations, async () => {
+    if (await db.memorisations.where('page').equals(page).first()) return false;
+    await db.memorisations.add({ id: newId(), page, date, recordedAt: now() });
+    return true;
+  });
+}
+
+/** Changes a memorisation's page or date. Returns false if the new page is already recorded. */
+export async function changeMemorisation(
+  id: string,
+  changes: { page?: number; date?: LocalDate | null },
+): Promise<boolean> {
+  return db.transaction('rw', db.memorisations, async () => {
+    if (changes.page !== undefined) {
+      const clash = await db.memorisations.where('page').equals(changes.page).first();
+      if (clash && clash.id !== id) return false;
+    }
+    await db.memorisations.update(id, changes);
+    return true;
+  });
+}
+
+export async function deleteMemorisation(id: string): Promise<void> {
+  await db.memorisations.delete(id);
+}
+
+/** Moves a revision record to another date. */
+export async function changeRevisionDate(id: string, date: LocalDate): Promise<void> {
+  await db.revisions.update(id, { date });
+}
+
+/** Removes one page from a revision record (the whole record if it was the only page). */
+export async function deleteRevisedPage(recordId: string, page: number): Promise<void> {
+  await db.transaction('rw', db.revisions, async () => {
+    const record = await db.revisions.get(recordId);
+    if (!record) return;
+    const remaining = record.pages.filter((p) => p !== page);
+    if (remaining.length === 0) await db.revisions.delete(recordId);
+    else await db.revisions.update(recordId, { pages: remaining });
+  });
+}
+
+export async function deleteRevision(id: string): Promise<void> {
+  await db.revisions.delete(id);
+}
+
+/** Puts a page into short-term revision from `date` ("add") or takes it out from `date` ("remove"). */
+export async function addShortTermChange(page: number, date: LocalDate, type: 'add' | 'remove'): Promise<void> {
+  await db.shortTermEvents.add({ id: newId(), page, date, type, recordedAt: now() });
+}
+
+/** Undoes a manual short-term change. */
+export async function deleteShortTermChange(id: string): Promise<void> {
+  await db.shortTermEvents.delete(id);
+}

@@ -1,20 +1,36 @@
 import { useState } from 'react';
+import { BottomNav, type MainScreen } from './components/BottomNav';
+import { PageSheet } from './components/PageSheet';
+import { OpenPageContext } from './openPage';
+import { HistoryScreen } from './screens/HistoryScreen';
+import { ProgressScreen } from './screens/ProgressScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { useStoredData } from './useStoredData';
 import { useToday } from './useToday';
 
-type Screen = 'today' | 'setup';
-
 export function App() {
   const today = useToday();
   const data = useStoredData();
-  const [screen, setScreen] = useState<Screen>('today');
+  const [screen, setScreen] = useState<MainScreen>('today');
+  const [settingUp, setSettingUp] = useState(false);
+  const [openPage, setOpenPage] = useState<number | null>(null);
 
   if (!data) return <main className="screen" aria-busy="true" />;
 
-  if (screen === 'setup') {
-    return <SetupScreen today={today} data={data} onClose={() => setScreen('today')} />;
+  if (settingUp) {
+    return <SetupScreen today={today} data={data} onClose={() => setSettingUp(false)} />;
   }
-  return <TodayScreen today={today} data={data} onOpenSetup={() => setScreen('setup')} />;
+
+  return (
+    <OpenPageContext.Provider value={setOpenPage}>
+      {screen === 'today' && <TodayScreen today={today} data={data} onOpenSetup={() => setSettingUp(true)} />}
+      {screen === 'progress' && <ProgressScreen today={today} data={data} />}
+      {screen === 'history' && <HistoryScreen today={today} data={data} />}
+      <BottomNav current={screen} onChange={setScreen} />
+      {openPage !== null && (
+        <PageSheet key={openPage} page={openPage} today={today} data={data} onClose={() => setOpenPage(null)} />
+      )}
+    </OpenPageContext.Provider>
+  );
 }

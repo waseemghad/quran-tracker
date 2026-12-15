@@ -3,8 +3,8 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: phase 2.** The database, first-time setup and the Today screen
-work. Progress, History, manual editing, Portions and Settings come next.
+**Status: phase 3.** Today, first-time setup, Progress, History and manual
+editing work. The Portions screen (custom portions) and Settings come next.
 
 ## The three layers
 
@@ -39,6 +39,9 @@ facts on the device and hands them to the screens.
 | `src/logic/nextPage.ts` | The suggested next page to memorise. |
 | `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7". |
+| `src/logic/progress.ts` | Pages memorised overall and per juz. |
+| `src/logic/pageDetails.ts` | A page's status and dates (memorised, short-term end, last revised), shown the same way everywhere. |
+| `src/logic/history.ts` | What happened on each day, including what was **missed**, worked out rather than stored. |
 | `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
 | `src/db/actions.ts` | Every change the app can make, one function each: record a page, tick a revision, complete or swap a portion, add known pages. |
 | `src/db/loadAll.ts` | Reads every table at once for the screens. |
@@ -49,6 +52,12 @@ facts on the device and hands them to the screens.
 | `src/ui/useStoredData.ts` | Watches the database and re-renders whenever it changes. |
 | `src/ui/screens/TodayScreen.tsx` | The home screen: three separate sections. |
 | `src/ui/screens/SetupScreen.tsx` | Adding pages you already know, then choosing where the loop starts. |
+| `src/ui/screens/ProgressScreen.tsx` | The total, the 30 juz, and each juz's pages with their dates. |
+| `src/ui/screens/HistoryScreen.tsx` | Days, newest first, filterable by juz, 30 days at a time. |
+| `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History; also where you change its memorised date or put it back into short-term. |
+| `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
+| `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
+| `src/ui/components/BottomNav.tsx` | The tabs at the bottom. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
 | `src/ui/styles.css` | All styling, with light and dark colours at the top. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
@@ -79,6 +88,17 @@ for the most recent of these facts:
 Because these facts name the portion by its id, adding, deleting or
 reordering portions can't lose the place. Swapping back before completing
 just deletes the swap fact.
+
+**Missed days.** Nothing is stored as "missed". History looks at each past
+day: if a page was in its short-term days but has no revision that day, it
+was missed; if something was in long-term revision but no portion was
+completed, long-term was missed. Days before the first record in the app,
+and today itself, never count as missed. A swap never causes a "missed".
+
+**Editing the past.** Every edit (changing a memorised date, removing a
+revision, putting a page back into short-term) changes one stored fact.
+Because everything else is calculated, Today, Progress and History all
+update immediately. Deleting always asks first.
 
 ## What happens when you open the app
 

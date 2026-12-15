@@ -5,6 +5,9 @@ import { pagesOfJuz } from '../quran/quran';
 import { buildTodayView } from '../logic/today';
 import {
   addKnownPages,
+  addShortTermChange,
+  changeMemorisation,
+  deleteRevisedPage,
   answerNotYet,
   completeLongTermPortion,
   recordMemorisedPages,
@@ -77,5 +80,42 @@ describe('database actions', () => {
 
     await undoSwap(view.loop!.activeSwap!.id);
     expect((await todayView('2026-01-02')).loop!.portion.name).toBe('Juz 3');
+  });
+});
+
+describe('manual editing', () => {
+  it('changing a past memorisation date recalculates the page straight away', async () => {
+    await recordMemorisedPages('2026-03-12', [241]);
+    expect((await todayView('2026-03-20')).shortTerm.map((item) => item.page)).toEqual([241]);
+
+    const record = (await db.memorisations.toArray())[0];
+    await changeMemorisation(record.id, { date: '2026-02-01' });
+    const view = await todayView('2026-03-20');
+    expect(view.shortTerm).toEqual([]);
+    expect(view.loop?.portion.pages).toEqual([241]);
+  });
+
+  it('refuses to change a memorisation to a page already recorded', async () => {
+    await addKnownPages([5]);
+    await recordMemorisedPages('2026-03-12', [6]);
+    const record = (await db.memorisations.where('page').equals(6).first())!;
+    expect(await changeMemorisation(record.id, { page: 5 })).toBe(false);
+  });
+
+  it('puts an old page back into short-term and takes it out again', async () => {
+    await addKnownPages([50]);
+    await addShortTermChange(50, '2026-07-01', 'add');
+    expect((await todayView('2026-07-02')).shortTerm.map((item) => item.page)).toEqual([50]);
+    await addShortTermChange(50, '2026-07-03', 'remove');
+    expect((await todayView('2026-07-03')).shortTerm).toEqual([]);
+  });
+
+  it('removes one page from a revision, then the whole record', async () => {
+    await recordMemorisedPages('2026-03-12', [241, 242]);
+    await db.revisions.add({ id: 'r1', date: '2026-03-13', kind: 'short-term', pages: [241, 242], recordedAt: '' });
+    await deleteRevisedPage('r1', 241);
+    expect((await db.revisions.get('r1'))!.pages).toEqual([242]);
+    await deleteRevisedPage('r1', 242);
+    expect(await db.revisions.get('r1')).toBeUndefined();
   });
 });
