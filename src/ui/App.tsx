@@ -5,6 +5,7 @@ import { OpenPageContext } from './openPage';
 import { HistoryScreen } from './screens/HistoryScreen';
 import { PortionsScreen } from './screens/PortionsScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
+import { SettingsScreen } from './screens/SettingsScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { useStoredData } from './useStoredData';
@@ -29,6 +30,7 @@ export function App() {
       {screen === 'progress' && <ProgressScreen today={today} data={data} />}
       {screen === 'history' && <HistoryScreen today={today} data={data} />}
       {screen === 'portions' && <PortionsScreen today={today} data={data} />}
+      {screen === 'settings' && <SettingsScreen today={today} data={data} onOpenSetup={() => setSettingUp(true)} />}
       <BottomNav current={screen} onChange={setScreen} />
       {openPage !== null && (
         <PageSheet key={openPage} page={openPage} today={today} data={data} onClose={() => setOpenPage(null)} />

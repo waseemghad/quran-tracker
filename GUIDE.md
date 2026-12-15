@@ -3,9 +3,10 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: phase 4.** Today, first-time setup, Progress, History, manual
-editing and the Portions screen with custom portions work. Settings, backup,
-offline install and design polish come next.
+**Status: phase 5 (complete).** Everything in `PROMPT.md` is built: Today,
+first-time setup, Progress, History, manual editing, Portions, Settings,
+backup, offline install. `HOSTING.md` explains how to put it online and
+install it on your phone.
 
 ## The three layers
 
@@ -63,6 +64,13 @@ facts on the device and hands them to the screens.
 | `src/ui/screens/PortionEditor.tsx` | Creating or editing a custom portion, with what it takes from the juz portions and which pages are still waiting. |
 | `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
 | `src/ui/components/PortionSurahs.tsx` | A portion's surahs, shortened when there are many. |
+| `src/ui/screens/SettingsScreen.tsx` | Direction, short-term length, adding known pages, and backup. |
+| `src/db/backup.ts` | Backup files: create, check every record, restore. Has its own version number. |
+| `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
+| `public/` | App icons (drawn by `scripts/make-icons.py`). |
+| `vite.config.ts` | Build settings, including the offline/install setup (service worker and manifest). |
+| `CLAUDE.md` | Short notes for future AI-assisted sessions: commands, structure, rules. |
+| `HOSTING.md` | Free hosting and installing on your phone. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
 | `src/ui/styles.css` | All styling, with light and dark colours at the top. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
@@ -95,6 +103,17 @@ just before the first portion that starts after it in the Quran.
 **Reordering.** The saved order lists every portion id, including empty juz
 that are hidden. Moving a portion takes it out of that list and puts it
 just before (or after) the neighbour you can see, so nothing else moves.
+
+**Backups.** A backup file holds every table plus `backupVersion`. On
+import, `parseBackup` checks the file is ours, is not from a newer version,
+and that every record looks right (valid pages, dates and kinds) before
+anything is replaced, so a wrong file can't damage your data. A newer app can
+still read older backups: `upgradeBackup` is where conversions go.
+
+**Offline.** `vite-plugin-pwa` writes a service worker when you build. It
+keeps a copy of every file on the device, so the app opens without a
+connection, and quietly fetches new files when a new version is deployed.
+Your data is in IndexedDB, which the service worker never touches.
 
 **The loop's place.** The app never stores "you are on portion 5". It looks
 for the most recent of these facts:
