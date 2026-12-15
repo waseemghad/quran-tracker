@@ -65,6 +65,7 @@ facts on the device and hands them to the screens.
 | `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
 | `src/ui/components/PortionSurahs.tsx` | A portion's surahs, shortened when there are many. |
 | `src/ui/screens/SettingsScreen.tsx` | Direction, short-term length, adding known pages, and backup. |
+| `src/ui/theme.ts` | Applies light, dark or the device's setting (Settings → Appearance). |
 | `src/db/backup.ts` | Backup files: create, check every record, restore. Has its own version number. |
 | `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
 | `public/` | App icons (drawn by `scripts/make-icons.py`). |

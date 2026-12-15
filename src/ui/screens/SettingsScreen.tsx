@@ -3,9 +3,15 @@ import { backupFileName, BackupError, createBackup, parseBackup, restoreBackup }
 import type { StoredData } from '../../db/loadAll';
 import { updateSettings } from '../../db/settings';
 import type { LocalDate } from '../../logic/dates';
-import type { MemorisingDirection } from '../../logic/types';
+import type { MemorisingDirection, Theme } from '../../logic/types';
 import { TOTAL_PAGES } from '../../quran/quran';
 import { displayDate } from '../displayDate';
+
+const THEMES: { value: Theme; label: string }[] = [
+  { value: 'system', label: 'Match this device' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
 
 const MIN_SHORT_TERM_DAYS = 1;
 const MAX_SHORT_TERM_DAYS = 60;
@@ -54,6 +60,23 @@ export function SettingsScreen({ today, data, onOpenSetup }: Props) {
       <header className="screen-header">
         <h1>Settings</h1>
       </header>
+
+      <section className="card">
+        <h2>Appearance</h2>
+        <fieldset className="choice">
+          <legend className="visually-hidden">Colours</legend>
+          {THEMES.map((option) => (
+            <label key={option.value}>
+              <input
+                type="radio"
+                checked={settings.theme === option.value}
+                onChange={() => updateSettings({ theme: option.value })}
+              />
+              {option.label}
+            </label>
+          ))}
+        </fieldset>
+      </section>
 
       <section className="card">
         <h2>Memorising direction</h2>

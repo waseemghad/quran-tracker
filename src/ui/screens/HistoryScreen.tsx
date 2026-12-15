@@ -4,7 +4,6 @@ import type { LocalDate } from '../../logic/dates';
 import { describePages } from '../../logic/format';
 import { buildHistory, historyWindowStart, trackingStartDate, type HistoryDay } from '../../logic/history';
 import { TOTAL_JUZ } from '../../quran/quran';
-import { DateInput } from '../components/DateInput';
 import { DayEditor } from '../components/DayEditor';
 import { PageChips } from '../components/PageChips';
 import { displayDate } from '../displayDate';
@@ -17,7 +16,8 @@ interface Props {
 export function HistoryScreen({ today, data }: Props) {
   const [juzFilter, setJuzFilter] = useState<number | null>(null);
   const [windows, setWindows] = useState(1);
-  const [dateToEdit, setDateToEdit] = useState<LocalDate>(today);
+  // A date chosen in "Find a date": show just that day. Empty shows every day.
+  const [foundDate, setFoundDate] = useState<LocalDate | ''>('');
   const [editing, setEditing] = useState<LocalDate | null>(null);
 
   const trackingStart = trackingStartDate(
@@ -25,16 +25,16 @@ export function HistoryScreen({ today, data }: Props) {
     data.dailyAnswers.map((answer) => answer.date),
     today,
   );
-  const firstDate = historyWindowStart(today, windows);
+  const firstDate = foundDate || historyWindowStart(today, windows);
   const days = buildHistory(data.facts, {
     firstDate,
-    lastDate: today,
+    lastDate: foundDate || today,
     today,
     trackingStart,
     shortTermDays: data.settings.shortTermDays,
     juzFilter,
   });
-  const hasEarlier = firstDate > trackingStart;
+  const hasEarlier = !foundDate && firstDate > trackingStart;
 
   return (
     <main className="screen">
@@ -58,16 +58,34 @@ export function HistoryScreen({ today, data }: Props) {
               ))}
             </select>
           </label>
-        </div>
-        <div className="form-row">
-          <DateInput label="Edit any date" value={dateToEdit} onChange={setDateToEdit} />
-          <button className="secondary" onClick={() => setEditing(dateToEdit)}>
-            Edit this date
-          </button>
+          <label>
+            <span className="label">Find a date</span>
+            <input
+              type="date"
+              value={foundDate}
+              max={today}
+              onChange={(event) => setFoundDate(event.target.value)}
+            />
+          </label>
+          {foundDate && (
+            <button className="secondary" onClick={() => setFoundDate('')}>
+              Show all days
+            </button>
+          )}
         </div>
       </section>
 
-      {days.length === 0 && <p className="muted">Nothing recorded in this period.</p>}
+      {days.length === 0 &&
+        (foundDate ? (
+          <section className="card">
+            <p className="muted">Nothing recorded on {displayDate(foundDate)}.</p>
+            <button className="secondary" onClick={() => setEditing(foundDate)}>
+              Add something to this date
+            </button>
+          </section>
+        ) : (
+          <p className="muted">Nothing recorded in this period.</p>
+        ))}
       {days.map((day) => (
         <HistoryDayCard key={day.date} day={day} onEdit={() => setEditing(day.date)} />
       ))}

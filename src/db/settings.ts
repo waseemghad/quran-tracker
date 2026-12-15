@@ -1,4 +1,4 @@
-import { DEFAULT_MEMORISING_DIRECTION, DEFAULT_SHORT_TERM_DAYS } from '../config';
+import { DEFAULT_MEMORISING_DIRECTION, DEFAULT_SHORT_TERM_DAYS, DEFAULT_THEME } from '../config';
 import { defaultPortionOrder } from '../logic/portions';
 import type { Settings } from '../logic/types';
 import { db } from './database';
@@ -9,6 +9,7 @@ export function defaultSettings(): Settings {
     nextPageOverride: null,
     shortTermDays: DEFAULT_SHORT_TERM_DAYS,
     portionOrder: defaultPortionOrder(),
+    theme: DEFAULT_THEME,
   };
 }
 

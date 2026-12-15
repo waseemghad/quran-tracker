@@ -79,6 +79,9 @@ export interface LoopStart {
 
 export type MemorisingDirection = 'forwards' | 'backwards';
 
+/** "system" follows the device's light or dark mode. */
+export type Theme = 'system' | 'light' | 'dark';
+
 export interface Settings {
   direction: MemorisingDirection;
   /** A page I chose to memorise next instead of the suggested one. */
@@ -86,6 +89,7 @@ export interface Settings {
   shortTermDays: number;
   /** Ids of every portion (juz and custom) in loop order. */
   portionOrder: string[];
+  theme: Theme;
 }
 
 /** All stored facts together, as the scheduling functions receive them. */

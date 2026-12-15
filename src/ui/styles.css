@@ -13,19 +13,22 @@
 /* Calm, uncluttered, phone first. Colours follow the device's light or dark mode. */
 
 :root {
-  --background: #f6f4ef;
-  --card: #ffffff;
-  --text: #1f2722;
-  --muted: #5d6a62;
-  --border: #e2ddd2;
-  --accent: #2f6f5e;
-  --accent-text: #ffffff;
-  --accent-soft: #e3efe9;
-  --warning: #8a5a00;
-  --danger: #a4372c;
-  --short-term: #c9a24a;
-  --memorising-card: #fbf3dc;
-  --memorising-text: #7a5600;
+  /* Each colour is light-dark(light value, dark value). Which one is used
+     follows color-scheme below: the device's setting, unless Settings →
+     Appearance chooses light or dark (see data-theme). */
+  --background: light-dark(#f6f4ef, #121614);
+  --card: light-dark(#ffffff, #1b211e);
+  --text: light-dark(#1f2722, #e8ede9);
+  --muted: light-dark(#5d6a62, #a3b0a8);
+  --border: light-dark(#e2ddd2, #2d3631);
+  --accent: light-dark(#2f6f5e, #7cc4ab);
+  --accent-text: light-dark(#ffffff, #0e1a15);
+  --accent-soft: light-dark(#e3efe9, #22332c);
+  --warning: light-dark(#8a5a00, #f0c36b);
+  --danger: light-dark(#a4372c, #f08b7f);
+  --short-term: light-dark(#c9a24a, #d9b45e);
+  --memorising-card: light-dark(#fbf3dc, #2a2517);
+  --memorising-text: light-dark(#7a5600, #f0cf72);
   --radius: 14px;
   --tap: 48px;
 
@@ -37,22 +40,12 @@
   background: var(--background);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #121614;
-    --card: #1b211e;
-    --text: #e8ede9;
-    --muted: #a3b0a8;
-    --border: #2d3631;
-    --accent: #7cc4ab;
-    --accent-text: #0e1a15;
-    --accent-soft: #22332c;
-    --warning: #f0c36b;
-    --danger: #f08b7f;
-    --short-term: #d9b45e;
-    --memorising-card: #2a2517;
-    --memorising-text: #f0cf72;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 * {
@@ -135,7 +128,9 @@ h3 {
 .arabic {
   font-family: 'Amiri', serif;
   font-size: 1.2em;
-  line-height: 1.3;
+  /* Amiri's marks reach well above and below the letters, so lines that
+     hold Arabic need extra height to avoid looking crammed. */
+  line-height: 2.1;
   unicode-bidi: isolate;
 }
 
@@ -762,4 +757,12 @@ input.wide {
   h1 {
     font-size: 1.75rem;
   }
+}
+
+/* Lines that list surah names get a little space above them too. */
+.page-details .small,
+.portion-summary .small,
+.portion-main .small,
+.tick-text .small {
+  margin-top: 2px;
 }

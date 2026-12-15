@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BottomNav, type MainScreen } from './components/BottomNav';
 import { PageSheet } from './components/PageSheet';
 import { OpenPageContext } from './openPage';
@@ -9,6 +9,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { TodayScreen } from './screens/TodayScreen';
 import { useStoredData } from './useStoredData';
+import { applyTheme } from './theme';
 import { useToday } from './useToday';
 
 export function App() {
@@ -17,6 +18,11 @@ export function App() {
   const [screen, setScreen] = useState<MainScreen>('today');
   const [settingUp, setSettingUp] = useState(false);
   const [openPage, setOpenPage] = useState<number | null>(null);
+  const theme = data?.settings.theme;
+
+  useEffect(() => {
+    if (theme) applyTheme(theme);
+  }, [theme]);
 
   if (!data) return <main className="screen" aria-busy="true" />;
 

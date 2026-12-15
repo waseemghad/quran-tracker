@@ -122,7 +122,8 @@ const RECORD_CHECKS: Record<keyof BackupData, Check> = {
   loopStarts: (r) =>
     isString(r.id) && isLocalDate(r.date) && isString(r.portionId) && isPageList(r.pages) && (r.reason === 'setup' || r.reason === 'swap'),
   dailyAnswers: (r) => isLocalDate(r.date) && (r.answer === 'yes' || r.answer === 'not-yet'),
-  settings: (r) => r.id === 'settings',
+  // Older backups may not have a theme yet; the default fills it in.
+  settings: (r) => r.id === 'settings' && (r.theme === undefined || ['system', 'light', 'dark'].includes(r.theme as string)),
 };
 
 function checkData(data: unknown): asserts data is BackupData {
