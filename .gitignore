@@ -20,3 +20,6 @@ quran-tracker-backup*.json
 
 # Local Claude settings
 .claude/settings.local.json
+
+# Personal backup folder
+MY_BACKUPS/
