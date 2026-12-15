@@ -766,3 +766,10 @@ input.wide {
 .tick-text .small {
   margin-top: 2px;
 }
+
+/* Pages added without dates: their empty values stay quiet. */
+.nothing-recorded dd,
+dd.not-recorded {
+  color: var(--muted);
+  opacity: 0.7;
+}

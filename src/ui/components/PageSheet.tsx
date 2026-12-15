@@ -54,16 +54,19 @@ export function statusLabel(details: PageDetails): string {
 export function PageDates({ details }: { details: PageDetails }) {
   const memorised = details.memorisation;
   const neverHadShortTerm = memorised && details.shortTermEnd === null;
+  // A page added without a date and never revised has nothing recorded at
+  // all, so its whole row is greyed and the pages with real dates stand out.
+  const nothingRecorded = memorised?.date === null && !details.lastRevised;
   return (
-    <dl className="dates">
+    <dl className={nothingRecorded ? 'dates nothing-recorded' : 'dates'}>
       <dt>Status</dt>
       <dd>{statusLabel(details)}</dd>
       <dt>Memorised</dt>
-      <dd>{!memorised ? '—' : memorised.date ? shortDate(memorised.date) : 'Not recorded'}</dd>
+      <DateValue text={!memorised ? '—' : memorised.date ? shortDate(memorised.date) : NOT_RECORDED} />
       <dt>{details.shortTermEndIsFuture ? 'Short-term ends' : 'Short-term ended'}</dt>
-      <dd>{details.shortTermEnd ? shortDate(details.shortTermEnd) : neverHadShortTerm ? 'Not recorded' : '—'}</dd>
+      <DateValue text={details.shortTermEnd ? shortDate(details.shortTermEnd) : neverHadShortTerm ? NOT_RECORDED : '—'} />
       <dt>Last revised</dt>
-      <dd>{details.lastRevised ? shortDate(details.lastRevised) : lastRevisedFallback(details)}</dd>
+      <DateValue text={details.lastRevised ? shortDate(details.lastRevised) : lastRevisedFallback(details)} />
     </dl>
   );
 }
@@ -72,7 +75,7 @@ export function PageDates({ details }: { details: PageDetails }) {
 // a dated page that has simply not been revised yet says "not yet".
 function lastRevisedFallback(details: PageDetails): string {
   if (!details.memorisation) return '—';
-  return details.memorisation.date === null ? 'Not recorded' : 'Not yet';
+  return details.memorisation.date === null ? NOT_RECORDED : 'Not yet';
 }
 
 function MemorisationEditor({ details, today }: { details: PageDetails; today: LocalDate }) {
@@ -165,4 +168,11 @@ function ShortTermEditor({
       )}
     </div>
   );
+}
+
+const NOT_RECORDED = 'Not recorded';
+
+/** A date row's value; "Not recorded" is greyed so the real dates stand out. */
+function DateValue({ text }: { text: string }) {
+  return <dd className={text === NOT_RECORDED ? 'not-recorded' : undefined}>{text}</dd>;
 }
