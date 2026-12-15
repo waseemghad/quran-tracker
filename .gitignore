@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+
+# Exported backups contain personal data
+*.backup.json
+quran-tracker-backup*.json
+
+# Editor / OS noise
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude settings
+.claude/settings.local.json

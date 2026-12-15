@@ -1,0 +1,83 @@
+# Guide to the code
+
+This explains, in plain English, how the app is put together. It is updated
+at the end of every phase.
+
+**Status: phase 1.** There is no real UI yet: only the Quran data and the
+scheduling logic, with tests.
+
+## The three layers
+
+The code is split into three layers that only talk in one direction:
+
+1. **Quran data** (`src/quran/`): the fixed structure of the Quran: which
+   juz and surahs are on each page. It never changes while the app runs.
+2. **Scheduling logic** (`src/logic/`): pure functions. You give them the
+   stored facts and a date; they tell you what is due. They never read the
+   clock, the database or the screen, which is what makes them easy to test.
+3. **UI** (from phase 2): React screens that load the facts, call the logic
+   with today's date, and show the result.
+
+## Folders and main files
+
+| Path | What it does |
+|---|---|
+| `PROMPT.md` | The full specification of the app. |
+| `scripts/build-quran-data.ts` | Run once with `npm run build-quran-data`. Fetches `/meta` from the Al Quran Cloud API and writes `src/quran/quran-data.json`. The app itself never calls the API. |
+| `src/quran/quran-data.json` | Generated, committed. For each page: its juz, its surahs and its first and last ayah. For each surah and juz: its pages. |
+| `src/quran/quran.ts` | The only way the rest of the code reads that JSON: `getPage`, `juzOfPage`, `pagesOfSurah`, `pagesOfJuz` and so on. |
+| `src/config.ts` | Rules that may change, such as the 14 days. Change them here only. |
+| `src/logic/dates.ts` | Dates as plain `YYYY-MM-DD` strings, plus `addDays` and `daysBetween`. |
+| `src/logic/types.ts` | The **facts** the app stores. Read this first to understand the data. |
+| `src/logic/pageStatus.ts` | Is a page not memorised, short-term or long-term on a given date? |
+| `src/logic/shortTerm.ts` | Which pages are due for short-term revision on a date, and the "Start from page 241, up to page 242" line. |
+| `src/logic/portions.ts` | Splits long-term pages into portions: one per juz, minus pages taken by custom portions. |
+| `src/logic/loop.ts` | Which portion is due today, its place ("5 of 17") and what comes next. |
+| `src/logic/nextPage.ts` | The suggested next page to memorise. |
+| `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
+
+## Key ideas
+
+**Facts, not conclusions.** The app stores only what happened: "page 241
+memorised on 12 March", "juz 4 revised on 3 April", "loop swapped to juz 28
+on 4 April". It never stores "page 241 is long-term". That is worked out each
+time from the facts and today's date, so fixing a wrong date in the past
+automatically fixes everything that depends on it.
+
+**Short-term periods.** A page memorised on day D is revised on days D+1 to
+D+14 (`shortTermPeriodsOf` in `pageStatus.ts`). A manual "add" starts a new
+period on its own date; a manual "remove" cuts short any period running on
+that date. When no period is running, a memorised page is long-term.
+
+**Portions.** Each juz is a default portion holding only its long-term pages.
+A custom portion is saved as a *selection* (some juz, surahs and pages), not
+a fixed list, so pages that later become long-term join it automatically.
+Any page a custom portion holds is removed from the juz portions.
+
+**The loop's place.** The app never stores "you are on portion 5". It looks
+for the most recent of these facts:
+- a completed portion: the loop is at the **next** portion;
+- a starting portion chosen in setup, or a **swap**: the loop is **at** that portion.
+
+Because these facts name the portion by its id, adding, deleting or
+reordering portions can't lose the place. Swapping back before completing
+just deletes the swap fact.
+
+## What happens when you open the app
+
+*(Written in phase 2, with the Today screen.)*
+
+## What happens when you tick off a revision
+
+*(Written in phase 2.)*
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies (once). |
+| `npm test` | Run all tests once. |
+| `npm run test:watch` | Re-run tests as you edit. |
+| `npm run typecheck` | Check the TypeScript types. |
+| `npm run dev` | Start the app locally (just a placeholder in phase 1). |
+| `npm run build-quran-data` | Rebuild the Quran data file from the API. |
