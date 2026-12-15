@@ -12,6 +12,8 @@
   --warning: #8a5a00;
   --danger: #a4372c;
   --short-term: #c9a24a;
+  --memorising-card: #fbf3dc;
+  --memorising-text: #7a5600;
   --radius: 14px;
   --tap: 48px;
 
@@ -36,6 +38,8 @@
     --warning: #f0c36b;
     --danger: #f08b7f;
     --short-term: #d9b45e;
+    --memorising-card: #2a2517;
+    --memorising-text: #f0cf72;
   }
 }
 
@@ -681,4 +685,21 @@ input.wide {
 /* The portion editor sits above the bottom tabs, so its footer stops above them. */
 .sticky-footer.portion-footer {
   bottom: calc(61px + env(safe-area-inset-bottom));
+}
+
+/* The portion holding the next page to memorise. */
+.portion-item.memorising {
+  background: var(--memorising-card);
+  color: var(--memorising-text);
+}
+
+.portion-item.memorising .muted {
+  color: var(--memorising-text);
+  opacity: 0.85;
+}
+
+.badge.memorising-badge {
+  background: transparent;
+  color: var(--memorising-text);
+  border: 1px solid var(--memorising-text);
 }

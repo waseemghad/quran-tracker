@@ -164,3 +164,13 @@ export function suggestPortionName(selection: PortionSelection): string {
   if (selection.pages.length > 0) parts.push(describePages(selection.pages));
   return parts.join(' + ') || 'Custom portion';
 }
+
+/**
+ * The portion you are memorising into: the one that holds the next page to
+ * memorise. Worked out each time from the next page, never stored, so it
+ * follows along by itself as you memorise, change direction or edit portions.
+ */
+export function portionBeingMemorised(portions: Portion[], nextPage: number | null): Portion | null {
+  if (nextPage === null) return null;
+  return portions.find((portion) => portion.claimedPages.includes(nextPage)) ?? null;
+}

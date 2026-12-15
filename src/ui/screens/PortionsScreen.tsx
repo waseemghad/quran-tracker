@@ -4,7 +4,8 @@ import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
 import { describePages } from '../../logic/format';
 import { longTermPagesOn } from '../../logic/pageStatus';
-import { buildAllPortions, type Portion } from '../../logic/portions';
+import { nextPageToMemorise } from '../../logic/nextPage';
+import { buildAllPortions, portionBeingMemorised, type Portion } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
 import { PortionSurahs } from '../components/PortionSurahs';
 import { PortionEditor } from './PortionEditor';
@@ -23,8 +24,12 @@ export function PortionsScreen({ today, data }: Props) {
   const longTermPages = longTermPagesOn(today, facts, settings.shortTermDays);
   const allPortions = buildAllPortions(longTermPages, facts.customPortions, settings.portionOrder);
   const loop = buildTodayView(today, facts, settings, answeredOn(today, data)).loop;
-  // Juz portions with nothing memorised are left out; custom portions always show.
-  const shown = allPortions.filter((portion) => portion.kind === 'custom' || portion.pages.length > 0);
+  const memorising = portionBeingMemorised(allPortions, nextPageToMemorise(facts, settings));
+  // Juz portions with nothing in long-term revision are left out, unless you
+  // are memorising into them; custom portions always show.
+  const shown = allPortions.filter(
+    (portion) => portion.kind === 'custom' || portion.pages.length > 0 || portion === memorising,
+  );
   const loopIds = allPortions.filter((portion) => portion.pages.length > 0).map((portion) => portion.id);
 
   if (editing !== null) {
@@ -79,13 +84,16 @@ export function PortionsScreen({ today, data }: Props) {
         {shown.map((portion, index) => {
           const position = loopIds.indexOf(portion.id) + 1;
           const isToday = loop?.portion.id === portion.id;
+          const isMemorising = portion === memorising;
+          const classes = ['card', 'portion-item', isToday && 'today', isMemorising && 'memorising'];
           return (
-            <li key={portion.id} className={isToday ? 'card portion-item today' : 'card portion-item'}>
+            <li key={portion.id} className={classes.filter(Boolean).join(' ')}>
               <div className="portion-main">
                 <div className="portion-heading">
                   <span className="portion-position">{position > 0 ? position : '–'}</span>
                   <span className="page-title">{portion.name}</span>
                   {isToday && <span className="badge">{loop?.doneToday ? 'Done today' : 'Today'}</span>}
+                  {isMemorising && <span className="badge memorising-badge">Memorising</span>}
                 </div>
                 <div>{portion.pages.length > 0 ? describePages(portion.pages) : 'Nothing to revise yet'}</div>
                 {portion.surahs.length > 0 && (

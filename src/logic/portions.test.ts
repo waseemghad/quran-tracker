@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pagesOfJuz } from '../quran/quran';
-import { buildAllPortions, buildLoopPortions, defaultPortionOrder, pagesTakenByOtherPortions, suggestPortionName } from './portions';
+import { buildAllPortions, buildLoopPortions, defaultPortionOrder, pagesTakenByOtherPortions, portionBeingMemorised, suggestPortionName } from './portions';
 import { customPortion, range } from './testHelpers';
 
 const pagesOfJuzRange = (first: number, last: number) => range(first, last).flatMap((juz) => pagesOfJuz(juz));
@@ -70,5 +70,13 @@ describe('long-term portions', () => {
   it('suggests a name from the selection', () => {
     expect(suggestPortionName({ juzs: [], surahs: [36, 37], pages: [] })).toBe('Yaseen and As-Saaffaat');
     expect(suggestPortionName({ juzs: [29, 30], surahs: [], pages: [1, 2] })).toBe('Juz 29, 30 + Pages 1–2');
+  });
+
+  it('finds the portion holding the next page to memorise', () => {
+    const yasin = customPortion('Yasin', { surahs: [36] });
+    const portions = buildAllPortions([...pagesOfJuz(13).slice(0, 4), 440], [yasin], defaultPortionOrder());
+    expect(portionBeingMemorised(portions, 246)?.id).toBe('juz-13');
+    expect(portionBeingMemorised(portions, 441)?.id).toBe(yasin.id);
+    expect(portionBeingMemorised(portions, null)).toBeNull();
   });
 });
