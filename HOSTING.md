@@ -1,5 +1,8 @@
 # Putting the app online (free) and installing it on your phone
 
+**Live at https://quran-tracker-8xd.pages.dev** (Cloudflare Pages, connected to
+GitHub: every push to `main` deploys automatically).
+
 The app is a set of static files (`npm run build` puts them in `dist/`). Any
 static host works. Your data never goes to the host: it stays on each device.
 
