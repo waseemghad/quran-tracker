@@ -3,8 +3,8 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: phase 1.** There is no real UI yet: only the Quran data and the
-scheduling logic, with tests.
+**Status: phase 2.** The database, first-time setup and the Today screen
+work. Progress, History, manual editing, Portions and Settings come next.
 
 ## The three layers
 
@@ -15,8 +15,11 @@ The code is split into three layers that only talk in one direction:
 2. **Scheduling logic** (`src/logic/`): pure functions. You give them the
    stored facts and a date; they tell you what is due. They never read the
    clock, the database or the screen, which is what makes them easy to test.
-3. **UI** (from phase 2): React screens that load the facts, call the logic
+3. **UI** (`src/ui/`): React screens that load the facts, call the logic
    with today's date, and show the result.
+
+Between the logic and the UI sits the **database** (`src/db/`): it saves
+facts on the device and hands them to the screens.
 
 ## Folders and main files
 
@@ -34,6 +37,20 @@ The code is split into three layers that only talk in one direction:
 | `src/logic/portions.ts` | Splits long-term pages into portions: one per juz, minus pages taken by custom portions. |
 | `src/logic/loop.ts` | Which portion is due today, its place ("5 of 17") and what comes next. |
 | `src/logic/nextPage.ts` | The suggested next page to memorise. |
+| `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
+| `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7". |
+| `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
+| `src/db/actions.ts` | Every change the app can make, one function each: record a page, tick a revision, complete or swap a portion, add known pages. |
+| `src/db/loadAll.ts` | Reads every table at once for the screens. |
+| `src/db/settings.ts` | Settings with their defaults. |
+| `src/main.tsx` | Starts React. |
+| `src/ui/App.tsx` | Chooses which screen to show. |
+| `src/ui/useToday.ts` | Today's date, which moves on by itself after midnight. |
+| `src/ui/useStoredData.ts` | Watches the database and re-renders whenever it changes. |
+| `src/ui/screens/TodayScreen.tsx` | The home screen: three separate sections. |
+| `src/ui/screens/SetupScreen.tsx` | Adding pages you already know, then choosing where the loop starts. |
+| `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
+| `src/ui/styles.css` | All styling, with light and dark colours at the top. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
 
 ## Key ideas
@@ -65,11 +82,37 @@ just deletes the swap fact.
 
 ## What happens when you open the app
 
-*(Written in phase 2, with the Today screen.)*
+1. `main.tsx` starts React and shows `App`.
+2. `useToday` reads today's date from the device clock, as `YYYY-MM-DD`.
+   It checks again every 30 seconds and whenever the app comes back into
+   view, so the day changes at midnight without a reload.
+3. `useStoredData` reads every table (`loadAll`) and keeps watching them.
+   The first time, Dexie creates the database (or upgrades it if the app has
+   a newer schema version).
+4. `TodayScreen` calls `buildTodayView(today, facts, settings, …)`, which
+   uses the logic layer to work out:
+   - whether to ask "Have you memorised a new page today?" (only if there is
+     no answer saved for today);
+   - the next page to memorise;
+   - the short-term pages due today, oldest first;
+   - today's long-term portion, its place in the loop and the next one.
+5. The three sections show those results.
 
 ## What happens when you tick off a revision
 
-*(Written in phase 2.)*
+**A short-term page:** ticking the box calls `setShortTermRevised(today, page, true)`,
+which saves one fact: "page 241 revised short-term on this date". Dexie tells
+`useStoredData` the table changed, everything is re-read, `buildTodayView`
+runs again and the page now shows as ticked. Unticking deletes that fact.
+
+**The long-term portion:** "Mark complete" calls `completeLongTermPortion`,
+which saves "juz 4 (these pages) completed on this date, moving the loop".
+The loop logic now finds this completion as its most recent fact, so today
+shows the portion as done and tomorrow shows the next one.
+
+**A swap:** "Swap today's portion" saves "from today the loop is at juz 28".
+That becomes the most recent fact, so juz 28 is due and the loop carries on
+after it. "Swap back" deletes that fact, so the loop is where it was.
 
 ## Commands
 
@@ -79,5 +122,5 @@ just deletes the swap fact.
 | `npm test` | Run all tests once. |
 | `npm run test:watch` | Re-run tests as you edit. |
 | `npm run typecheck` | Check the TypeScript types. |
-| `npm run dev` | Start the app locally (just a placeholder in phase 1). |
+| `npm run dev` | Start the app locally at http://localhost:5173. |
 | `npm run build-quran-data` | Rebuild the Quran data file from the API. |

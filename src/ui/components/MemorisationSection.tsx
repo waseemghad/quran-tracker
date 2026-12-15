@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import { answerNotYet } from '../../db/actions';
+import { updateSettings } from '../../db/settings';
+import { describePages } from '../../logic/format';
+import type { TodayView } from '../../logic/today';
+import type { MemorisingDirection, Settings } from '../../logic/types';
+import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
+import { PageDetails } from './PageDetails';
+import { RecordPagesForm } from './RecordPagesForm';
+
+interface Props {
+  view: TodayView;
+  settings: Settings;
+}
+
+export function MemorisationSection({ view, settings }: Props) {
+  const [recording, setRecording] = useState(false);
+  const [changingNextPage, setChangingNextPage] = useState(false);
+  const step = settings.direction === 'forwards' ? 1 : -1;
+
+  return (
+    <section className="card">
+      <h2>Memorisation</h2>
+
+      {view.askDailyQuestion && !recording && (
+        <div className="question">
+          <p className="question-text">Have you memorised a new page today?</p>
+          <div className="buttons">
+            <button className="primary" onClick={() => setRecording(true)}>
+              Yes
+            </button>
+            <button className="secondary" onClick={() => answerNotYet(view.date)}>
+              Not yet
+            </button>
+          </div>
+        </div>
+      )}
+
+      {recording ? (
+        <RecordPagesForm
+          date={view.date}
+          suggestedPage={view.nextPage}
+          step={step}
+          onDone={() => setRecording(false)}
+          onCancel={() => setRecording(false)}
+        />
+      ) : (
+        <>
+          {view.memorisedToday.length > 0 && (
+            <p className="done-note">
+              Memorised today: {describePages(view.memorisedToday).toLowerCase()}. Revision starts tomorrow.
+            </p>
+          )}
+
+          <h3>Page to memorise next</h3>
+          {view.nextPage === null ? (
+            <p>Every page is memorised.</p>
+          ) : (
+            <PageDetails page={view.nextPage} />
+          )}
+
+          {changingNextPage ? (
+            <NextPageForm settings={settings} suggested={view.nextPage} onDone={() => setChangingNextPage(false)} />
+          ) : (
+            <div className="buttons">
+              {!view.askDailyQuestion && (
+                <button className="secondary" onClick={() => setRecording(true)}>
+                  Record a page memorised today
+                </button>
+              )}
+              <button className="link" onClick={() => setChangingNextPage(true)}>
+                Change next page
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function NextPageForm({
+  settings,
+  suggested,
+  onDone,
+}: {
+  settings: Settings;
+  suggested: number | null;
+  onDone: () => void;
+}) {
+  const [page, setPage] = useState(String(suggested ?? 1));
+  const [direction, setDirection] = useState<MemorisingDirection>(settings.direction);
+  const valid = isValidPage(Number(page));
+
+  async function save() {
+    await updateSettings({ nextPageOverride: Number(page), direction });
+    onDone();
+  }
+
+  async function useSuggestion() {
+    await updateSettings({ nextPageOverride: null, direction });
+    onDone();
+  }
+
+  return (
+    <div className="form">
+      <label>
+        <span className="label">Next page</span>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={TOTAL_PAGES}
+          value={page}
+          onChange={(event) => setPage(event.target.value)}
+        />
+      </label>
+      <fieldset className="choice">
+        <legend className="label">Direction</legend>
+        <label>
+          <input type="radio" checked={direction === 'forwards'} onChange={() => setDirection('forwards')} />
+          Forwards (towards page {TOTAL_PAGES})
+        </label>
+        <label>
+          <input type="radio" checked={direction === 'backwards'} onChange={() => setDirection('backwards')} />
+          Backwards (towards page 1)
+        </label>
+      </fieldset>
+      <div className="buttons">
+        <button className="primary" disabled={!valid} onClick={save}>
+          Save
+        </button>
+        {settings.nextPageOverride !== null && (
+          <button className="secondary" onClick={useSuggestion}>
+            Use the suggested page
+          </button>
+        )}
+        <button className="secondary" onClick={onDone}>
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
