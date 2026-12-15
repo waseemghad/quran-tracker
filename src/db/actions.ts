@@ -4,7 +4,9 @@
 
 import type { LocalDate } from '../logic/dates';
 import type { Portion } from '../logic/portions';
+import type { PortionSelection } from '../logic/types';
 import { db } from './database';
+import { loadSettings, updateSettings } from './settings';
 
 function newId(): string {
   return crypto.randomUUID();
@@ -186,4 +188,31 @@ export async function addShortTermChange(page: number, date: LocalDate, type: 'a
 /** Undoes a manual short-term change. */
 export async function deleteShortTermChange(id: string): Promise<void> {
   await db.shortTermEvents.delete(id);
+}
+
+// ---- Portions ----
+
+/** Creates a custom portion. It lands in the loop where its first page falls. */
+export async function createCustomPortion(name: string, selection: PortionSelection): Promise<string> {
+  const id = newId();
+  await db.customPortions.add({ id, name, selection });
+  return id;
+}
+
+export async function updateCustomPortion(id: string, name: string, selection: PortionSelection): Promise<void> {
+  await db.customPortions.update(id, { name, selection });
+}
+
+/** Deletes a custom portion; its pages go back to their juz portions automatically. */
+export async function deleteCustomPortion(id: string): Promise<void> {
+  await db.transaction('rw', db.customPortions, db.settings, async () => {
+    await db.customPortions.delete(id);
+    const settings = await loadSettings();
+    await updateSettings({ portionOrder: settings.portionOrder.filter((portionId) => portionId !== id) });
+  });
+}
+
+/** Saves a new loop order (every portion id, in order). The place in the loop is unaffected. */
+export async function savePortionOrder(portionIds: string[]): Promise<void> {
+  await updateSettings({ portionOrder: portionIds });
 }

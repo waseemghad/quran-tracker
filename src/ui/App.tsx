@@ -3,6 +3,7 @@ import { BottomNav, type MainScreen } from './components/BottomNav';
 import { PageSheet } from './components/PageSheet';
 import { OpenPageContext } from './openPage';
 import { HistoryScreen } from './screens/HistoryScreen';
+import { PortionsScreen } from './screens/PortionsScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { TodayScreen } from './screens/TodayScreen';
@@ -27,6 +28,7 @@ export function App() {
       {screen === 'today' && <TodayScreen today={today} data={data} onOpenSetup={() => setSettingUp(true)} />}
       {screen === 'progress' && <ProgressScreen today={today} data={data} />}
       {screen === 'history' && <HistoryScreen today={today} data={data} />}
+      {screen === 'portions' && <PortionsScreen today={today} data={data} />}
       <BottomNav current={screen} onChange={setScreen} />
       {openPage !== null && (
         <PageSheet key={openPage} page={openPage} today={today} data={data} onClose={() => setOpenPage(null)} />

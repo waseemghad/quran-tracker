@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pagesOfJuz } from '../quran/quran';
-import { buildAllPortions, buildLoopPortions, defaultPortionOrder, pagesTakenByOtherPortions } from './portions';
+import { buildAllPortions, buildLoopPortions, defaultPortionOrder, pagesTakenByOtherPortions, suggestPortionName } from './portions';
 import { customPortion, range } from './testHelpers';
 
 const pagesOfJuzRange = (first: number, last: number) => range(first, last).flatMap((juz) => pagesOfJuz(juz));
@@ -65,5 +65,10 @@ describe('long-term portions', () => {
     const yasin = customPortion('Yasin', { surahs: [36] });
     const taken = pagesTakenByOtherPortions({ juzs: [], surahs: [], pages: [445, 446] }, [yasin], null);
     expect(taken).toEqual([{ page: 445, portionId: yasin.id, portionName: 'Yasin' }]);
+  });
+
+  it('suggests a name from the selection', () => {
+    expect(suggestPortionName({ juzs: [], surahs: [36, 37], pages: [] })).toBe('Yaseen and As-Saaffaat');
+    expect(suggestPortionName({ juzs: [29, 30], surahs: [], pages: [1, 2] })).toBe('Juz 29, 30 + Pages 1–2');
   });
 });

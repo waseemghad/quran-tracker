@@ -3,8 +3,9 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: phase 3.** Today, first-time setup, Progress, History and manual
-editing work. The Portions screen (custom portions) and Settings come next.
+**Status: phase 4.** Today, first-time setup, Progress, History, manual
+editing and the Portions screen with custom portions work. Settings, backup,
+offline install and design polish come next.
 
 ## The three layers
 
@@ -58,6 +59,10 @@ facts on the device and hands them to the screens.
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
 | `src/ui/components/BottomNav.tsx` | The tabs at the bottom. |
+| `src/ui/screens/PortionsScreen.tsx` | The loop in order: move portions up or down, edit or delete custom ones. |
+| `src/ui/screens/PortionEditor.tsx` | Creating or editing a custom portion, with what it takes from the juz portions and which pages are still waiting. |
+| `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
+| `src/ui/components/PortionSurahs.tsx` | A portion's surahs, shortened when there are many. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
 | `src/ui/styles.css` | All styling, with light and dark colours at the top. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
@@ -79,6 +84,17 @@ that date. When no period is running, a memorised page is long-term.
 A custom portion is saved as a *selection* (some juz, surahs and pages), not
 a fixed list, so pages that later become long-term join it automatically.
 Any page a custom portion holds is removed from the juz portions.
+
+**Custom portions in practice.** Saving a portion stores its name and
+selection, nothing else. The next time anything is shown, `buildAllPortions`
+gives its pages to it first and builds the juz portions from what is left,
+so its pages leave Juz 22 and 23 at once; deleting it gives them back the
+same way. A new portion has no place in the saved order yet, so it is shown
+just before the first portion that starts after it in the Quran.
+
+**Reordering.** The saved order lists every portion id, including empty juz
+that are hidden. Moving a portion takes it out of that list and puts it
+just before (or after) the neighbour you can see, so nothing else moves.
 
 **The loop's place.** The app never stores "you are on portion 5". It looks
 for the most recent of these facts:

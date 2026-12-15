@@ -4,6 +4,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { pagesOfJuz } from '../quran/quran';
 import { buildTodayView } from '../logic/today';
 import {
+  createCustomPortion,
+  deleteCustomPortion,
+  savePortionOrder,
   addKnownPages,
   addShortTermChange,
   changeMemorisation,
@@ -117,5 +120,36 @@ describe('manual editing', () => {
     expect((await db.revisions.get('r1'))!.pages).toEqual([242]);
     await deleteRevisedPage('r1', 242);
     expect(await db.revisions.get('r1')).toBeUndefined();
+  });
+});
+
+describe('custom portions', () => {
+  const allPages = Array.from({ length: 604 }, (_, index) => index + 1);
+
+  it('a Yasin + As-Saffat portion is one daily portion, and deleting it gives the pages back', async () => {
+    await addKnownPages(allPages);
+    const id = await createCustomPortion('Yasin and As-Saffat', { juzs: [], surahs: [36, 37], pages: [] });
+
+    let view = await todayView('2026-01-01');
+    const custom = view.loopPortions.find((portion) => portion.id === id)!;
+    expect(custom.pages).toEqual(Array.from({ length: 13 }, (_, index) => 440 + index));
+    expect(view.loopPortions.find((portion) => portion.id === 'juz-22')!.pages).not.toContain(440);
+    expect(view.loopPortions.find((portion) => portion.id === 'juz-23')!.pages).not.toContain(452);
+
+    await deleteCustomPortion(id);
+    view = await todayView('2026-01-01');
+    expect(view.loopPortions.find((portion) => portion.id === 'juz-22')!.pages).toContain(440);
+    expect(view.loopPortions).toHaveLength(30);
+  });
+
+  it('reordering keeps the place in the loop', async () => {
+    await addKnownPages([...pagesOfJuz(1), ...pagesOfJuz(2), ...pagesOfJuz(3)]);
+    let view = await todayView('2026-01-01');
+    await completeLongTermPortion('2026-01-01', view.loop!.portion); // juz 1 done
+    await savePortionOrder(['juz-3', 'juz-1', 'juz-2']);
+    view = await todayView('2026-01-02');
+    expect(view.loop!.portion.name).toBe('Juz 2');
+    expect(view.loop!.position).toBe(3);
+    expect(view.loop!.next.name).toBe('Juz 3');
   });
 });

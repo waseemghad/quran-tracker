@@ -1,9 +1,10 @@
-export type MainScreen = 'today' | 'progress' | 'history';
+export type MainScreen = 'today' | 'progress' | 'history' | 'portions';
 
 const TABS: { screen: MainScreen; label: string }[] = [
   { screen: 'today', label: 'Today' },
   { screen: 'progress', label: 'Progress' },
   { screen: 'history', label: 'History' },
+  { screen: 'portions', label: 'Portions' },
 ];
 
 export function BottomNav({ current, onChange }: { current: MainScreen; onChange: (screen: MainScreen) => void }) {

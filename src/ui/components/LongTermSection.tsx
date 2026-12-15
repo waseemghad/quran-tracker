@@ -3,7 +3,7 @@ import { completeLongTermPortion, swapTodaysPortion, undoSwap } from '../../db/a
 import { describePages } from '../../logic/format';
 import type { Portion } from '../../logic/portions';
 import type { TodayView } from '../../logic/today';
-import { SurahName, SurahNames } from './SurahNames';
+import { PortionSurahs } from './PortionSurahs';
 
 export function LongTermSection({ view }: { view: TodayView }) {
   const [choosingSwap, setChoosingSwap] = useState(false);
@@ -82,18 +82,9 @@ function PortionSummary({ portion }: { portion: Portion }) {
       <div className="page-title">{portion.name}</div>
       <div>{describePages(portion.pages)}</div>
       <div className="muted small">
-        {portion.surahs.length > MAX_SURAHS_LISTED ? (
-          // A juz like 30 holds 37 surahs; the first and last say enough.
-          <>
-            <SurahName number={portion.surahs[0]} /> to{' '}
-            <SurahName number={portion.surahs[portion.surahs.length - 1]} /> · {portion.surahs.length} surahs
-          </>
-        ) : (
-          <SurahNames numbers={portion.surahs} />
-        )}
+        <PortionSurahs surahs={portion.surahs} />
       </div>
     </div>
   );
 }
 
-const MAX_SURAHS_LISTED = 4;

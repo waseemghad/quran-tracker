@@ -2,7 +2,8 @@
 // custom portions. A page belongs to only one portion: a custom portion takes
 // its pages away from the juz portions, and they go back when it is deleted.
 
-import { pagesOfJuz, pagesOfSurah, surahsOnPages, TOTAL_JUZ } from '../quran/quran';
+import { getSurah, pagesOfJuz, pagesOfSurah, surahsOnPages, TOTAL_JUZ } from '../quran/quran';
+import { describePages } from './format';
 import type { CustomPortion, PortionSelection } from './types';
 
 export interface Portion {
@@ -150,4 +151,16 @@ export function orderPortions(portions: Portion[], savedOrder: string[]): Portio
 /** The default order: juz 1 to 30. */
 export function defaultPortionOrder(): string[] {
   return Array.from({ length: TOTAL_JUZ }, (_, index) => juzPortionId(index + 1));
+}
+
+/** A sensible default name from what was chosen, e.g. "Yaseen and As-Saaffaat". */
+export function suggestPortionName(selection: PortionSelection): string {
+  const parts: string[] = [];
+  if (selection.juzs.length > 0) parts.push(`Juz ${selection.juzs.join(', ')}`);
+  if (selection.surahs.length > 0) {
+    const names = selection.surahs.map((surah) => getSurah(surah).englishName);
+    parts.push(names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
+  }
+  if (selection.pages.length > 0) parts.push(describePages(selection.pages));
+  return parts.join(' + ') || 'Custom portion';
 }

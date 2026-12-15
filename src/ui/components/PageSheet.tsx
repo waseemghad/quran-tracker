@@ -36,7 +36,9 @@ export function PageSheet({ page, today, data, onClose }: Props) {
       </p>
       <PageDates details={details} />
       <MemorisationEditor details={details} today={today} />
-      {details.memorisation && <ShortTermEditor details={details} today={today} />}
+      {details.memorisation && (
+        <ShortTermEditor details={details} today={today} shortTermDays={data.settings.shortTermDays} />
+      )}
     </Sheet>
   );
 }
@@ -116,7 +118,15 @@ function MemorisationEditor({ details, today }: { details: PageDetails; today: L
   );
 }
 
-function ShortTermEditor({ details, today }: { details: PageDetails; today: LocalDate }) {
+function ShortTermEditor({
+  details,
+  today,
+  shortTermDays,
+}: {
+  details: PageDetails;
+  today: LocalDate;
+  shortTermDays: number;
+}) {
   const [date, setDate] = useState<LocalDate>(today);
   const inShortTerm = details.status.kind === 'short-term';
 
@@ -128,8 +138,13 @@ function ShortTermEditor({ details, today }: { details: PageDetails; today: Loca
   return (
     <div className="edit-block">
       <h3>Short-term revision</h3>
+      <p className="muted small">
+        {inShortTerm
+          ? 'Stop revising this page daily. It moves to long-term revision from the date you choose.'
+          : `If this page has become weak, revise it daily again for ${shortTermDays} days. It leaves its long-term portion meanwhile and returns afterwards.`}
+      </p>
       <div className="form-row">
-        <DateInput label={inShortTerm ? 'Take out from' : 'Put back in from'} value={date} onChange={setDate} />
+        <DateInput label={inShortTerm ? 'Stop from' : 'Revise daily again from'} value={date} onChange={setDate} />
         <button className="secondary" onClick={() => addShortTermChange(details.page, date, inShortTerm ? 'remove' : 'add')}>
           {inShortTerm ? 'Take out of short-term' : 'Put into short-term'}
         </button>
@@ -139,7 +154,7 @@ function ShortTermEditor({ details, today }: { details: PageDetails; today: Loca
           {details.manualShortTermChanges.map((change) => (
             <li key={change.id} className="list-row">
               <span>
-                {change.type === 'add' ? 'Put into' : 'Taken out of'} short-term from {shortDate(change.date)}
+                {change.type === 'add' ? 'Revised daily again' : 'Taken out of short-term'} from {shortDate(change.date)}
               </span>
               <button className="link" onClick={() => undo(change.id)}>
                 Undo
