@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { describeParts } from '../../logic/format';
+import { juzPartName } from '../../logic/juzParts';
 import { partsOfRange, rangesOf, type PageRange } from '../../logic/pageRanges';
 import { joinParts, wholePages } from '../../logic/parts';
 import type { PortionSelection } from '../../logic/types';
 import { getSurah, TOTAL_JUZ, TOTAL_SURAHS } from '../../quran/quran';
+import { JuzPartForm } from './JuzPartForm';
 import { PageRangeForm } from './PageRangeForm';
 import { SurahName } from './SurahNames';
 
@@ -34,6 +36,8 @@ function toggle(list: number[], value: number): number[] {
 export function SelectionPicker({ value, onChange }: { value: PickerValue; onChange: (value: PickerValue) => void }) {
   const [surahFilter, setSurahFilter] = useState('');
 
+  const addRange = (range: PageRange) => onChange({ ...value, pageRanges: [...value.pageRanges, range] });
+
   const filter = surahFilter.trim().toLowerCase();
   const visibleSurahs = numbersFrom(TOTAL_SURAHS).filter(
     (number) => !filter || String(number) === filter || getSurah(number).englishName.toLowerCase().includes(filter),
@@ -55,6 +59,11 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="card">
+        <h2>Part of a juz</h2>
+        <JuzPartForm onAdd={addRange} />
       </section>
 
       <section className="card">
@@ -88,13 +97,20 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
 
       <section className="card">
         <h2>Pages</h2>
-        <p className="muted small">For just one page, or part of it, leave “To page” empty.</p>
-        <PageRangeForm onAdd={(range) => onChange({ ...value, pageRanges: [...value.pageRanges, range] })} />
-        {value.pageRanges.length > 0 && (
+        <p className="muted small">For just one page, leave “To page” empty.</p>
+        <PageRangeForm onAdd={addRange} />
+      </section>
+
+      {value.pageRanges.length > 0 && (
+        <section className="card">
+          <h2>Added</h2>
           <ul className="plain-list">
             {value.pageRanges.map((range, index) => (
               <li key={index} className="list-row">
-                <span>{describeParts(partsOfRange(range))}</span>
+                <span>
+                  {juzPartName(range) && <strong>{juzPartName(range)} · </strong>}
+                  {describeParts(partsOfRange(range))}
+                </span>
                 <button
                   className="link"
                   onClick={() => onChange({ ...value, pageRanges: value.pageRanges.filter((_, i) => i !== index) })}
@@ -104,8 +120,8 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
               </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
     </>
   );
 }

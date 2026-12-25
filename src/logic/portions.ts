@@ -5,6 +5,8 @@
 
 import { getSurah, pagesOfJuz, pagesOfSurah, surahsOnPages, TOTAL_JUZ } from '../quran/quran';
 import { describeParts } from './format';
+import { juzPartName } from './juzParts';
+import { rangesOf } from './pageRanges';
 import { byPosition, joinParts, overlapOf, partsOverlap, pagesOf, subtractParts, wholePages, type PagePart } from './parts';
 import type { CustomPortion, PortionSelection } from './types';
 
@@ -168,7 +170,10 @@ export function suggestPortionName(selection: PortionSelection): string {
     const names = selection.surahs.map((surah) => getSurah(surah).englishName);
     parts.push(names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
   }
-  if (selection.parts.length > 0) parts.push(describeParts(selection.parts));
+  if (selection.parts.length > 0) {
+    const ranges = rangesOf(selection.parts);
+    parts.push((ranges.length === 1 && juzPartName(ranges[0])) || describeParts(selection.parts));
+  }
   return parts.join(' + ') || 'Custom portion';
 }
 

@@ -5,6 +5,7 @@ import { describeParts, partHeading } from '../../logic/format';
 import type { PageSection } from '../../logic/pageDetails';
 import { choicesWithin, keepOrSuggest } from '../../logic/partChoices';
 import { isSamePart, joinParts, partCovers, type PagePart } from '../../logic/parts';
+import { confirmLoss } from '../confirmLoss';
 import { DateInput } from './DateInput';
 import { PartPicker } from './PartPicker';
 
@@ -27,6 +28,7 @@ export function MemorisationEditor({ section, notLearned, today }: Props) {
   const part = keepOrSuggest(chosen, available) ?? section.part;
 
   async function save() {
+    if (memorised && !confirmLoss(section.part, part)) return;
     const newDate = noDate ? null : date;
     if (memorised) await changeMemorised(section.part, { part, date: newDate });
     else await addMemorisation(part, newDate);

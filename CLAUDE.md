@@ -33,6 +33,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   page is 0 to 12, never a special case. A status belongs to a piece of a page, not to a page.
 - Which parts can be chosen is decided in `src/logic/partChoices.ts`; every screen shows them with the one shared
   `PartPicker`.
+- Portions are chosen by juz, part of a juz, surah or whole pages. The user does not want fractions of a page
+  offered there (this replaces that part of `PROMPT-V2.md`), though the logic still handles them.
 - Record ids are built from the fact (`src/logic/recordIds.ts`) so two devices make the same id; only custom
   portions have random ids. Every save goes through `saveRecord` and every delete through `removeRecord`,
   which stamp `updatedAt` and remember deletions.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { choicesWithin, keepOrSuggest, quarterChoices } from './partChoices';
+import { choicesWithin, keepOrSuggest, partsLost } from './partChoices';
 import { wholePage } from './parts';
 import { firstHalf, firstThird, part, secondHalf } from './testHelpers';
 
@@ -39,13 +39,11 @@ describe('choosing how much of a page', () => {
     expect(choicesWithin([firstHalf(241)], 'All learned so far')[0].label).toBe('All learned so far');
   });
 
-  it('offers quarters from the top or the bottom for a portion', () => {
-    expect(quarterChoices(241)).toEqual([
-      { label: 'Whole page', options: [wholePage(241)] },
-      { label: '¼', options: [part(241, 0, 3), part(241, 9, 12)] },
-      { label: '½', options: [firstHalf(241), secondHalf(241)] },
-      { label: '¾', options: [part(241, 0, 9), part(241, 3, 12)] },
-    ]);
+  it('says what a correction would leave unlearned: page 249, first half to first third', () => {
+    expect(partsLost(firstHalf(249), firstThird(249))).toEqual([part(249, 4, 6)]);
+    expect(partsLost(firstThird(249), firstHalf(249))).toEqual([]);
+    // Correcting the page number is a move, not a loss.
+    expect(partsLost(wholePage(249), wholePage(250))).toEqual([]);
   });
 
   it('keeps my choice while it still fits, otherwise suggests the first one', () => {

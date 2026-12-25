@@ -7,7 +7,8 @@ at the end of every phase.
 tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
 branch. Phase 1 changed how the app stores and works things out: everything is
 now measured in parts of a page. Phase 2 lets you use those parts on every
-screen: when memorising, in portions and when correcting something by hand.
+screen: when memorising, revising and correcting something by hand. Portions
+are chosen in whole pages, or as a quarter, half or three quarters of a juz.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -45,6 +46,7 @@ facts on the device and hands them to the screens.
 | `src/logic/nextPage.ts` | What to memorise next: the rest of a page already started, or the next page. |
 | `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
 | `src/logic/partChoices.ts` | Which buttons to offer when you say how much of a page: whole, half, third, or the rest. |
+| `src/logic/juzParts.ts` | Quarters, halves and three quarters of a juz, always in whole pages. |
 | `src/logic/pageRanges.ts` | Ranges that can start and end partway through a page, such as page 440 to the first half of 446. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
 | `src/logic/settings.ts` | The settings' defaults, and putting saved changes on top of them. |
@@ -66,7 +68,7 @@ facts on the device and hands them to the screens.
 | `src/ui/screens/ProgressScreen.tsx` | The total, the 30 juz, and each juz's pages with their dates. |
 | `src/ui/screens/HistoryScreen.tsx` | Days, newest first, filterable by juz, 30 days at a time. |
 | `src/ui/components/PartPicker.tsx` | The buttons for choosing part of a page. The same component is used everywhere a part is chosen. |
-| `src/ui/components/PageRangeForm.tsx` | Adding a range of pages, or part of one page, in setup and custom portions. |
+| `src/ui/components/PageRangeForm.tsx` | Adding a page or a range of pages, in setup and custom portions. `JuzPartForm.tsx` beside it adds part of a juz. |
 | `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History. It puts together `PageDates.tsx` (the dates), `MemorisationEditor.tsx` (change the memorised date) and `ShortTermEditor.tsx` (put it back into short-term). |
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |

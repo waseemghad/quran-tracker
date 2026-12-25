@@ -2,7 +2,7 @@
 // so on. Working them out here keeps the picker on screen very simple.
 
 import { partHeading } from './format';
-import { isSamePart, isWholePage, partCovers, TWELFTHS_IN_PAGE, wholePage, type PagePart } from './parts';
+import { isSamePart, isWholePage, partCovers, subtractParts, TWELFTHS_IN_PAGE, type PagePart } from './parts';
 
 /** One button, such as "Half", and the parts it can mean: the first or second half. */
 export interface PartChoice {
@@ -49,22 +49,13 @@ export function choicesWithin(available: PagePart[], restLabel = 'Rest of the pa
   return alreadyOffered ? sizes : [{ label: partHeading(first), options: [first] }, ...sizes];
 }
 
-/** Quarters of a page for a portion, counted from the top or from the bottom. */
-export function quarterChoices(page: number): PartChoice[] {
-  const fromEitherEnd = (size: number): PagePart[] => [
-    { page, start: 0, end: size },
-    { page, start: TWELFTHS_IN_PAGE - size, end: TWELFTHS_IN_PAGE },
-  ];
-  return [
-    { label: 'Whole page', options: [wholePage(page)] },
-    { label: '¼', options: fromEitherEnd(3) },
-    { label: '½', options: fromEitherEnd(6) },
-    { label: '¾', options: fromEitherEnd(9) },
-  ];
-}
-
 /** My choice while it still fits in what is available, otherwise the suggested one. */
 export function keepOrSuggest(chosen: PagePart | null, available: PagePart[]): PagePart | null {
   if (chosen && available.some((part) => partCovers(part, chosen))) return chosen;
   return choicesWithin(available)[0]?.options[0] ?? null;
+}
+
+/** What would stop counting as memorised if `from` were corrected to `to`. Moving to another page loses nothing. */
+export function partsLost(from: PagePart, to: PagePart): PagePart[] {
+  return from.page === to.page ? subtractParts([from], [to]) : [];
 }

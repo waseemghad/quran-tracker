@@ -41,7 +41,7 @@ export function PartPicker({ choices, value, onChange }: Props) {
   );
 }
 
-function PartButton({ label, chosen, onClick }: { label: string; chosen: boolean; onClick: () => void }) {
+export function PartButton({ label, chosen, onClick }: { label: string; chosen: boolean; onClick: () => void }) {
   return (
     <button type="button" className={chosen ? 'part-button selected' : 'part-button'} aria-pressed={chosen} onClick={onClick}>
       {label}

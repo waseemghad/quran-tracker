@@ -18,6 +18,7 @@ import { isSamePart, isWholePage, joinParts, overlapOf, subtractParts, wholePage
 import { buildLoopPortions } from '../../logic/portions';
 import { shortTermRevisedOn } from '../../logic/shortTerm';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
+import { confirmLoss } from '../confirmLoss';
 import { displayDate } from '../displayDate';
 import { DateInput } from './DateInput';
 import { PageDetails } from './PageDetails';
@@ -127,6 +128,7 @@ function MemorisationRow({ part, date, notLearned }: MemorisationRowProps) {
   const changed = !isSamePart(newPart, part) || newDate !== date;
 
   async function save() {
+    if (!confirmLoss(part, newPart)) return;
     const ok = await changeMemorised(part, { part: newPart, date: newDate });
     setMessage(ok ? '' : `${describeParts([newPart])} is already recorded.`);
   }
