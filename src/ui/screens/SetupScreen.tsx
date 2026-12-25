@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { addKnownParts, setLoopStart } from '../../db/actions';
 import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describeParts, formatPageCount } from '../../logic/format';
+import { countPages, describeParts, formatPageCount } from '../../logic/format';
 import { subtractParts, totalPages } from '../../logic/parts';
 import { partsOfSelection } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
@@ -55,7 +55,7 @@ function ChoosePages({ data, onSaved, onCancel }: { data: StoredData; onSaved: (
 
       <div className="sticky-footer">
         <p>
-          {formatPageCount(newCount)} new {newCount === 1 ? 'page' : 'pages'} selected
+          {countPages(newCount)} to add
           {alreadyKnownCount > 0 && <span className="muted"> ({formatPageCount(alreadyKnownCount)} already recorded)</span>}
         </p>
         <button className="primary" disabled={newParts.length === 0} onClick={save}>

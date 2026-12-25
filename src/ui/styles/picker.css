@@ -22,3 +22,31 @@
   color: var(--accent-text);
   font-weight: 600;
 }
+
+/* How much of a page: whole, half, third. */
+.part-picker {
+  flex-basis: 100%;
+  margin-bottom: 12px;
+}
+
+.part-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.part-buttons + .part-buttons {
+  margin-top: 8px;
+}
+
+.part-button {
+  background: transparent;
+  border-color: var(--border);
+  padding: 0 14px;
+}
+
+.part-button.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}

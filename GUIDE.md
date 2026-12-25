@@ -3,10 +3,11 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: version 2, phase 1.** Version 1 (`PROMPT.md`) is complete and
+**Status: version 2, phase 2.** Version 1 (`PROMPT.md`) is complete and
 tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
 branch. Phase 1 changed how the app stores and works things out: everything is
-now measured in parts of a page. The screens still look and work as before.
+now measured in parts of a page. Phase 2 lets you use those parts on every
+screen: when memorising, in portions and when correcting something by hand.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -43,6 +44,8 @@ facts on the device and hands them to the screens.
 | `src/logic/loop.ts` | Which portion is due today, its place ("5 of 17") and what comes next. |
 | `src/logic/nextPage.ts` | What to memorise next: the rest of a page already started, or the next page. |
 | `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
+| `src/logic/partChoices.ts` | Which buttons to offer when you say how much of a page: whole, half, third, or the rest. |
+| `src/logic/pageRanges.ts` | Ranges that can start and end partway through a page, such as page 440 to the first half of 446. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
 | `src/logic/settings.ts` | The settings' defaults, and putting saved changes on top of them. |
 | `src/logic/upgradeVersion1.ts` | Converts version 1 data to version 2, for both the database and old backup files. |
@@ -62,6 +65,8 @@ facts on the device and hands them to the screens.
 | `src/ui/screens/SetupScreen.tsx` | Adding pages you already know, then choosing where the loop starts. |
 | `src/ui/screens/ProgressScreen.tsx` | The total, the 30 juz, and each juz's pages with their dates. |
 | `src/ui/screens/HistoryScreen.tsx` | Days, newest first, filterable by juz, 30 days at a time. |
+| `src/ui/components/PartPicker.tsx` | The buttons for choosing part of a page. The same component is used everywhere a part is chosen. |
+| `src/ui/components/PageRangeForm.tsx` | Adding a range of pages, or part of one page, in setup and custom portions. |
 | `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History. It puts together `PageDates.tsx` (the dates), `MemorisationEditor.tsx` (change the memorised date) and `ShortTermEditor.tsx` (put it back into short-term). |
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
@@ -100,6 +105,13 @@ the code never needs a special case for it. Almost everything is done with
 three small functions in `parts.ts`: `joinParts`, `overlapOf` and
 `subtractParts`. For example, "what is left in juz 12 after a custom portion
 took the first ¾ of page 241" is one call to `subtractParts`.
+
+**Choosing a part.** `choicesWithin` in `partChoices.ts` is given the parts of
+a page you have not learned yet and returns the buttons to show. For a new page
+that is Whole page, Half and Third. After the first third it is Rest of the
+page and Third: there is no Half, because the next half would skip a bit.
+`PartPicker` only draws the buttons it is given, so the rules stay in one place
+that can be tested.
 
 **Pieces.** Two halves of a page can have different dates, so a status belongs
 to a piece of a page, not to the page. `piecesOf` in `pageStatus.ts` cuts each

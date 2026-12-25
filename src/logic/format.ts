@@ -25,6 +25,12 @@ export function partName({ start, end }: Pick<PagePart, 'start' | 'end'>): strin
   return `from ${fractionSymbol(start)} to ${fractionSymbol(end)}`;
 }
 
+/** The same name on its own, as a heading or a button: "First half", "Whole page". */
+export function partHeading(part: Pick<PagePart, 'start' | 'end'>): string {
+  const name = partName(part) || 'whole page';
+  return name[0].toUpperCase() + name.slice(1);
+}
+
 function fractionSymbol(twelfths: number): string {
   return FRACTION_SYMBOLS[twelfths] ?? `${twelfths}/${TWELFTHS_IN_PAGE}`;
 }
@@ -68,4 +74,9 @@ export function formatPageCount(pages: number): string {
   if (whole === 0) return symbol;
   // "2 7/12" needs the space; "2½" reads better without one.
   return symbol.includes('/') ? `${whole} ${symbol}` : `${whole}${symbol}`;
+}
+
+/** "½ page", "1 page", "1⅓ pages" */
+export function countPages(pages: number): string {
+  return `${formatPageCount(pages)} ${pages > 0 && pages <= 1 ? 'page' : 'pages'}`;
 }

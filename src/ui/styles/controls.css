@@ -58,6 +58,12 @@ input:focus-visible {
   margin-top: 12px;
 }
 
+/* Long portion names must not push the page wider than the screen. */
+select,
+.form-row > label {
+  max-width: 100%;
+}
+
 .form-row {
   display: flex;
   flex-wrap: wrap;

@@ -32,8 +32,10 @@ export function ShortTermSection({ view }: { view: TodayView }) {
                     <span className="muted small">
                       <SurahNames numbers={getPage(item.page).surahs} />
                     </span>
+                    {/* Two parts on different days are too long to fit beside the page. */}
+                    {item.parts.length > 1 && <span className="progress-tag">{describeDays(item)}</span>}
                   </span>
-                  <span className="progress-tag">{describeDays(item)}</span>
+                  {item.parts.length === 1 && <span className="progress-tag">{describeDays(item)}</span>}
                 </label>
               </li>
             ))}

@@ -45,3 +45,11 @@
   margin-top: 16px;
   padding-top: 4px;
 }
+
+/* A page learned in parts: each part has its own heading and tools. */
+.part-heading {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 24px;
+}

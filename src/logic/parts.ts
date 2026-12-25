@@ -48,6 +48,10 @@ export function byPosition(a: PagePart, b: PagePart): number {
   return a.page - b.page || a.start - b.start || a.end - b.end;
 }
 
+export function isSamePart(a: PagePart, b: PagePart): boolean {
+  return a.page === b.page && a.start === b.start && a.end === b.end;
+}
+
 export function partsOverlap(a: PagePart, b: PagePart): boolean {
   return a.page === b.page && a.start < b.end && b.start < a.end;
 }

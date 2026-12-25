@@ -32,7 +32,11 @@ export function TodayScreen({ today, data, onOpenSetup }: Props) {
         </section>
       )}
 
-      <MemorisationSection view={view} settings={data.settings} />
+      <MemorisationSection
+        view={view}
+        settings={data.settings}
+        learned={data.facts.memorisations.map((record) => record.part)}
+      />
       <ShortTermSection view={view} />
       <LongTermSection view={view} />
 

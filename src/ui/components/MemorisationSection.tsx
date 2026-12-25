@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { answerNotYet } from '../../db/actions';
 import { updateSettings } from '../../db/settings';
 import { describeParts } from '../../logic/format';
+import type { PagePart } from '../../logic/parts';
 import type { TodayView } from '../../logic/today';
 import type { MemorisingDirection, Settings } from '../../logic/types';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
@@ -11,9 +12,11 @@ import { RecordPagesForm } from './RecordPagesForm';
 interface Props {
   view: TodayView;
   settings: Settings;
+  /** Everything memorised so far. */
+  learned: PagePart[];
 }
 
-export function MemorisationSection({ view, settings }: Props) {
+export function MemorisationSection({ view, settings, learned }: Props) {
   const [recording, setRecording] = useState(false);
   const [changingNextPage, setChangingNextPage] = useState(false);
   const step = settings.direction === 'forwards' ? 1 : -1;
@@ -24,7 +27,7 @@ export function MemorisationSection({ view, settings }: Props) {
 
       {view.askDailyQuestion && !recording && (
         <div className="question">
-          <p className="question-text">Have you memorised a new page today?</p>
+          <p className="question-text">Have you memorised anything new today?</p>
           <div className="buttons">
             <button className="primary" onClick={() => setRecording(true)}>
               Yes
@@ -40,6 +43,7 @@ export function MemorisationSection({ view, settings }: Props) {
         <RecordPagesForm
           date={view.date}
           suggestedPage={view.nextPart?.page ?? null}
+          learned={learned}
           step={step}
           onDone={() => setRecording(false)}
           onCancel={() => setRecording(false)}

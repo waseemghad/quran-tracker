@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeParts, formatPageCount, formatParts } from './format';
+import { countPages, describeParts, formatPageCount, formatParts, partHeading } from './format';
 import { wholePage, wholePages } from './parts';
 import { part } from './testHelpers';
 
@@ -46,5 +46,11 @@ describe('formatting parts of a page', () => {
     expect(formatPageCount(0.75)).toBe('¾');
     expect(formatPageCount(0)).toBe('0');
     expect(formatPageCount(2 + 7 / 12)).toBe('2 7/12');
+  });
+
+  it('says page or pages after a count, and can start a heading', () => {
+    expect([0.5, 1, 1 + 1 / 3, 0, 20].map(countPages)).toEqual(['½ page', '1 page', '1⅓ pages', '0 pages', '20 pages']);
+    expect(partHeading({ start: 4, end: 12 })).toBe('Last two thirds');
+    expect(partHeading({ start: 0, end: 12 })).toBe('Whole page');
   });
 });

@@ -205,6 +205,13 @@ describe('part pages', () => {
     ]);
   });
 
+  it('corrects a whole page to the half I really learned', async () => {
+    await recordMemorised('2026-03-12', [wholePage(241)]);
+    expect(await changeMemorised(wholePage(241), { part: firstHalf(241), date: '2026-03-12' })).toBe(true);
+    expect((await loadAll()).facts.memorisations.map((record) => record.part)).toEqual([firstHalf(241)]);
+    expect((await todayView('2026-03-13')).nextPart).toEqual(secondHalf(241));
+  });
+
   it('forgets one third and leaves the rest', async () => {
     await addKnownParts([wholePage(241)]);
     await forgetMemorised([firstThird(241)]);

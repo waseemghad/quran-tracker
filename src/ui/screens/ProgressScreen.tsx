@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { formatPageCount, partName } from '../../logic/format';
+import { formatPageCount, partHeading } from '../../logic/format';
 import { pageDetailsOn } from '../../logic/pageDetails';
 import { progressSummary, type JuzProgress } from '../../logic/progress';
 import { pagesOfJuz, surahsOnPages } from '../../quran/quran';
@@ -91,12 +91,17 @@ function JuzPages({ juz, today, data, onBack }: { juz: number; today: LocalDate;
                 <button className={`page-row status-${status}`} onClick={() => openPage(page)}>
                   <span className="page-title">Page {page}</span>
                   {learned.length === 0 && <span className="muted small">Not memorised</span>}
-                  {learned.map((section) => (
-                    <Fragment key={section.part.start}>
-                      {sections.length > 1 && <span className="muted small">{partName(section.part)}</span>}
-                      <PageDates section={section} />
-                    </Fragment>
-                  ))}
+                  {learned.length > 0 &&
+                    sections.map((section) => (
+                      <Fragment key={section.part.start}>
+                        {sections.length > 1 && <span className="small">{partHeading(section.part)}</span>}
+                        {section.memorised ? (
+                          <PageDates section={section} />
+                        ) : (
+                          <span className="muted small">Not memorised</span>
+                        )}
+                      </Fragment>
+                    ))}
                 </button>
               </li>
             );

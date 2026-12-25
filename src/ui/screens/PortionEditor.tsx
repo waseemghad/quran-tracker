@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { createCustomPortion, deleteCustomPortion, updateCustomPortion } from '../../db/actions';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describeParts, formatPageCount } from '../../logic/format';
+import { countPages, describeParts } from '../../logic/format';
 import { longTermPartsOn } from '../../logic/pageStatus';
 import { overlapOf, subtractParts, totalPages, type PagePart } from '../../logic/parts';
 import { partsOfSelection, partsTakenByOtherPortions, suggestPortionName } from '../../logic/portions';
@@ -81,9 +81,9 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
       <div className="sticky-footer portion-footer">
         <div className="small">
           <p>
-            {parts.length === 0 ? 'Nothing chosen yet.' : `${describeParts(parts)} (${formatPageCount(totalPages(parts))} pages)`}
+            {parts.length === 0 ? 'Nothing chosen yet.' : `${describeParts(parts)} (${countPages(totalPages(parts))})`}
           </p>
-          {leavingJuz.length > 0 && <p className="muted">Taken from: {leavingJuz.join(', ')}.</p>}
+          {leavingJuz.length > 0 && <p className="muted">Taken from: {leavingJuz.join('; ')}.</p>}
           {waiting.length > 0 && (
             <p className="muted">
               Not in long-term revision yet: {describeParts(waiting).toLowerCase()}. They join this portion
@@ -93,7 +93,7 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
           {taken.length > 0 && (
             <p className="warning">
               Already in another portion:{' '}
-              {taken.map((entry) => `${describeParts(entry.parts).toLowerCase()} (${entry.portionName})`).join('; ')}
+              {taken.map((entry) => `${describeParts(entry.parts).toLowerCase()} in ${entry.portionName}`).join('; ')}
               . A page can only be in one portion, so remove them from here or from there first.
             </p>
           )}
@@ -113,12 +113,12 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
   );
 }
 
-/** "Juz 22 (pages 440–441)" for each juz portion that will lose something to this one. */
+/** "juz 22, pages 440–441" for each juz portion that will lose something to this one. */
 function juzPortionsLosing(parts: PagePart[]): string[] {
   const byJuz = new Map<number, PagePart[]>();
   for (const part of parts) {
     const juz = juzOfPage(part.page);
     byJuz.set(juz, [...(byJuz.get(juz) ?? []), part]);
   }
-  return [...byJuz].map(([juz, juzParts]) => `Juz ${juz} (${describeParts(juzParts).toLowerCase()})`);
+  return [...byJuz].map(([juz, juzParts]) => `juz ${juz}, ${describeParts(juzParts).toLowerCase()}`);
 }

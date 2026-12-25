@@ -10,15 +10,18 @@ import {
 } from '../../db/actions';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describeParts } from '../../logic/format';
+import { describeParts, partHeading } from '../../logic/format';
 import { portionDisplayName } from '../../logic/history';
 import { longTermPartsOn } from '../../logic/pageStatus';
-import { wholePage, type PagePart } from '../../logic/parts';
+import { choicesWithin, keepOrSuggest } from '../../logic/partChoices';
+import { isSamePart, isWholePage, joinParts, overlapOf, subtractParts, wholePage, type PagePart } from '../../logic/parts';
 import { buildLoopPortions } from '../../logic/portions';
 import { shortTermRevisedOn } from '../../logic/shortTerm';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
 import { displayDate } from '../displayDate';
 import { DateInput } from './DateInput';
+import { PageDetails } from './PageDetails';
+import { PartPicker } from './PartPicker';
 import { Sheet } from './Sheet';
 
 interface Props {
@@ -32,6 +35,9 @@ export function DayEditor({ date, data, onClose }: Props) {
   const { facts } = data;
   const memorised = facts.memorisations.filter((record) => record.date === date);
   const shortTerm = shortTermRevisedOn(date, facts);
+  const learned = facts.memorisations.map((record) => record.part);
+  const notLearned = (page: number) => subtractParts([wholePage(page)], learned);
+  const learnedOn = (page: number) => joinParts(overlapOf([wholePage(page)], learned));
   const longTerm = facts.revisions.filter((revision) => revision.date === date && revision.kind === 'long-term');
 
   return (
@@ -40,11 +46,16 @@ export function DayEditor({ date, data, onClose }: Props) {
         <h3>Memorised</h3>
         {memorised.length === 0 && <p className="muted small">Nothing recorded.</p>}
         {memorised.map((record) => (
-          <MemorisationRow key={record.id} part={record.part} date={date} />
+          <MemorisationRow key={record.id} part={record.part} date={date} notLearned={notLearned} />
         ))}
         <AddPage
           buttonLabel="Add memorised page"
-          onAdd={async (page) => ((await addMemorisation(wholePage(page), date)) ? '' : `Page ${page} is already recorded. Change its date from the page itself.`)}
+          availableOn={notLearned}
+          onAdd={async (part) =>
+            (await addMemorisation(part, date))
+              ? ''
+              : `${describeParts([part])} is already recorded. Change its date from the page itself.`
+          }
         />
       </div>
 
@@ -66,7 +77,12 @@ export function DayEditor({ date, data, onClose }: Props) {
             </button>
           </div>
         ))}
-        <AddPage buttonLabel="Add revised page" onAdd={async (page) => (await setShortTermRevised(date, [wholePage(page)], true), '')} />
+        <AddPage
+          buttonLabel="Add revised page"
+          availableOn={learnedOn}
+          restLabel="All learned so far"
+          onAdd={async (part) => (await setShortTermRevised(date, [part], true), '')}
+        />
       </div>
 
       <div className="edit-block">
@@ -90,24 +106,40 @@ async function confirmThen(question: string, action: () => Promise<void>) {
   if (window.confirm(question)) await action();
 }
 
-function MemorisationRow({ part, date }: { part: PagePart; date: LocalDate }) {
+interface MemorisationRowProps {
+  part: PagePart;
+  date: LocalDate;
+  notLearned: (page: number) => PagePart[];
+}
+
+function MemorisationRow({ part, date, notLearned }: MemorisationRowProps) {
   const [newPage, setNewPage] = useState(String(part.page));
   const [newDate, setNewDate] = useState(date);
+  const [chosen, setChosen] = useState<PagePart>(part);
   const [message, setMessage] = useState('');
-  const changed = Number(newPage) !== part.page || newDate !== date;
+
+  // What it could become: anything not learned, or what it already is. The
+  // same half or third is kept when only the page number is corrected.
+  const page = Number(newPage);
+  const available = !isValidPage(page) ? [] : joinParts([...notLearned(page), ...(page === part.page ? [part] : [])]);
+  const newPart = keepOrSuggest({ ...chosen, page }, available) ?? { ...part, page };
+  const allOfIt = available.length > 0 ? partHeading(available[0]) : undefined;
+  const changed = !isSamePart(newPart, part) || newDate !== date;
 
   async function save() {
-    const ok = await changeMemorised(part, { part: { ...part, page: Number(newPage) }, date: newDate });
-    setMessage(ok ? '' : `Page ${newPage} is already recorded.`);
+    const ok = await changeMemorised(part, { part: newPart, date: newDate });
+    setMessage(ok ? '' : `${describeParts([newPart])} is already recorded.`);
   }
 
   return (
     <div className="form-row bordered">
+      {!isWholePage(part) && <span className="row-label">{describeParts([part])}</span>}
       <label>
         <span className="label">Page</span>
         <input type="number" inputMode="numeric" min={1} max={TOTAL_PAGES} value={newPage} onChange={(e) => setNewPage(e.target.value)} />
       </label>
       <DateInput label="Date" value={newDate} onChange={setNewDate} />
+      <PartPicker choices={choicesWithin(available, allOfIt)} value={newPart} onChange={setChosen} />
       <button className="secondary" disabled={!changed || !isValidPage(Number(newPage))} onClick={save}>
         Save
       </button>
@@ -138,13 +170,25 @@ function RevisionRow({ id, date, label }: { id: string; date: LocalDate; label: 
   );
 }
 
-function AddPage({ buttonLabel, onAdd }: { buttonLabel: string; onAdd: (page: number) => Promise<string> }) {
+interface AddPageProps {
+  buttonLabel: string;
+  /** The parts of a page that make sense to add here. */
+  availableOn: (page: number) => PagePart[];
+  restLabel?: string;
+  /** Returns what went wrong, or '' if it was added. */
+  onAdd: (part: PagePart) => Promise<string>;
+}
+
+function AddPage({ buttonLabel, availableOn, restLabel, onAdd }: AddPageProps) {
   const [page, setPage] = useState('');
+  const [chosen, setChosen] = useState<PagePart | null>(null);
   const [message, setMessage] = useState('');
   const valid = isValidPage(Number(page));
+  const available = valid ? availableOn(Number(page)) : [];
+  const part = keepOrSuggest(chosen, available) ?? wholePage(Number(page));
 
   async function add() {
-    const problem = await onAdd(Number(page));
+    const problem = await onAdd(part);
     setMessage(problem);
     if (!problem) setPage('');
   }
@@ -156,6 +200,8 @@ function AddPage({ buttonLabel, onAdd }: { buttonLabel: string; onAdd: (page: nu
           <span className="label">Page</span>
           <input type="number" inputMode="numeric" min={1} max={TOTAL_PAGES} value={page} onChange={(e) => setPage(e.target.value)} />
         </label>
+        {available.length > 0 && <PageDetails part={part} />}
+        {available.length > 0 && <PartPicker choices={choicesWithin(available, restLabel)} value={part} onChange={setChosen} />}
         <button className="secondary" disabled={!valid} onClick={add}>
           {buttonLabel}
         </button>

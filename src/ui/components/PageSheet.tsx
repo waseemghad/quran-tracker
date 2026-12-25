@@ -1,9 +1,9 @@
 import { Fragment } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { partName } from '../../logic/format';
+import { partHeading } from '../../logic/format';
 import { pageDetailsOn } from '../../logic/pageDetails';
-import { partsOverlap } from '../../logic/parts';
+import { partsOverlap, subtractParts, wholePage } from '../../logic/parts';
 import { getPage } from '../../quran/quran';
 import { MemorisationEditor } from './MemorisationEditor';
 import { PageDates } from './PageDates';
@@ -26,6 +26,7 @@ export function PageSheet({ page, today, data, onClose }: Props) {
   const { shortTermDays } = data.settings;
   const details = pageDetailsOn(page, today, data.facts, shortTermDays);
   const info = getPage(page);
+  const notLearned = subtractParts([wholePage(page)], data.facts.memorisations.map((record) => record.part));
 
   return (
     <Sheet title={`Page ${page}`} onClose={onClose}>
@@ -34,9 +35,9 @@ export function PageSheet({ page, today, data, onClose }: Props) {
       </p>
       {details.sections.map((section) => (
         <Fragment key={`${section.part.start}-${section.part.end}`}>
-          {details.sections.length > 1 && <h3>{partName(section.part)}</h3>}
+          {details.sections.length > 1 && <h3 className="part-heading">{partHeading(section.part)}</h3>}
           <PageDates section={section} />
-          <MemorisationEditor section={section} today={today} />
+          <MemorisationEditor section={section} notLearned={notLearned} today={today} />
           {section.memorised && (
             <ShortTermEditor
               section={section}
