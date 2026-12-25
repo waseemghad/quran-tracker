@@ -12,6 +12,7 @@ dist/
 # Exported backups contain personal data
 *.backup.json
 quran-tracker-backup*.json
+quran-tracker-save*.json
 
 # Editor / OS noise
 .DS_Store

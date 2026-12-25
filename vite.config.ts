@@ -2,6 +2,13 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Cloudflare builds every branch. Any branch but main is a preview with its
+// own separate data, so it gets its own name: that way the test app on the
+// Home Screen is never mistaken for the real one.
+const branch = process.env.CF_PAGES_BRANCH;
+const appName = branch && branch !== 'main' ? 'Quran Tracker (test)' : 'Quran Tracker';
+process.env.VITE_APP_NAME = appName; // index.html reads it as %VITE_APP_NAME%
+
 export default defineConfig({
   plugins: [
     react(),
@@ -11,8 +18,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Quran Tracker',
-        short_name: 'Quran Tracker',
+        name: appName,
+        short_name: appName,
         description: 'Track Quran memorisation and revision.',
         theme_color: '#2f6f5e',
         background_color: '#f6f4ef',
