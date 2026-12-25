@@ -27,6 +27,12 @@ button.primary {
   font-weight: 600;
 }
 
+button.done {
+  background: var(--done);
+  color: var(--muted);
+  font-weight: 600;
+}
+
 button.secondary {
   background: transparent;
   border-color: var(--border);

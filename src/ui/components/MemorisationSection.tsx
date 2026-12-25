@@ -20,6 +20,8 @@ interface Props {
 export function MemorisationSection({ view, settings, learned }: Props) {
   const [recording, setRecording] = useState(false);
   const [changingNextPage, setChangingNextPage] = useState(false);
+  // Greys the button, so it shows at a glance that today's memorising is done.
+  const doneToday = view.memorisedToday.length > 0;
   const step = settings.direction === 'forwards' ? 1 : -1;
 
   return (
@@ -49,7 +51,7 @@ export function MemorisationSection({ view, settings, learned }: Props) {
         />
       ) : (
         <>
-          {view.memorisedToday.length > 0 && (
+          {doneToday && (
             <p className="done-note">
               Memorised today: {describeParts(view.memorisedToday).toLowerCase()}. Revision starts tomorrow.
             </p>
@@ -67,8 +69,8 @@ export function MemorisationSection({ view, settings, learned }: Props) {
           ) : (
             <div className="buttons">
               {!view.askDailyQuestion && (
-                <button className="primary" onClick={() => setRecording(true)}>
-                  Record a page
+                <button className={doneToday ? 'done' : 'primary'} onClick={() => setRecording(true)}>
+                  {doneToday ? 'Record more' : 'Record a page'}
                 </button>
               )}
               <button className="link" onClick={() => setChangingNextPage(true)}>

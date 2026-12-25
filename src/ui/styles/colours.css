@@ -12,6 +12,8 @@
   --accent: light-dark(#2f6f5e, #7cc4ab);
   --accent-text: light-dark(#ffffff, #0e1a15);
   --accent-soft: light-dark(#e3efe9, #22332c);
+  /* A button for something already done today: still there, but quiet. */
+  --done: light-dark(#eceae4, #2d3631);
   --warning: light-dark(#8a5a00, #f0c36b);
   --danger: light-dark(#a4372c, #f08b7f);
 

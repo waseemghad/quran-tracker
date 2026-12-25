@@ -6,6 +6,11 @@
   align-items: baseline;
 }
 
+.history-day-header h2 {
+  /* The longest dates still fit on one line beside "Edit". */
+  font-size: 1.1rem;
+}
+
 .history-lines {
   margin: 0;
 }

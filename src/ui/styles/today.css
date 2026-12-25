@@ -21,6 +21,11 @@
   mask-composite: intersect;
 }
 
+/* A little smaller on phones, so even "Wednesday, 23 September 2026" stays on one line. */
+.today-header h1 {
+  font-size: clamp(1.3rem, 5.9vw, var(--text-title));
+}
+
 .question-text {
   margin: 0;
   font-weight: 600;

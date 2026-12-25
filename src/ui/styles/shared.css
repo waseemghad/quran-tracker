@@ -19,7 +19,10 @@
   --radius-control: 12px;
   --radius-small: 7px;
 
-  /* Text is 1rem unless it is one of these. */
+  /* Text is 1rem unless it is one of these. A title is always clearly larger
+     than the text under it: first a screen or panel, then a section in it. */
+  --text-title: 1.5rem;
+  --text-heading: 1.2rem;
   --text-small: 0.9rem;
   --text-tiny: 0.82rem;
 
@@ -57,17 +60,18 @@ body {
 }
 
 h1 {
-  font-size: 1.4rem;
+  font-size: var(--text-title);
   margin: 0 0 6px;
   font-weight: 600;
 }
 
 h2 {
-  font-size: 1.05rem;
+  font-size: var(--text-heading);
   margin: 0 0 10px;
   font-weight: 600;
 }
 
+/* A quiet label above something, such as "Next to memorise". */
 h3 {
   font-size: var(--text-small);
   color: var(--muted);
@@ -141,9 +145,15 @@ h3 {
 @media (min-width: 700px) {
   :root {
     --screen-top: 40px;
+    --text-title: 1.75rem;
   }
-  h1 {
-    font-size: 1.75rem;
+}
+
+/* The narrowest phones: slightly smaller titles, so they stay on one line. */
+@media (max-width: 350px) {
+  :root {
+    --text-title: 1.35rem;
+    --text-heading: 1.1rem;
   }
 }
 
