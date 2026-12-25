@@ -30,9 +30,10 @@ export function PageSheet({ page, today, data, onClose }: Props) {
 
   return (
     <Sheet title={`Page ${page}`} onClose={onClose}>
-      <p className="muted">
-        Juz {info.juz} · <SurahNames numbers={info.surahs} />
-      </p>
+      <div className="title-and-tiles">
+        <span className="muted">Juz {info.juz}</span>
+        <SurahNames numbers={info.surahs} />
+      </div>
       {details.sections.map((section) => (
         <Fragment key={`${section.part.start}-${section.part.end}`}>
           {details.sections.length > 1 && <h3 className="part-heading">{partHeading(section.part)}</h3>}

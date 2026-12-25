@@ -11,13 +11,12 @@
 }
 
 .history-lines dt {
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   margin-top: 8px;
 }
 
 .history-lines dd {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 .chips {
@@ -30,7 +29,8 @@
   min-height: 40px;
   min-width: 52px;
   padding: 0 12px;
-  background: var(--accent-soft);
+  background: var(--job-soft);
+  color: var(--job-text);
   border-radius: 20px;
 }
 

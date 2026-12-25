@@ -1,55 +1,59 @@
 import { setShortTermRevised } from '../../db/actions';
-import { describeParts } from '../../logic/format';
+import { countPages, describeParts } from '../../logic/format';
 import { describeDays, partsDue } from '../../logic/shortTerm';
 import type { TodayView } from '../../logic/today';
 import { getPage } from '../../quran/quran';
+import { JobCard } from './JobCard';
 import { SurahNames } from './SurahNames';
 
 export function ShortTermSection({ view }: { view: TodayView }) {
   const items = view.shortTerm;
   const notYetTicked = items.filter((item) => !item.revisedToday);
 
-  return (
-    <section className="card">
-      <h2>Short-term revision</h2>
-      <p className={items.length === 0 ? 'muted' : 'summary'}>{view.shortTermSummary}</p>
+  if (items.length === 0) {
+    return (
+      <JobCard job="short-term" title="Short-term revision">
+        <p className="muted">{view.shortTermSummary}</p>
+      </JobCard>
+    );
+  }
 
-      {items.length > 0 && (
-        <>
-          <ul className="tick-list">
-            {items.map((item) => (
-              <li key={item.page}>
-                <label className={item.revisedToday ? 'tick-row ticked' : 'tick-row'}>
-                  <input
-                    type="checkbox"
-                    checked={item.revisedToday}
-                    onChange={(event) => setShortTermRevised(view.date, partsDue(item), event.target.checked)}
-                  />
-                  <span className="tick-text">
-                    <span className="page-title">
-                      {describeParts(partsDue(item))} <span className="muted">· Juz {getPage(item.page).juz}</span>
-                    </span>
-                    <span className="muted small">
-                      <SurahNames numbers={getPage(item.page).surahs} />
-                    </span>
-                    {/* Two parts on different days are too long to fit beside the page. */}
-                    {item.parts.length > 1 && <span className="progress-tag">{describeDays(item)}</span>}
+  return (
+    <JobCard
+      job="short-term"
+      title="Short-term revision"
+      finished={notYetTicked.length === 0 ? countPages(items.length) : null}
+      aside={
+        notYetTicked.length > 1 && (
+          <button className="compact" onClick={() => setShortTermRevised(view.date, notYetTicked.flatMap(partsDue), true)}>
+            Tick all
+          </button>
+        )
+      }
+    >
+      <p className="summary small">{view.shortTermSummary}</p>
+      <ul className="tick-list">
+        {items.map((item) => (
+          <li key={item.page}>
+            <label className={item.revisedToday ? 'tick-row ticked' : 'tick-row'}>
+              <input
+                type="checkbox"
+                checked={item.revisedToday}
+                onChange={(event) => setShortTermRevised(view.date, partsDue(item), event.target.checked)}
+              />
+              <span className="tick-text title-and-tiles">
+                <span>
+                  <span className="page-title">{describeParts(partsDue(item))}</span>
+                  <span className="progress-tag">
+                    Juz {getPage(item.page).juz} · {describeDays(item)}
                   </span>
-                  {item.parts.length === 1 && <span className="progress-tag">{describeDays(item)}</span>}
-                </label>
-              </li>
-            ))}
-          </ul>
-          {notYetTicked.length > 1 && (
-            <div className="buttons">
-              <button className="secondary" onClick={() => setShortTermRevised(view.date, notYetTicked.flatMap(partsDue), true)}>
-                Tick all
-              </button>
-            </div>
-          )}
-          {notYetTicked.length === 0 && <p className="done-note">All done for today.</p>}
-        </>
-      )}
-    </section>
+                </span>
+                <SurahNames numbers={getPage(item.page).surahs} />
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </JobCard>
   );
 }

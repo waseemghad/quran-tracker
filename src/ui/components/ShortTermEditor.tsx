@@ -31,7 +31,7 @@ export function ShortTermEditor({ section, changes, today, shortTermDays }: Prop
   }
 
   return (
-    <div className="edit-block">
+    <div className="edit-block short-term">
       <h3>Short-term revision</h3>
       <p className="muted small">
         {inShortTerm

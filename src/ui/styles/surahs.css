@@ -1,0 +1,41 @@
+/* Surah names, each in its own faint tile. */
+
+.surah-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* English on the left, Arabic on the right. Never breaks inside: if there is
+   no room, the whole tile moves to the next line. */
+.surah-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1px 8px;
+  border-radius: var(--radius-small);
+  background: var(--tile);
+  color: var(--text);
+  font-size: var(--text-tiny);
+  white-space: nowrap;
+}
+
+.arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  /* Amiri's marks reach well above and below the letters, so lines that
+     hold Arabic need extra height to avoid looking crammed. */
+  line-height: 1.9;
+  unicode-bidi: isolate;
+}
+
+/* A page's name with its surahs at the other end of the line, or underneath
+   when there is no room. */
+.title-and-tiles {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}

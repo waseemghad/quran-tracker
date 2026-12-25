@@ -20,7 +20,7 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - `src/db/`: Dexie (IndexedDB) schema, `actions/` (one function per change), `records.ts` (the only place
   records are written or removed), backup export/import.
 - `src/ui/`: React screens and components. Tabs: Today, Progress, History, Portions, Settings.
-  Styles are in `src/ui/styles/`; every colour is in `colours.css`.
+  Styles are in `src/ui/styles/`; every colour is in `colours.css` and every animation in `motion.css`.
 - `src/config.ts`: changeable defaults (short-term days, direction). Never hardcode them elsewhere.
 
 ## Rules
@@ -35,6 +35,11 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   `PartPicker`.
 - Portions are chosen by juz, part of a juz, surah or whole pages. The user does not want fractions of a page
   offered there (this replaces that part of `PROMPT-V2.md`), though the logic still handles them.
+- One colour per job: the classes `memorise` (purple), `short-term` (yellow) and `long-term` (brown) in `jobs.css` set
+  `--job…` for everything inside; buttons, ticks and notes use it and fall back to green. The user chose this
+  brighter yellow and darker brown, so the values in `colours.css` replace the table in `PROMPT-V2.md`. Text
+  contrast stays at 4.5:1 or better, and a word always goes with a colour.
+- Surah names are always shown with `SurahName`/`SurahNames`/`PortionSurahs` (tiles that never break inside).
 - Record ids are built from the fact (`src/logic/recordIds.ts`) so two devices make the same id; only custom
   portions have random ids. Every save goes through `saveRecord` and every delete through `removeRecord`,
   which stamp `updatedAt` and remember deletions.

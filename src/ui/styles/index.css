@@ -3,6 +3,8 @@
 @import './colours.css';
 @import './shared.css';
 @import './controls.css';
+@import './jobs.css';
+@import './surahs.css';
 @import './navigation.css';
 @import './sheets.css';
 @import './page-dates.css';
@@ -12,3 +14,4 @@
 @import './history.css';
 @import './portions.css';
 @import './settings.css';
+@import './motion.css';

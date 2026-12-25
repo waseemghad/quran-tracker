@@ -84,8 +84,9 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
                   onChange={() => onChange({ ...value, surahs: toggle(value.surahs, number) })}
                 />
                 <span className="tick-text">
-                  <span>
-                    {number}. <SurahName number={number} />
+                  <span className="line">
+                    <span className="surah-number muted">{number}</span>
+                    <SurahName number={number} />
                   </span>
                   <span className="muted small">{describeParts(wholePages(getSurah(number).pages))}</span>
                 </span>

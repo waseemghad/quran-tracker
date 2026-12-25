@@ -1,4 +1,4 @@
-import type { LocalDate } from '../logic/dates';
+import { daysBetween, type LocalDate } from '../logic/dates';
 
 /** "Tuesday 15 December 2026", from a stored "2026-12-15". */
 export function displayDate(date: LocalDate, withWeekday = true): string {
@@ -9,4 +9,15 @@ export function displayDate(date: LocalDate, withWeekday = true): string {
     month: 'long',
     year: 'numeric',
   }).format(new Date(year, month - 1, day));
+}
+
+/** "16 Dec", with the year only when it is six months away or more. */
+export function briefDate(date: LocalDate, today: LocalDate): string {
+  const [year, month, day] = date.split('-').map(Number);
+  const nearby = Math.abs(daysBetween(today, date)) < 180;
+  return new Date(year, month - 1, day).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: nearby ? undefined : 'numeric',
+  });
 }

@@ -1,13 +1,13 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { formatPageCount, partHeading } from '../../logic/format';
+import { formatPageCount } from '../../logic/format';
 import { pageDetailsOn } from '../../logic/pageDetails';
 import { progressSummary, type JuzProgress } from '../../logic/progress';
+import { statusRuns } from '../../logic/statusRuns';
 import { pagesOfJuz, surahsOnPages } from '../../quran/quran';
-import { PageDates } from '../components/PageDates';
-import { SurahNames } from '../components/SurahNames';
-import { useOpenPage } from '../openPage';
+import { PortionSurahs } from '../components/PortionSurahs';
+import { StatusRunList } from '../components/StatusRunList';
 
 interface Props {
   today: LocalDate;
@@ -66,8 +66,8 @@ function JuzBar({ juz }: { juz: JuzProgress }) {
 }
 
 function JuzPages({ juz, today, data, onBack }: { juz: number; today: LocalDate; data: StoredData; onBack: () => void }) {
-  const openPage = useOpenPage();
   const pages = pagesOfJuz(juz);
+  const runs = statusRuns(pages.map((page) => pageDetailsOn(page, today, data.facts, data.settings.shortTermDays)));
 
   return (
     <main className="screen">
@@ -76,37 +76,12 @@ function JuzPages({ juz, today, data, onBack }: { juz: number; today: LocalDate;
           ← All juz
         </button>
         <h1>Juz {juz}</h1>
-        <p className="muted small">
-          <SurahNames numbers={surahsOnPages(pages)} />
-        </p>
+        <PortionSurahs surahs={surahsOnPages(pages)} />
       </header>
-      <section className="card">
-        <ul className="plain-list">
-          {pages.map((page) => {
-            const { sections } = pageDetailsOn(page, today, data.facts, data.settings.shortTermDays);
-            const learned = sections.filter((section) => section.status.kind !== 'not-memorised');
-            const status = learned[0]?.status.kind ?? 'not-memorised';
-            return (
-              <li key={page}>
-                <button className={`page-row status-${status}`} onClick={() => openPage(page)}>
-                  <span className="page-title">Page {page}</span>
-                  {learned.length === 0 && <span className="muted small">Not memorised</span>}
-                  {learned.length > 0 &&
-                    sections.map((section) => (
-                      <Fragment key={section.part.start}>
-                        {sections.length > 1 && <span className="small">{partHeading(section.part)}</span>}
-                        {section.memorised ? (
-                          <PageDates section={section} />
-                        ) : (
-                          <span className="muted small">Not memorised</span>
-                        )}
-                      </Fragment>
-                    ))}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+      <section className="card page-list">
+        {runs.map((run) => (
+          <StatusRunList key={run.pages[0].details.page + run.kind} run={run} today={today} />
+        ))}
       </section>
     </main>
   );

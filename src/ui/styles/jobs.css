@@ -1,0 +1,122 @@
+/* The three jobs, each in its own colour on every screen. */
+
+/* Give anything one of these classes and everything inside it can use the
+   job's colours. Buttons, ticks and notes do so by themselves; outside a job
+   they are the app's green (see controls.css). */
+.memorise {
+  --job: var(--memorise);
+  --job-on: var(--memorise-on);
+  --job-text: var(--memorise-text);
+  --job-soft: var(--memorise-soft);
+}
+
+.short-term {
+  --job: var(--short-term);
+  --job-on: var(--short-term-on);
+  --job-text: var(--short-term-text);
+  --job-soft: var(--short-term-soft);
+}
+
+.long-term {
+  --job: var(--long-term);
+  --job-on: var(--long-term-on);
+  --job-text: var(--long-term-text);
+  --job-soft: var(--long-term-soft);
+}
+
+/* Words in the job's colour. */
+.job-ink {
+  color: var(--job-text);
+}
+
+/* A solid label such as "Short-term". */
+.job-label {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: var(--radius-small);
+  background: var(--job);
+  color: var(--job-on);
+  font-size: var(--text-tiny);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* The cards on Today. */
+.job {
+  border-left: 4px solid var(--job);
+}
+
+.job h2 {
+  margin: 0;
+  color: var(--job-text);
+}
+
+.job h3 {
+  margin-top: 6px;
+}
+
+.job-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* A finished job is one line, which opens again when tapped. */
+.job.finished {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.finished-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+
+.finished-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finished-text .muted {
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.done-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--job);
+  color: var(--job-on);
+  font-size: var(--text-tiny);
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+[aria-expanded='true'] > .chevron {
+  margin-bottom: -4px;
+  transform: rotate(-135deg);
+}
+
+.reopened {
+  padding-bottom: 14px;
+}

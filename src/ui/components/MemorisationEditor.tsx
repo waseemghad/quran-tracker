@@ -44,7 +44,7 @@ export function MemorisationEditor({ section, notLearned, today }: Props) {
   const unchanged = sameDate && isSamePart(part, section.part);
 
   return (
-    <div className="edit-block">
+    <div className="edit-block memorise">
       <h3>{memorised ? 'Memorised' : 'Record as memorised'}</h3>
       <PartPicker choices={choicesWithin(available, partHeading(available[0]))} value={part} onChange={setChosen} />
       <div className="form-row">

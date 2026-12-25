@@ -7,11 +7,15 @@ const NOT_RECORDED = 'Not recorded';
 
 const shortDate = (date: LocalDate) => displayDate(date, false);
 
-function statusLabel(status: Status): string {
+function StatusLabel({ status }: { status: Status }) {
   if (status.kind === 'not-memorised') return 'Not memorised';
-  if (status.kind === 'long-term') return 'Long-term revision';
-  if (status.period === null) return 'Short-term revision (starts tomorrow)';
-  return 'Short-term revision';
+  const startsTomorrow = status.kind === 'short-term' && status.period === null;
+  return (
+    <>
+      <span className={`${status.kind} job-label`}>{status.kind === 'long-term' ? 'Long-term' : 'Short-term'}</span>
+      {startsTomorrow && ' starts tomorrow'}
+    </>
+  );
 }
 
 /** The status and dates of a page, or of a part of it. The same in Progress and History. */
@@ -24,10 +28,12 @@ export function PageDates({ section }: { section: PageSection }) {
   return (
     <dl className={nothingRecorded ? 'dates nothing-recorded' : 'dates'}>
       <dt>Status</dt>
-      <dd>{statusLabel(section.status)}</dd>
-      <dt>Memorised</dt>
+      <dd>
+        <StatusLabel status={section.status} />
+      </dd>
+      <dt className="memorise job-ink">Memorised</dt>
       <DateValue text={!memorised ? '—' : memorised.date ? shortDate(memorised.date) : NOT_RECORDED} />
-      <dt>{section.shortTermEndIsFuture ? 'Short-term ends' : 'Short-term ended'}</dt>
+      <dt className="short-term job-ink">{section.shortTermEndIsFuture ? 'Short-term ends' : 'Short-term ended'}</dt>
       <DateValue text={shortTermEnd ? shortDate(shortTermEnd) : neverHadShortTerm ? NOT_RECORDED : '—'} />
       <dt>Last revised</dt>
       <DateValue text={lastRevised ? shortDate(lastRevised) : lastRevisedFallback(section)} />

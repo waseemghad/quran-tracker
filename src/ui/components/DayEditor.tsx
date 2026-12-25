@@ -43,7 +43,7 @@ export function DayEditor({ date, data, onClose }: Props) {
 
   return (
     <Sheet title={`Edit ${displayDate(date)}`} onClose={onClose}>
-      <div className="edit-block">
+      <div className="edit-block memorise">
         <h3>Memorised</h3>
         {memorised.length === 0 && <p className="muted small">Nothing recorded.</p>}
         {memorised.map((record) => (
@@ -60,7 +60,7 @@ export function DayEditor({ date, data, onClose }: Props) {
         />
       </div>
 
-      <div className="edit-block">
+      <div className="edit-block short-term">
         <h3>Short-term revision</h3>
         {shortTerm.length === 0 && <p className="muted small">Nothing recorded.</p>}
         {shortTerm.map((part) => (
@@ -86,7 +86,7 @@ export function DayEditor({ date, data, onClose }: Props) {
         />
       </div>
 
-      <div className="edit-block">
+      <div className="edit-block long-term">
         <h3>Long-term revision</h3>
         {longTerm.length === 0 && <p className="muted small">Nothing recorded.</p>}
         {longTerm.map((revision) => (

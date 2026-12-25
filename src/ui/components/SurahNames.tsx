@@ -1,11 +1,11 @@
 import { getSurah } from '../../quran/quran';
 
-/** A surah's English name with its Arabic name beside it, right to left. */
+/** A surah in its own faint tile: English on the left, Arabic on the right. It never breaks inside. */
 export function SurahName({ number }: { number: number }) {
   const surah = getSurah(number);
   return (
-    <span className="surah-name">
-      <span>{surah.englishName}</span>{' '}
+    <span className="surah-tile">
+      <span>{surah.englishName}</span>
       <span className="arabic" lang="ar" dir="rtl">
         {surah.arabicName}
       </span>
@@ -15,12 +15,9 @@ export function SurahName({ number }: { number: number }) {
 
 export function SurahNames({ numbers }: { numbers: number[] }) {
   return (
-    <span className="surah-names">
-      {numbers.map((number, index) => (
-        <span key={number}>
-          {index > 0 && <span className="separator"> · </span>}
-          <SurahName number={number} />
-        </span>
+    <span className="surah-tiles">
+      {numbers.map((number) => (
+        <SurahName key={number} number={number} />
       ))}
     </span>
   );

@@ -18,8 +18,7 @@ export function TodayScreen({ today, data, onOpenSetup }: Props) {
 
   return (
     <main className="screen">
-      <header className="screen-header">
-        <p className="muted">Today</p>
+      <header className="screen-header today-header">
         <h1>{displayDate(today)}</h1>
       </header>
 

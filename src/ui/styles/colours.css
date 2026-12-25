@@ -14,9 +14,25 @@
   --accent-soft: light-dark(#e3efe9, #22332c);
   --warning: light-dark(#8a5a00, #f0c36b);
   --danger: light-dark(#a4372c, #f08b7f);
-  --short-term: light-dark(#c9a24a, #d9b45e);
-  --memorising-card: light-dark(#fbf3dc, #2a2517);
-  --memorising-text: light-dark(#7a5600, #f0cf72);
+
+  /* One colour for each job: a strong fill (and the text on it), a colour for
+     words, and a soft background. In light mode yellow words have to be dark
+     to be readable. */
+  --memorise: light-dark(#6b4fa0, #a78bdc);
+  --memorise-text: light-dark(#6b4fa0, #c3aef0);
+  --memorise-soft: light-dark(#f0ebf8, #2a2538);
+  --memorise-on: light-dark(#ffffff, #1a1526);
+  --short-term: light-dark(#f5c400, #ffd53d);
+  --short-term-text: light-dark(#7a5f00, #ffdb57);
+  --short-term-soft: light-dark(#fff3bf, #352d08);
+  --short-term-on: light-dark(#2e2400, #241c00);
+  --long-term: light-dark(#653720, #8f5a3c);
+  --long-term-text: light-dark(#653720, #c48d6c);
+  --long-term-soft: light-dark(#efe3db, #2c1f18);
+  --long-term-on: light-dark(#ffffff, #ffffff);
+
+  /* Behind surah names. See-through, so it works on every card. */
+  --tile: light-dark(rgb(60 50 30 / 0.055), rgb(255 255 255 / 0.06));
   --backdrop: rgb(0 0 0 / 0.4);
 
   color-scheme: light dark;

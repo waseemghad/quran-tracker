@@ -3,6 +3,7 @@ import { completeLongTermPortion, swapTodaysPortion, undoSwap } from '../../db/a
 import { describeParts } from '../../logic/format';
 import type { Portion } from '../../logic/portions';
 import type { TodayView } from '../../logic/today';
+import { JobCard } from './JobCard';
 import { PortionSurahs } from './PortionSurahs';
 
 export function LongTermSection({ view }: { view: TodayView }) {
@@ -11,10 +12,9 @@ export function LongTermSection({ view }: { view: TodayView }) {
 
   if (!loop) {
     return (
-      <section className="card">
-        <h2>Long-term revision</h2>
+      <JobCard job="long-term" title="Long-term revision">
         <p className="muted">Nothing is in long-term revision yet.</p>
-      </section>
+      </JobCard>
     );
   }
 
@@ -24,16 +24,18 @@ export function LongTermSection({ view }: { view: TodayView }) {
   }
 
   return (
-    <section className="card">
-      <h2>Long-term revision</h2>
+    <JobCard job="long-term" title="Long-term revision" finished={loop.doneToday ? loop.portion.name : null}>
       <PortionSummary portion={loop.portion} />
-      <p className="muted small">
-        Portion {loop.position} of {loop.total}
+      <p className="loop-place muted small">
+        <span>
+          Portion {loop.position} of {loop.total}
+        </span>
+        <span>
+          {loop.doneToday ? 'Tomorrow' : 'Next'}: {loop.next.name}
+        </span>
       </p>
 
-      {loop.doneToday ? (
-        <p className="done-note">Done for today. Tomorrow: {loop.next.name}.</p>
-      ) : choosingSwap ? (
+      {loop.doneToday ? null : choosingSwap ? (
         <div className="form">
           <p className="label">Revise this portion today instead. The loop carries on from it.</p>
           <ul className="choice-list">
@@ -53,37 +55,34 @@ export function LongTermSection({ view }: { view: TodayView }) {
           </button>
         </div>
       ) : (
-        <>
-          <p className="muted small">Next: {loop.next.name}</p>
-          <div className="buttons">
-            <button className="primary" onClick={() => completeLongTermPortion(view.date, loop.portion)}>
-              Mark complete
+        <div className="buttons">
+          <button className="primary" onClick={() => completeLongTermPortion(view.date, loop.portion)}>
+            Mark complete
+          </button>
+          {loop.activeSwap && (
+            <button className="secondary" onClick={() => undoSwap(loop.activeSwap!.id)}>
+              Swap back
             </button>
-            {loop.activeSwap && (
-              <button className="secondary" onClick={() => undoSwap(loop.activeSwap!.id)}>
-                Swap back
-              </button>
-            )}
-            {view.loopPortions.length > 1 && (
-              <button className="secondary" onClick={() => setChoosingSwap(true)}>
-                Swap today's portion
-              </button>
-            )}
-          </div>
-        </>
+          )}
+          {view.loopPortions.length > 1 && (
+            <button className="secondary" onClick={() => setChoosingSwap(true)}>
+              Swap portion
+            </button>
+          )}
+        </div>
       )}
-    </section>
+    </JobCard>
   );
 }
 
 function PortionSummary({ portion }: { portion: Portion }) {
   return (
     <div className="portion-summary">
-      <div className="page-title">{portion.name}</div>
-      <div>{describeParts(portion.parts)}</div>
-      <div className="muted small">
-        <PortionSurahs surahs={portion.surahs} />
+      <div className="line">
+        <span className="page-title">{portion.name}</span>
+        <span>{describeParts(portion.parts)}</span>
       </div>
+      <PortionSurahs surahs={portion.surahs} />
     </div>
   );
 }

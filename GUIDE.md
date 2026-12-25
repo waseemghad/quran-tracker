@@ -3,12 +3,14 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: version 2, phase 2.** Version 1 (`PROMPT.md`) is complete and
+**Status: version 2, phase 3.** Version 1 (`PROMPT.md`) is complete and
 tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
 branch. Phase 1 changed how the app stores and works things out: everything is
 now measured in parts of a page. Phase 2 lets you use those parts on every
 screen: when memorising, revising and correcting something by hand. Portions
 are chosen in whole pages, or as a quarter, half or three quarters of a juz.
+Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
+tiles, and more compact screens.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -53,6 +55,7 @@ facts on the device and hands them to the screens.
 | `src/logic/upgradeVersion1.ts` | Converts version 1 data to version 2, for both the database and old backup files. |
 | `src/logic/progress.ts` | Pages memorised overall and per juz. |
 | `src/logic/pageDetails.ts` | A page's status and dates (memorised, short-term end, last revised), shown the same way everywhere. A page learned in parts has a section for each. |
+| `src/logic/statusRuns.ts` | Gathers neighbouring pages with the same status, so a juz's page list names each status once. |
 | `src/logic/history.ts` | What happened on each day, including what was **missed**, worked out rather than stored. |
 | `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
 | `src/db/actions/` | Every change the app can make, one function each, grouped by area: `memorisation.ts`, `shortTerm.ts`, `longTerm.ts`, `portions.ts`. |
@@ -73,10 +76,15 @@ facts on the device and hands them to the screens.
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
 | `src/ui/components/BottomNav.tsx` | The tabs at the bottom. |
-| `src/ui/screens/PortionsScreen.tsx` | The loop in order: move portions up or down, edit or delete custom ones. |
+| `src/ui/screens/PortionsScreen.tsx` | The loop in order. "Change order" shows the arrows; custom portions are edited and deleted in the editor. |
 | `src/ui/screens/PortionEditor.tsx` | Creating or editing a custom portion, with what it takes from the juz portions and which pages are still waiting. |
 | `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
-| `src/ui/components/PortionSurahs.tsx` | A portion's surahs, shortened when there are many. |
+| `src/ui/components/PortionRow.tsx` | One portion in that list. |
+| `src/ui/components/SurahNames.tsx` | A surah's name in its tile, English and Arabic. Used everywhere a surah is named. `PortionSurahs.tsx` beside it shortens the list when there are many. |
+| `src/ui/components/JobCard.tsx` | The coloured card around each section of Today. A finished one shrinks to a line. |
+| `src/ui/components/StatusRunList.tsx` | Pages joined by a coloured line on a juz's page. `PageRow.tsx` draws each page. |
+| `src/ui/components/Icons.tsx` | The drawings above the tab names. |
+| `src/ui/displayDate.ts` | Dates as words: "Tuesday 15 December 2026", or "15 Dec" where space is short. |
 | `src/ui/screens/SettingsScreen.tsx` | The list of settings. Each card is its own file in `src/ui/components/settings/`. |
 | `src/ui/theme.ts` | Applies light, dark or the device's setting (Settings → Appearance). |
 | `src/db/backup.ts` | Backup files: create, read, restore. Has its own version number. |
@@ -88,7 +96,7 @@ facts on the device and hands them to the screens.
 | `CLAUDE.md` | Short notes for future AI-assisted sessions: commands, structure, rules. |
 | `HOSTING.md` | Free hosting and installing on your phone. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
-| `src/ui/styles/` | All styling. `colours.css` holds every colour, `shared.css` and `controls.css` what every screen uses, then one file per area. `index.css` lists them in order. |
+| `src/ui/styles/` | All styling. `colours.css` holds every colour, `jobs.css` gives the three jobs theirs, `shared.css` and `controls.css` hold what every screen uses, `motion.css` every movement, then one file per area. `index.css` lists them in order. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
 
 ## Key ideas
@@ -114,6 +122,19 @@ that is Whole page, Half and Third. After the first third it is Rest of the
 page and Third: there is no Half, because the next half would skip a bit.
 `PartPicker` only draws the buttons it is given, so the rules stay in one place
 that can be tested.
+
+**A colour for each job.** Memorising is purple, short-term yellow and
+long-term brown, on every screen. `colours.css` sets the colours. Giving any
+element the class `memorise`, `short-term` or `long-term` (in `jobs.css`) sets
+`--job` and its companions for everything inside it. A main button is written
+once, as "the job's colour, or green if there is none", so the same button is
+purple inside a memorising section and green everywhere else.
+
+**The line on a juz's page.** `statusRuns` turns a list of pages into runs, such
+as "long-term 242 to 244, short-term 245 to 249". `StatusRunList` draws one
+line for each run and names its status once. The name follows as you
+scroll, using CSS's `position: sticky`. A page whose halves have different
+statuses appears in both runs.
 
 **Pieces.** Two halves of a page can have different dates, so a status belongs
 to a piece of a page, not to the page. `piecesOf` in `pageStatus.ts` cuts each
@@ -211,12 +232,15 @@ revised short-term on this date". Dexie tells `useStoredData` the table
 changed, everything is re-read, `buildTodayView` runs again and the page now
 shows as ticked. Unticking deletes that fact, and remembers it was deleted.
 
+When every page is ticked the section shrinks to one line, which `JobCard`
+opens again when you tap it, so a mistake can still be unticked.
+
 **The long-term portion:** "Mark complete" calls `completeLongTermPortion`,
 which saves "juz 4 (these parts) completed on this date, moving the loop".
 The loop logic now finds this completion as its most recent fact, so today
 shows the portion as done and tomorrow shows the next one.
 
-**A swap:** "Swap today's portion" saves "from today the loop is at juz 28".
+**A swap:** "Swap portion" saves "from today the loop is at juz 28".
 That becomes the most recent fact, so juz 28 is due and the loop carries on
 after it. "Swap back" deletes that fact, so the loop is where it was.
 

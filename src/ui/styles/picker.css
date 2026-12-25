@@ -23,6 +23,11 @@
   font-weight: 600;
 }
 
+/* Numbers take the same width, so the names line up. */
+.surah-number {
+  min-width: 2em;
+}
+
 /* How much of a page: whole, half, third. */
 .part-picker {
   flex-basis: 100%;
@@ -46,7 +51,7 @@
 }
 
 .part-button.selected {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--job-soft, var(--accent-soft));
+  border-color: var(--job, var(--accent));
   font-weight: 600;
 }

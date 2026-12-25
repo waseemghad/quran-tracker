@@ -1,0 +1,51 @@
+/* Small, quick movements when something is ticked or opened. They only soften
+   a change; nothing waits for them. */
+
+:root {
+  --quick: 160ms ease-out;
+}
+
+button {
+  transition: background-color var(--quick);
+}
+
+.tick-text {
+  transition: opacity var(--quick);
+}
+
+.chevron {
+  transition: transform var(--quick);
+}
+
+.finished-line,
+.reopened,
+.job .form,
+.sheet-backdrop {
+  animation: fade-in var(--quick);
+}
+
+.sheet {
+  animation: rise var(--quick);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+/* The device's "reduce motion" setting turns all of it off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

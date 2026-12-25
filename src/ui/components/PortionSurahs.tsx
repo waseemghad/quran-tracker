@@ -6,9 +6,12 @@ const MAX_SURAHS_LISTED = 4;
 export function PortionSurahs({ surahs }: { surahs: number[] }) {
   if (surahs.length > MAX_SURAHS_LISTED) {
     return (
-      <>
-        <SurahName number={surahs[0]} /> to <SurahName number={surahs[surahs.length - 1]} /> · {surahs.length} surahs
-      </>
+      <span className="surah-tiles muted small">
+        <SurahName number={surahs[0]} />
+        <span>to</span>
+        <SurahName number={surahs[surahs.length - 1]} />
+        <span>{surahs.length} surahs</span>
+      </span>
     );
   }
   return <SurahNames numbers={surahs} />;

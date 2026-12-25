@@ -1,10 +1,24 @@
 /* The Today screen. */
 
-.question {
-  background: var(--accent-soft);
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 8px;
+/* A very faint pattern of eight-pointed stars behind the date, fading out
+   downwards and at the sides. It is a mask, so its colour is the app's green. */
+.today-header {
+  position: relative;
+  margin: calc(-1 * var(--screen-top)) -16px 0;
+  padding: var(--screen-top) 16px 6px;
+}
+
+.today-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0.13;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none' stroke='black'%3E%3Cpath d='M12 12h20v20H12zM22 7.9 36.1 22 22 36.1 7.9 22zM0 22h7.9M36.1 22H44M22 0v7.9M22 36.1V44'/%3E%3C/svg%3E"),
+    linear-gradient(black, transparent), linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-composite: intersect;
 }
 
 .question-text {
@@ -14,4 +28,26 @@
 
 .welcome p {
   margin-top: 0;
+}
+
+.job .tick-list {
+  margin-top: 2px;
+}
+
+.job .tick-text .page-title {
+  display: block;
+  line-height: 1.3;
+}
+
+/* "Portion 4 of 15" and "Next: Juz 5" at either end of one line. */
+.loop-place {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 6px 0 0;
+}
+
+.portion-summary .surah-tiles {
+  margin-top: 6px;
 }

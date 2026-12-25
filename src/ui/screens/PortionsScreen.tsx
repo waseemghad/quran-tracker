@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { deleteCustomPortion, savePortionOrder } from '../../db/actions';
+import { savePortionOrder } from '../../db/actions';
 import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describeParts } from '../../logic/format';
 import { nextPartToMemorise } from '../../logic/nextPage';
 import { longTermPartsOn } from '../../logic/pageStatus';
 import { buildAllPortions, portionBeingMemorised, type Portion } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
-import { PortionSurahs } from '../components/PortionSurahs';
+import { PortionRow } from '../components/PortionRow';
 import { PortionEditor } from './PortionEditor';
 
 interface Props {
@@ -19,6 +18,7 @@ interface Props {
 export function PortionsScreen({ today, data }: Props) {
   // null: the list. 'new': creating a portion. Otherwise the id being edited.
   const [editing, setEditing] = useState<string | null>(null);
+  const [reordering, setReordering] = useState(false);
   const { facts, settings } = data;
 
   const longTermParts = longTermPartsOn(today, facts, settings.shortTermDays);
@@ -58,11 +58,6 @@ export function PortionsScreen({ today, data }: Props) {
     await savePortionOrder(order);
   }
 
-  async function remove(portion: Portion) {
-    if (!window.confirm(`Delete the portion "${portion.name}"? Its pages go back to their juz portions.`)) return;
-    await deleteCustomPortion(portion.id);
-  }
-
   return (
     <main className="screen">
       <header className="screen-header">
@@ -73,65 +68,59 @@ export function PortionsScreen({ today, data }: Props) {
       </header>
 
       <div className="buttons">
-        <button className="primary" onClick={() => setEditing('new')}>
-          New custom portion
-        </button>
+        {!reordering && (
+          <button className="primary" onClick={() => setEditing('new')}>
+            New custom portion
+          </button>
+        )}
+        {shown.length > 1 && (
+          <button className={reordering ? 'primary' : 'secondary'} onClick={() => setReordering(!reordering)}>
+            {reordering ? 'Done' : 'Change order'}
+          </button>
+        )}
       </div>
 
       {shown.length === 0 && <p className="muted">Nothing is in long-term revision yet.</p>}
 
       <ol className="portion-list">
         {shown.map((portion, index) => {
-          const position = loopIds.indexOf(portion.id) + 1;
           const isToday = loop?.portion.id === portion.id;
-          const isMemorising = portion === memorising;
-          const classes = ['card', 'portion-item', isToday && 'today', isMemorising && 'memorising'];
           return (
-            <li key={portion.id} className={classes.filter(Boolean).join(' ')}>
-              <div className="portion-main">
-                <div className="portion-heading">
-                  <span className="portion-position">{position > 0 ? position : '–'}</span>
-                  <span className="page-title">{portion.name}</span>
-                  {isToday && <span className="badge">{loop?.doneToday ? 'Done today' : 'Today'}</span>}
-                  {isMemorising && <span className="badge memorising-badge">Memorising</span>}
+            <PortionRow
+              key={portion.id}
+              portion={portion}
+              position={loopIds.includes(portion.id) ? loopIds.indexOf(portion.id) + 1 : null}
+              today={!isToday ? null : loop.doneToday ? 'done' : 'due'}
+              isMemorising={portion === memorising}
+              brief={reordering}
+            >
+              {reordering ? (
+                <div className="move-buttons">
+                  <button
+                    className="secondary"
+                    aria-label={`Move ${portion.name} up`}
+                    disabled={index === 0}
+                    onClick={() => move(portion, -1)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    className="secondary"
+                    aria-label={`Move ${portion.name} down`}
+                    disabled={index === shown.length - 1}
+                    onClick={() => move(portion, 1)}
+                  >
+                    ↓
+                  </button>
                 </div>
-                <div>{portion.parts.length > 0 ? describeParts(portion.parts) : 'Nothing to revise yet'}</div>
-                {portion.surahs.length > 0 && (
-                  <div className="muted small">
-                    <PortionSurahs surahs={portion.surahs} />
-                  </div>
-                )}
-                {portion.kind === 'custom' && portion.waitingParts.length > 0 && (
-                  <p className="muted small">
-                    Not in long-term revision yet: {describeParts(portion.waitingParts).toLowerCase()}. They join
-                    automatically once they qualify.
-                  </p>
-                )}
-                {portion.kind === 'custom' && (
-                  <div className="buttons">
-                    <button className="secondary" onClick={() => setEditing(portion.id)}>
-                      Edit
-                    </button>
-                    <button className="link danger" onClick={() => remove(portion)}>
-                      Delete
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div className="move-buttons">
-                <button className="secondary" aria-label={`Move ${portion.name} up`} disabled={index === 0} onClick={() => move(portion, -1)}>
-                  ↑
-                </button>
-                <button
-                  className="secondary"
-                  aria-label={`Move ${portion.name} down`}
-                  disabled={index === shown.length - 1}
-                  onClick={() => move(portion, 1)}
-                >
-                  ↓
-                </button>
-              </div>
-            </li>
+              ) : (
+                portion.kind === 'custom' && (
+                  <button className="link" aria-label={`Edit ${portion.name}`} onClick={() => setEditing(portion.id)}>
+                    Edit
+                  </button>
+                )
+              )}
+            </PortionRow>
           );
         })}
       </ol>

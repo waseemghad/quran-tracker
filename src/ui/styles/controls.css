@@ -1,4 +1,5 @@
-/* Buttons, form fields and tick lists, used on every screen. */
+/* Buttons, form fields and tick lists, used on every screen. Inside a job's
+   section they take its colour (--job, see jobs.css); elsewhere they are green. */
 
 button,
 input,
@@ -10,7 +11,7 @@ select {
 button {
   min-height: var(--tap);
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   cursor: pointer;
 }
@@ -21,8 +22,8 @@ button:disabled {
 }
 
 button.primary {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--job, var(--accent));
+  color: var(--job-on, var(--accent-text));
   font-weight: 600;
 }
 
@@ -35,9 +36,27 @@ button.link {
   background: none;
   border: none;
   padding: 0 4px;
-  color: var(--accent);
+  color: var(--job-text, var(--accent));
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* A small button beside a heading. The area around it still counts as the button. */
+button.compact {
+  position: relative;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-small);
+  background: var(--job, var(--accent));
+  color: var(--job-on, var(--accent-text));
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+button.compact::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 button:focus-visible,
@@ -49,8 +68,8 @@ input:focus-visible {
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 12px;
   align-items: center;
 }
 
@@ -74,7 +93,7 @@ select,
 
 .label {
   display: block;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   color: var(--muted);
   margin-bottom: 4px;
 }
@@ -86,7 +105,7 @@ input[type='date'],
 select {
   min-height: var(--tap);
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: var(--background);
 }
@@ -104,7 +123,8 @@ input[type='checkbox'],
 input[type='radio'] {
   width: 24px;
   height: 24px;
-  accent-color: var(--accent);
+  margin: 0;
+  accent-color: var(--job, var(--accent));
   flex-shrink: 0;
 }
 
@@ -129,8 +149,8 @@ input.wide {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  padding: 6px 2px;
+  min-height: var(--tap);
+  padding: 5px 0;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
 }
@@ -149,10 +169,18 @@ li:last-child .tick-row {
   opacity: 0.6;
 }
 
+/* Something to answer, and the note that confirms it. */
+.question,
+.done-note {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--job-soft, var(--accent-soft));
+}
+
 .progress-tag {
-  font-size: 0.85rem;
+  font-size: var(--text-tiny);
   color: var(--muted);
-  white-space: nowrap;
 }
 
 .choice-button {

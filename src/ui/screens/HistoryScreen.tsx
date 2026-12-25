@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
 import { describeParts } from '../../logic/format';
@@ -114,28 +114,32 @@ function HistoryDayCard({ day, onEdit }: { day: HistoryDay; onEdit: () => void }
       </div>
       <dl className="history-lines">
         {day.memorised.length > 0 && (
-          <HistoryLine label="Memorised">
+          <HistoryLine job="memorise" label="Memorised">
             <PageChips parts={day.memorised} />
           </HistoryLine>
         )}
         {day.shortTermRevised.length > 0 && (
-          <HistoryLine label="Short-term revised">
+          <HistoryLine job="short-term" label="Short-term revised">
             <PageChips parts={day.shortTermRevised} />
           </HistoryLine>
         )}
         {day.shortTermMissed.length > 0 && (
-          <HistoryLine label="Short-term missed">
+          <HistoryLine job="short-term" label="Short-term missed">
             <PageChips parts={day.shortTermMissed} missed />
           </HistoryLine>
         )}
         {day.longTermRevised.map((entry) => (
-          <HistoryLine key={entry.recordId} label="Long-term revised">
+          <HistoryLine key={entry.recordId} job="long-term" label="Long-term revised">
             {entry.portionName} · {describeParts(entry.parts)}
           </HistoryLine>
         ))}
-        {day.longTermMissed && <HistoryLine label="Long-term">Missed</HistoryLine>}
+        {day.longTermMissed && (
+          <HistoryLine job="long-term" label="Long-term">
+            Missed
+          </HistoryLine>
+        )}
         {day.finishedShortTerm.length > 0 && (
-          <HistoryLine label="Finished short-term">
+          <HistoryLine job="short-term" label="Finished short-term">
             <PageChips parts={day.finishedShortTerm} />
           </HistoryLine>
         )}
@@ -144,11 +148,18 @@ function HistoryDayCard({ day, onEdit }: { day: HistoryDay; onEdit: () => void }
   );
 }
 
-function HistoryLine({ label, children }: { label: string; children: React.ReactNode }) {
+interface HistoryLineProps {
+  /** Also the class name that gives the line its colour (see jobs.css). */
+  job: 'memorise' | 'short-term' | 'long-term';
+  label: string;
+  children: ReactNode;
+}
+
+function HistoryLine({ job, label, children }: HistoryLineProps) {
   return (
-    <>
-      <dt>{label}</dt>
+    <div className={job}>
+      <dt className="job-ink">{label}</dt>
       <dd>{children}</dd>
-    </>
+    </div>
   );
 }

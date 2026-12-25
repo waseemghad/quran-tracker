@@ -6,6 +6,7 @@ import type { PagePart } from '../../logic/parts';
 import type { TodayView } from '../../logic/today';
 import type { MemorisingDirection, Settings } from '../../logic/types';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
+import { JobCard } from './JobCard';
 import { PageDetails } from './PageDetails';
 import { RecordPagesForm } from './RecordPagesForm';
 
@@ -22,9 +23,7 @@ export function MemorisationSection({ view, settings, learned }: Props) {
   const step = settings.direction === 'forwards' ? 1 : -1;
 
   return (
-    <section className="card">
-      <h2>Memorisation</h2>
-
+    <JobCard job="memorise" title="Memorisation">
       {view.askDailyQuestion && !recording && (
         <div className="question">
           <p className="question-text">Have you memorised anything new today?</p>
@@ -56,7 +55,7 @@ export function MemorisationSection({ view, settings, learned }: Props) {
             </p>
           )}
 
-          <h3>Page to memorise next</h3>
+          <h3>Next to memorise</h3>
           {view.nextPart === null ? (
             <p>Every page is memorised.</p>
           ) : (
@@ -68,8 +67,8 @@ export function MemorisationSection({ view, settings, learned }: Props) {
           ) : (
             <div className="buttons">
               {!view.askDailyQuestion && (
-                <button className="secondary" onClick={() => setRecording(true)}>
-                  Record a page memorised today
+                <button className="primary" onClick={() => setRecording(true)}>
+                  Record a page
                 </button>
               )}
               <button className="link" onClick={() => setChangingNextPage(true)}>
@@ -79,7 +78,7 @@ export function MemorisationSection({ view, settings, learned }: Props) {
           )}
         </>
       )}
-    </section>
+    </JobCard>
   );
 }
 

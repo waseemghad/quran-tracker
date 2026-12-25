@@ -34,6 +34,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin-bottom: 8px;
 }
 
 .sheet-header h2 {
@@ -44,6 +45,11 @@
   border-top: 1px solid var(--border);
   margin-top: 16px;
   padding-top: 4px;
+}
+
+.edit-block h3 {
+  color: var(--job-text);
+  font-weight: 600;
 }
 
 /* A page learned in parts: each part has its own heading and tools. */
