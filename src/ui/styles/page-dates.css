@@ -3,12 +3,18 @@
 .dates {
   display: grid;
   grid-template-columns: auto 1fr;
+  align-items: baseline;
   gap: 4px 16px;
   margin: 12px 0;
 }
 
-.dates dt:not(.job-ink) {
-  color: var(--muted);
+.dates dt {
+  font-weight: 600;
+}
+
+/* "Status" leads the list, so it is a little larger than the labels under it. */
+.dates .dates-title {
+  font-size: 1.15rem;
 }
 
 .dates dd {

@@ -27,7 +27,7 @@ export function PageDates({ section }: { section: PageSection }) {
   const nothingRecorded = memorised?.date === null && !lastRevised;
   return (
     <dl className={nothingRecorded ? 'dates nothing-recorded' : 'dates'}>
-      <dt>Status</dt>
+      <dt className="dates-title">Status</dt>
       <dd>
         <StatusLabel status={section.status} />
       </dd>
@@ -35,7 +35,7 @@ export function PageDates({ section }: { section: PageSection }) {
       <DateValue text={!memorised ? '—' : memorised.date ? shortDate(memorised.date) : NOT_RECORDED} />
       <dt className="short-term job-ink">{section.shortTermEndIsFuture ? 'Short-term ends' : 'Short-term ended'}</dt>
       <DateValue text={shortTermEnd ? shortDate(shortTermEnd) : neverHadShortTerm ? NOT_RECORDED : '—'} />
-      <dt>Last revised</dt>
+      <dt className="long-term job-ink">Last revised</dt>
       <DateValue text={lastRevised ? shortDate(lastRevised) : lastRevisedFallback(section)} />
     </dl>
   );
