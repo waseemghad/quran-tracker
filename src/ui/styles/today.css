@@ -1,0 +1,17 @@
+/* The Today screen. */
+
+.question {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+
+.question-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.welcome p {
+  margin-top: 0;
+}

@@ -1,0 +1,23 @@
+/* A page's dates, shown the same way in Progress and in its details. */
+
+.dates {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 16px;
+  margin: 8px 0;
+}
+
+.dates dt {
+  color: var(--muted);
+}
+
+.dates dd {
+  margin: 0;
+}
+
+/* Pages added without dates: their empty values stay quiet. */
+.nothing-recorded dd,
+dd.not-recorded {
+  color: var(--muted);
+  opacity: 0.7;
+}

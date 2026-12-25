@@ -1,0 +1,31 @@
+/* Every colour in the app, and nowhere else. Each one is
+   light-dark(light value, dark value). Which value is used follows
+   color-scheme below: the device's setting, unless Settings → Appearance
+   chooses light or dark (see data-theme and theme.ts). */
+
+:root {
+  --background: light-dark(#f6f4ef, #121614);
+  --card: light-dark(#ffffff, #1b211e);
+  --text: light-dark(#1f2722, #e8ede9);
+  --muted: light-dark(#5d6a62, #a3b0a8);
+  --border: light-dark(#e2ddd2, #2d3631);
+  --accent: light-dark(#2f6f5e, #7cc4ab);
+  --accent-text: light-dark(#ffffff, #0e1a15);
+  --accent-soft: light-dark(#e3efe9, #22332c);
+  --warning: light-dark(#8a5a00, #f0c36b);
+  --danger: light-dark(#a4372c, #f08b7f);
+  --short-term: light-dark(#c9a24a, #d9b45e);
+  --memorising-card: light-dark(#fbf3dc, #2a2517);
+  --memorising-text: light-dark(#7a5600, #f0cf72);
+  --backdrop: rgb(0 0 0 / 0.4);
+
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,81 @@
+/* The Portions screen and the portion editor. */
+
+.portion-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.portion-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.portion-item.today {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.portion-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.portion-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portion-position {
+  color: var(--muted);
+  min-width: 1.5em;
+}
+
+.badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.move-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.move-buttons button {
+  padding: 0;
+  width: var(--tap);
+}
+
+.portion-footer p {
+  margin: 0 0 4px;
+}
+
+/* The portion editor sits above the bottom tabs, so its footer stops above them. */
+.sticky-footer.portion-footer {
+  bottom: calc(61px + env(safe-area-inset-bottom));
+}
+
+/* The portion holding the next page to memorise. */
+.portion-item.memorising {
+  background: var(--memorising-card);
+  color: var(--memorising-text);
+}
+
+.portion-item.memorising .muted {
+  color: var(--memorising-text);
+  opacity: 0.85;
+}
+
+.badge.memorising-badge {
+  background: transparent;
+  color: var(--memorising-text);
+  border: 1px solid var(--memorising-text);
+}

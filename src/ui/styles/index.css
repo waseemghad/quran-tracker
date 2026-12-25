@@ -1,0 +1,14 @@
+/* All the styling, in order. Later files can adjust what earlier ones set. */
+
+@import './colours.css';
+@import './shared.css';
+@import './controls.css';
+@import './navigation.css';
+@import './sheets.css';
+@import './page-dates.css';
+@import './picker.css';
+@import './today.css';
+@import './progress.css';
+@import './history.css';
+@import './portions.css';
+@import './settings.css';
