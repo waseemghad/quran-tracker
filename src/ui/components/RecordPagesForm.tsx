@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { recordMemorisedPages } from '../../db/actions';
+import { recordMemorised } from '../../db/actions';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
+import { wholePage, wholePages } from '../../logic/parts';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
 import { PageDetails } from './PageDetails';
 
@@ -33,9 +34,9 @@ export function RecordPagesForm({ date, suggestedPage, step, onDone, onCancel }:
   }
 
   async function save() {
-    const { alreadyMemorised } = await recordMemorisedPages(date, parsedPages);
+    const { alreadyMemorised } = await recordMemorised(date, wholePages(parsedPages));
     if (alreadyMemorised.length > 0) {
-      setMessage(`Already recorded, so left as before: ${describePages(alreadyMemorised).toLowerCase()}.`);
+      setMessage(`Already recorded, so left as before: ${describeParts(alreadyMemorised).toLowerCase()}.`);
       return;
     }
     onDone();
@@ -56,7 +57,7 @@ export function RecordPagesForm({ date, suggestedPage, step, onDone, onCancel }:
               onChange={(event) => changePage(index, event.target.value)}
             />
           </label>
-          {isValidPage(Number(page)) && <PageDetails page={Number(page)} />}
+          {isValidPage(Number(page)) && <PageDetails part={wholePage(Number(page))} />}
           {pages.length > 1 && (
             <button className="link" onClick={() => setPages(pages.filter((_, i) => i !== index))}>
               Remove

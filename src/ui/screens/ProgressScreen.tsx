@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
+import { formatPageCount, partName } from '../../logic/format';
 import { pageDetailsOn } from '../../logic/pageDetails';
 import { progressSummary, type JuzProgress } from '../../logic/progress';
 import { pagesOfJuz, surahsOnPages } from '../../quran/quran';
-import { PageDates } from '../components/PageSheet';
+import { PageDates } from '../components/PageDates';
 import { SurahNames } from '../components/SurahNames';
 import { useOpenPage } from '../openPage';
 
@@ -26,7 +27,7 @@ export function ProgressScreen({ today, data }: Props) {
       <header className="screen-header">
         <h1>Progress</h1>
         <p className="big-number">
-          {summary.memorisedPages} <span className="muted">of {summary.totalPages} pages</span>
+          {formatPageCount(summary.memorisedPages)} <span className="muted">of {summary.totalPages} pages</span>
         </p>
         <p className="muted">{summary.percent}% memorised</p>
       </header>
@@ -39,7 +40,7 @@ export function ProgressScreen({ today, data }: Props) {
                 <span className="juz-row-name">Juz {juz.juz}</span>
                 <JuzBar juz={juz} />
                 <span className="muted small juz-row-count">
-                  {juz.memorised}/{juz.totalPages}
+                  {formatPageCount(juz.memorised)}/{juz.totalPages}
                 </span>
               </button>
             </li>
@@ -82,16 +83,20 @@ function JuzPages({ juz, today, data, onBack }: { juz: number; today: LocalDate;
       <section className="card">
         <ul className="plain-list">
           {pages.map((page) => {
-            const details = pageDetailsOn(page, today, data.facts, data.settings.shortTermDays);
+            const { sections } = pageDetailsOn(page, today, data.facts, data.settings.shortTermDays);
+            const learned = sections.filter((section) => section.status.kind !== 'not-memorised');
+            const status = learned[0]?.status.kind ?? 'not-memorised';
             return (
               <li key={page}>
-                <button className={`page-row status-${details.status.kind}`} onClick={() => openPage(page)}>
+                <button className={`page-row status-${status}`} onClick={() => openPage(page)}>
                   <span className="page-title">Page {page}</span>
-                  {details.status.kind !== 'not-memorised' ? (
-                    <PageDates details={details} />
-                  ) : (
-                    <span className="muted small">Not memorised</span>
-                  )}
+                  {learned.length === 0 && <span className="muted small">Not memorised</span>}
+                  {learned.map((section) => (
+                    <Fragment key={section.part.start}>
+                      {sections.length > 1 && <span className="muted small">{partName(section.part)}</span>}
+                      <PageDates section={section} />
+                    </Fragment>
+                  ))}
                 </button>
               </li>
             );

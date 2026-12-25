@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
 import { buildHistory, historyWindowStart, trackingStartDate, type HistoryDay } from '../../logic/history';
 import { TOTAL_JUZ } from '../../quran/quran';
 import { DayEditor } from '../components/DayEditor';
@@ -115,28 +115,28 @@ function HistoryDayCard({ day, onEdit }: { day: HistoryDay; onEdit: () => void }
       <dl className="history-lines">
         {day.memorised.length > 0 && (
           <HistoryLine label="Memorised">
-            <PageChips pages={day.memorised.map((entry) => entry.page)} />
+            <PageChips parts={day.memorised} />
           </HistoryLine>
         )}
         {day.shortTermRevised.length > 0 && (
           <HistoryLine label="Short-term revised">
-            <PageChips pages={day.shortTermRevised.map((entry) => entry.page)} />
+            <PageChips parts={day.shortTermRevised} />
           </HistoryLine>
         )}
         {day.shortTermMissed.length > 0 && (
           <HistoryLine label="Short-term missed">
-            <PageChips pages={day.shortTermMissed} missed />
+            <PageChips parts={day.shortTermMissed} missed />
           </HistoryLine>
         )}
         {day.longTermRevised.map((entry) => (
           <HistoryLine key={entry.recordId} label="Long-term revised">
-            {entry.portionName} · {describePages(entry.pages)}
+            {entry.portionName} · {describeParts(entry.parts)}
           </HistoryLine>
         ))}
         {day.longTermMissed && <HistoryLine label="Long-term">Missed</HistoryLine>}
         {day.finishedShortTerm.length > 0 && (
           <HistoryLine label="Finished short-term">
-            <PageChips pages={day.finishedShortTerm} />
+            <PageChips parts={day.finishedShortTerm} />
           </HistoryLine>
         )}
       </dl>

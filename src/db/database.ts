@@ -5,22 +5,21 @@
 // released, or saved data could be lost. To change the schema, add a new
 // block with the next number below the others, and give it an `.upgrade()`
 // function if existing records need converting. Dexie runs every block a
-// device has not seen yet, in order, when the app opens.
+// device has not seen yet, in order, when the app opens. If an upgrade fails
+// part way, the browser undoes all of it and the old data is untouched.
 
-import Dexie, { type EntityTable } from 'dexie';
-import type { LocalDate } from '../logic/dates';
-import type { CustomPortion, LoopStart, Memorisation, RevisionRecord, Settings, ShortTermEvent } from '../logic/types';
-
-/** The answer to "Have you memorised a new page today?", so it is asked once a day. */
-export interface DailyAnswer {
-  date: LocalDate;
-  answer: 'yes' | 'not-yet';
-}
-
-/** Settings are kept as a single record with this fixed id. */
-export interface SettingsRecord extends Settings {
-  id: 'settings';
-}
+import Dexie, { type EntityTable, type Transaction } from 'dexie';
+import type {
+  CustomPortion,
+  DailyAnswer,
+  Deletion,
+  LoopStart,
+  Memorisation,
+  RevisionRecord,
+  SettingRecord,
+  ShortTermEvent,
+} from '../logic/types';
+import { upgradeVersion1, type Version1Data } from '../logic/upgradeVersion1';
 
 export const DATABASE_NAME = 'quran-tracker';
 
@@ -31,13 +30,15 @@ export class TrackerDatabase extends Dexie {
   customPortions!: EntityTable<CustomPortion, 'id'>;
   loopStarts!: EntityTable<LoopStart, 'id'>;
   dailyAnswers!: EntityTable<DailyAnswer, 'date'>;
-  settings!: EntityTable<SettingsRecord, 'id'>;
+  settings!: EntityTable<SettingRecord, 'id'>;
+  deletions!: EntityTable<Deletion, 'id'>;
 
   constructor() {
     super(DATABASE_NAME);
 
-    // Version 1. Each string lists the primary key first, then the fields
-    // we look records up by. Other fields are stored but not indexed.
+    // Version 1: whole pages only. Each string lists the primary key first,
+    // then the fields we look records up by. Other fields are stored but not
+    // indexed.
     this.version(1).stores({
       memorisations: 'id, &page, date',
       shortTermEvents: 'id, page, date',
@@ -47,6 +48,38 @@ export class TrackerDatabase extends Dexie {
       dailyAnswers: 'date',
       settings: 'id',
     });
+
+    // Version 2: parts of pages, ids built from the facts, one record per
+    // setting, and remembered deletions.
+    this.version(2)
+      .stores({
+        memorisations: 'id, part.page, date',
+        shortTermEvents: 'id, part.page, date',
+        deletions: 'id',
+      })
+      .upgrade(convertVersion1Tables);
+  }
+}
+
+async function convertVersion1Tables(transaction: Transaction): Promise<void> {
+  const tables: (keyof Version1Data)[] = [
+    'memorisations',
+    'shortTermEvents',
+    'revisions',
+    'customPortions',
+    'loopStarts',
+    'dailyAnswers',
+    'settings',
+  ];
+  const old = {} as Record<keyof Version1Data, unknown[]>;
+  for (const name of tables) old[name] = await transaction.table(name).toArray();
+
+  const upgraded = upgradeVersion1(old as unknown as Version1Data);
+
+  // The ids change, so each table is emptied and filled again.
+  for (const name of tables) {
+    await transaction.table(name).clear();
+    await transaction.table(name).bulkAdd(upgraded[name]);
   }
 }
 

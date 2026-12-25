@@ -2,34 +2,30 @@
 // "Missed" is never stored; it is the absence of a revision on a day one was due.
 
 import { addDays, datesInRange, type LocalDate } from './dates';
-import { longTermPagesOn, shortTermPeriodsOf } from './pageStatus';
+import { activeShortTermPeriod, piecesOf, statusOn } from './pageStatus';
+import { joinParts, subtractParts, type PagePart } from './parts';
 import { isJuzPortionId } from './portions';
+import { shortTermRevisedOn } from './shortTerm';
 import type { CustomPortion, Facts } from './types';
 import { juzOfPage } from '../quran/quran';
-
-export interface RecordedPage {
-  /** The stored record this came from, so it can be edited or deleted. */
-  recordId: string;
-  page: number;
-}
 
 export interface LongTermEntry {
   recordId: string;
   portionName: string;
-  pages: number[];
+  parts: PagePart[];
 }
 
 export interface HistoryDay {
   date: LocalDate;
-  memorised: RecordedPage[];
-  shortTermRevised: RecordedPage[];
+  memorised: PagePart[];
+  shortTermRevised: PagePart[];
   longTermRevised: LongTermEntry[];
-  /** Pages due for short-term revision that day but not ticked. */
-  shortTermMissed: number[];
+  /** Due for short-term revision that day but not ticked. */
+  shortTermMissed: PagePart[];
   /** True if long-term revision was due (something was in the loop) but nothing was completed. */
   longTermMissed: boolean;
-  /** Pages whose short-term revision ended that day (the last of their days). */
-  finishedShortTerm: number[];
+  /** What finished short-term revision that day (the last of its days). */
+  finishedShortTerm: PagePart[];
 }
 
 export function portionDisplayName(portionId: string | undefined, customPortions: CustomPortion[]): string {
@@ -66,38 +62,27 @@ interface HistoryOptions {
 /** One entry per day that has anything to show, newest first. */
 export function buildHistory(facts: Facts, options: HistoryOptions): HistoryDay[] {
   const { firstDate, lastDate, today, trackingStart, shortTermDays, juzFilter } = options;
-  const inJuz = (page: number) => juzFilter === null || juzOfPage(page) === juzFilter;
+  const inJuz = (part: PagePart) => juzFilter === null || juzOfPage(part.page) === juzFilter;
 
-  const shortTermPages = new Set([
-    ...facts.memorisations.map((record) => record.page),
-    ...facts.shortTermEvents.map((event) => event.page),
-  ]);
-  const periods = [...shortTermPages].filter(inJuz).flatMap((page) => shortTermPeriodsOf(page, facts, shortTermDays));
+  const allPieces = piecesOf(facts, shortTermDays);
+  const pieces = allPieces.filter((piece) => inJuz(piece.part));
 
   const days: HistoryDay[] = [];
   for (const date of datesInRange(firstDate, lastDate).reverse()) {
-    const revisionsToday = facts.revisions.filter((revision) => revision.date === date);
-    const shortTermRevised = revisionsToday
-      .filter((revision) => revision.kind === 'short-term')
-      .flatMap((revision) => revision.pages.map((page) => ({ recordId: revision.id, page })))
-      .filter((entry) => inJuz(entry.page));
-    const revisedPagesToday = new Set(shortTermRevised.map((entry) => entry.page));
+    const shortTermRevised = joinParts(shortTermRevisedOn(date, facts)).filter(inJuz);
 
-    const longTermToday = revisionsToday.filter((revision) => revision.kind === 'long-term');
+    const longTermToday = facts.revisions.filter((revision) => revision.date === date && revision.kind === 'long-term');
     const longTermRevised = longTermToday
       .map((revision) => ({
         recordId: revision.id,
         portionName: portionDisplayName(revision.portionId, facts.customPortions),
-        pages: revision.pages.filter(inJuz),
+        parts: revision.parts.filter(inJuz),
       }))
-      .filter((entry) => entry.pages.length > 0);
+      .filter((entry) => entry.parts.length > 0);
 
     const canBeMissed = date < today && date >= trackingStart;
-    const shortTermMissed = canBeMissed
-      ? periods
-          .filter((period) => period.startDate <= date && date <= period.endDate && !revisedPagesToday.has(period.page))
-          .map((period) => period.page)
-      : [];
+    const shortTermDue = pieces.filter((piece) => activeShortTermPeriod(piece, date)).map((piece) => piece.part);
+    const shortTermMissed = canBeMissed ? subtractParts(shortTermDue, shortTermRevised) : [];
 
     // Whether long-term was due depends on the whole loop, not one juz, so
     // it is only shown when History is not filtered.
@@ -105,19 +90,17 @@ export function buildHistory(facts: Facts, options: HistoryOptions): HistoryDay[
       juzFilter === null &&
       canBeMissed &&
       longTermToday.length === 0 &&
-      longTermPagesOn(date, facts, shortTermDays).length > 0;
+      allPieces.some((piece) => statusOn(piece, date).kind === 'long-term');
 
     const day: HistoryDay = {
       date,
-      memorised: facts.memorisations
-        .filter((record) => record.date === date && inJuz(record.page))
-        .map((record) => ({ recordId: record.id, page: record.page })),
+      memorised: joinParts(pieces.filter((piece) => piece.memorised?.date === date).map((piece) => piece.part)),
       shortTermRevised,
       longTermRevised,
-      shortTermMissed: [...new Set(shortTermMissed)].sort((a, b) => a - b),
+      shortTermMissed,
       longTermMissed,
-      finishedShortTerm: [...new Set(periods.filter((period) => period.endDate === date).map((p) => p.page))].sort(
-        (a, b) => a - b,
+      finishedShortTerm: joinParts(
+        pieces.filter((piece) => piece.shortTermPeriods.some((period) => period.endDate === date)).map((piece) => piece.part),
       ),
     };
 

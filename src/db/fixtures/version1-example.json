@@ -1,0 +1,3730 @@
+{
+ "app": "quran-tracker",
+ "backupVersion": 1,
+ "exportedAt": "2026-03-13T08:00:00.000Z",
+ "data": {
+  "memorisations": [
+   {
+    "id": "013f87dd-1507-4f0e-87c1-47c157a6c7c8",
+    "page": 461,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "01435422-3e77-49b1-9d9f-089fce1d3454",
+    "page": 592,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "019084ca-7e08-48eb-86aa-73c39718d2ff",
+    "page": 10,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "02eb6d41-ef6f-4e64-b40a-4485632e3076",
+    "page": 601,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "02edaa11-b696-4c2d-be75-65bb969723c9",
+    "page": 52,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "035a937f-f38f-4090-b497-602a0cd87099",
+    "page": 429,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "03f542b8-88e4-4b2b-851f-fff1bd434a45",
+    "page": 424,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "04ae3497-78b4-46ab-b682-201f76db57ff",
+    "page": 442,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "06475031-6b2d-47b5-8904-ba7f1c31c0d5",
+    "page": 437,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "06b0b698-1e9c-45f4-a4f9-9fd9be92e8f5",
+    "page": 572,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "07a16124-4a55-4f4f-ba3f-7d8a7e681e28",
+    "page": 75,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "0980812b-567b-4e1e-ac25-af1bcd6c871a",
+    "page": 49,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "09880901-dc00-4525-8c31-1d83f0a0b85a",
+    "page": 440,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "0aaafc8d-cc27-46c8-8dc6-0a2aab54a61a",
+    "page": 555,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "0ae00345-630f-45dd-9664-678fa61daacd",
+    "page": 599,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "0af92774-3e30-453c-8a88-9cba305703fc",
+    "page": 587,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "11af4a40-d5cf-4221-81cc-fba10abf2df4",
+    "page": 61,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "13fec912-c97a-4eb5-842e-fcd8973422a1",
+    "page": 19,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "144cd5ac-1947-41bc-8ad2-c9517688c98b",
+    "page": 597,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "14e00a60-d327-483b-861c-f718fc03e2df",
+    "page": 593,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "17111558-3932-4fc6-b96b-de412a6db868",
+    "page": 458,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "1cabb042-ae21-4a16-97d6-9c79397dce11",
+    "page": 5,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "1cad31fd-e242-4a9f-b79a-45e7212c9e88",
+    "page": 50,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "20180321-92bd-4d59-b3bc-89e969970d01",
+    "page": 459,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "24c853f7-f8b6-4b97-b069-bdcd64ea48fb",
+    "page": 428,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "27c2b541-f311-46d9-b19d-c4ae00487dab",
+    "page": 569,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "28f39614-5652-458f-986a-f10b546e685c",
+    "page": 431,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2ab53884-5ba4-46bf-8d5a-99287fe63d4e",
+    "page": 47,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2afdf999-d3bc-44fe-b538-e822425274ea",
+    "page": 66,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2b560ace-7e4a-4c86-ab65-ec7a1cf57829",
+    "page": 433,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2d86e5cd-d025-4360-91b0-d5ec4c4722fd",
+    "page": 585,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2dafcfe1-7e43-47c1-8752-bfb1eb021673",
+    "page": 76,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2e32ac31-e949-43c7-8ebd-220e878bfa1f",
+    "page": 546,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2ea8a019-f559-4eed-b46d-b2a52151d84f",
+    "page": 28,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "2fe181c7-924c-484a-9693-0d75fa3e16f8",
+    "page": 241,
+    "date": "2026-02-01",
+    "recordedAt": "2026-12-25T19:41:43.135Z"
+   },
+   {
+    "id": "2ff0937f-c734-4750-801f-6a2d56d9e7b4",
+    "page": 438,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "301cfd37-0480-4539-8f04-28c6cb95a86a",
+    "page": 58,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "309d13ba-c319-4a2f-8f28-3dfb0cd55e00",
+    "page": 70,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "31837d0b-10e4-4ad0-928b-d2d3a9797583",
+    "page": 447,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "31e5700c-c366-4cd7-a73c-f1cce9936f26",
+    "page": 23,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "321be867-2ed3-49ec-a896-f7a183c9cb37",
+    "page": 580,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "331e5d18-3f3c-49ce-946d-43b46c42fbb6",
+    "page": 456,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "34f55521-7bc5-47f1-a198-9d5c9f7d5b5a",
+    "page": 55,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "35e0a5bd-5b42-4e79-8489-181357b7d212",
+    "page": 600,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "35f32345-fcc5-49b7-951e-f3efed477e4c",
+    "page": 7,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "36dfb2b1-ff8c-4e89-b2e2-533c6aa77489",
+    "page": 238,
+    "date": "2026-02-09",
+    "recordedAt": "2026-12-25T19:41:43.168Z"
+   },
+   {
+    "id": "36e32e2c-bfc1-4b27-8c2a-66181ffcf72b",
+    "page": 235,
+    "date": "2026-02-17",
+    "recordedAt": "2026-12-25T19:41:43.193Z"
+   },
+   {
+    "id": "36eef425-fcc3-406e-bf59-de3dbd430fdf",
+    "page": 436,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "38905370-428c-4b4e-963e-35603555b75b",
+    "page": 556,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "39ae64c3-0344-46a3-a896-44b676a97241",
+    "page": 589,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "3ab7ca57-09c0-4276-883c-4c25f5fe152a",
+    "page": 568,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "3b4176fb-fed9-4c19-8d74-e2e626077d9d",
+    "page": 426,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "3c6ab13b-7482-4476-9697-3618acb82c08",
+    "page": 54,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "3e938df1-631f-4bec-9fc5-86f43799ac98",
+    "page": 577,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "410c7771-786d-415f-bafa-c22c23ca6941",
+    "page": 36,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "4163ac63-4a29-4433-9a7b-e6508150cfc8",
+    "page": 455,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "430017b5-0ace-4688-b95c-1e2f039f1ba0",
+    "page": 560,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "43608ad7-9b53-43f0-a981-03ede3833cf4",
+    "page": 71,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "43a5481d-2b01-4209-8df5-f87dfcd6874a",
+    "page": 454,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "469fe64c-2890-4d04-8416-1de5bbeb0ae6",
+    "page": 573,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "49d04a67-a91e-4994-b6f7-bec1c39f8534",
+    "page": 38,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "4bf506a2-187b-4509-969f-dfb3cdfbc3b9",
+    "page": 451,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "4c168f79-ae46-480a-91ca-7d7461f5ff8c",
+    "page": 444,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "4c4baae2-4893-4b43-a518-65384ebe535c",
+    "page": 78,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "520d03f0-ba9c-45c4-bd49-7f0ab48da2ad",
+    "page": 69,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "52acbe6b-4e1b-4e85-ad6c-c68b5bf302fe",
+    "page": 40,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "546ce2f5-bf31-4a5c-9230-e8fb2a5c1186",
+    "page": 4,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "54ab41b7-5774-4d8b-a43d-2d22cd387f72",
+    "page": 46,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5a14016e-c94d-429f-abea-d8952b943d6a",
+    "page": 544,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5a4f8871-ad15-4b0e-81b6-56146563770a",
+    "page": 553,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5b487505-3b2a-4a08-9e8a-6ae6bdfda0df",
+    "page": 452,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5d8aca15-2844-4259-907a-90c3abb9b3d4",
+    "page": 457,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5df690be-7f29-4c0f-9391-910fae5c1765",
+    "page": 37,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5e342d19-f74a-40eb-acb1-b2b8f9492679",
+    "page": 39,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5e4b8b46-4b8d-4f07-88ec-54601cabe190",
+    "page": 578,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "5eca3a20-0d8c-4503-a56a-cc7be964da3a",
+    "page": 549,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "63572ebb-fe1c-4406-a42c-9d8edc5c9837",
+    "page": 29,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "636c6c85-f4d3-4a00-a78c-cbf1968d994b",
+    "page": 17,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "65b28c98-c5a5-4db1-8606-adbf420732aa",
+    "page": 591,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "688d6376-76c3-40ed-aad9-d4725cfc31e0",
+    "page": 230,
+    "date": "2026-03-01",
+    "recordedAt": "2026-12-25T19:41:43.237Z"
+   },
+   {
+    "id": "6c7fe377-3a4c-4b6b-bee0-5897831df19f",
+    "page": 595,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "6e720498-b542-491c-a071-40509040f6d6",
+    "page": 449,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "712db0ef-cdf5-42b2-b2b0-03330fabc91f",
+    "page": 77,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "71ec9b72-2ed6-4185-8a25-04370700cd82",
+    "page": 31,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "72d2c94f-2cb8-4620-bc81-15b689fc5f83",
+    "page": 443,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "73f3c318-4288-4265-844a-83cbf541bb36",
+    "page": 64,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "76316b1d-d59b-42fa-9dd5-b7bd10b568fd",
+    "page": 552,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "767eb68c-8664-4956-98ed-28091ad3675e",
+    "page": 232,
+    "date": "2026-02-25",
+    "recordedAt": "2026-12-25T19:41:43.220Z"
+   },
+   {
+    "id": "76bc5f63-ae3c-438f-84f1-e72aafcfeb82",
+    "page": 80,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "7726f8ed-ac65-469e-a174-d5492f1e6d2d",
+    "page": 6,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "775658ca-5b52-4efa-8451-f960fd3b8d90",
+    "page": 45,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "7a91773c-dd98-42d3-871f-adde74d986f0",
+    "page": 582,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "7aab08f1-ae55-491e-9e27-54d37afc33d9",
+    "page": 586,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "7b528410-e9bb-46cc-b6f4-6bb168949c74",
+    "page": 25,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "7c5c1537-567d-4f2b-81b8-7aa26b994f7c",
+    "page": 236,
+    "date": "2026-02-13",
+    "recordedAt": "2026-12-25T19:41:43.179Z"
+   },
+   {
+    "id": "8120d465-6c5b-42f9-8981-6d5f8b40660d",
+    "page": 60,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "856414df-7b3d-47f1-ada5-39bbce27c7a4",
+    "page": 79,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "857b7a98-5e36-4053-aa64-49c3236f9282",
+    "page": 581,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "86def2fa-825e-4aaf-b4e8-bff9d1d12ae5",
+    "page": 576,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "8738809b-8781-4eef-ab62-9574d0a1ac56",
+    "page": 42,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "89a464a7-b20f-43a7-b118-3f451a44c3cd",
+    "page": 237,
+    "date": "2026-02-09",
+    "recordedAt": "2026-12-25T19:41:43.168Z"
+   },
+   {
+    "id": "8b9dd6da-3c35-40a4-a86c-b9af5055e4ca",
+    "page": 51,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "8baa2f1a-c7b1-4dd3-abf5-6dd95e82b5c4",
+    "page": 227,
+    "date": "2026-03-09",
+    "recordedAt": "2026-12-25T19:41:43.263Z"
+   },
+   {
+    "id": "8d4f1eae-4fda-4fe8-bbf0-9140dc97b3a3",
+    "page": 551,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "8da1e420-bc2c-42ad-9655-256c7b68330a",
+    "page": 547,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "8e8b3973-d1af-4dfc-b590-e6692f799a24",
+    "page": 18,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "8ed9bc57-d0cf-4319-a894-3ae11b3392e7",
+    "page": 22,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "907d04dc-43b5-4c4a-954c-471034eb879f",
+    "page": 229,
+    "date": "2026-03-05",
+    "recordedAt": "2026-12-25T19:41:43.250Z"
+   },
+   {
+    "id": "9258cf2e-27d5-4fbb-9e0d-d0b633e32d18",
+    "page": 231,
+    "date": "2026-02-25",
+    "recordedAt": "2026-12-25T19:41:43.220Z"
+   },
+   {
+    "id": "94bc0da5-ef80-4a48-96ad-b51c88786a51",
+    "page": 72,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9568ee80-6afa-4f67-b5f0-baf0c23b725c",
+    "page": 239,
+    "date": "2026-02-05",
+    "recordedAt": "2026-12-25T19:41:43.157Z"
+   },
+   {
+    "id": "958d5790-4178-4b96-83ca-6a01afebe464",
+    "page": 584,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "95b6cfec-7fce-4088-8690-c065059a5d84",
+    "page": 33,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "95d9baef-0869-4ab3-9d43-810f9ce6f691",
+    "page": 15,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "97ecc1b0-8cd3-47d4-bbd3-67f516144c14",
+    "page": 453,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9900d41a-4adb-4d52-9943-18ae4580b398",
+    "page": 67,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "99a97ca3-0155-40db-9387-da7481710db3",
+    "page": 432,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "99ddf9cc-b6a8-4902-9479-d6c22463bad2",
+    "page": 1,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.122Z"
+   },
+   {
+    "id": "9a6f5f8c-fd6c-47d2-b68d-24b05473446d",
+    "page": 427,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9aa11557-71fd-44fe-aed2-390b3feee914",
+    "page": 53,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9ad69582-c53c-4059-96ce-9135d410da10",
+    "page": 13,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9c202a56-588c-4f07-a872-c1f3e8273afd",
+    "page": 48,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9c799dba-83e7-4f57-a817-923889bff8f3",
+    "page": 44,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9cd5b00d-3403-404e-9437-36ccf39dae08",
+    "page": 571,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9e3770f3-f0e5-4ffd-accd-8ebeb1fdf6ec",
+    "page": 566,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "9f8932a4-d8ad-4157-a669-825c3da224d3",
+    "page": 234,
+    "date": "2026-02-17",
+    "recordedAt": "2026-12-25T19:41:43.193Z"
+   },
+   {
+    "id": "a0457343-669a-4585-aae7-7ceeca0de034",
+    "page": 562,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "a0513b65-4700-4b1b-ac2f-8996fc836d36",
+    "page": 240,
+    "date": "2026-02-01",
+    "recordedAt": "2026-12-25T19:41:43.135Z"
+   },
+   {
+    "id": "a0fd2586-bf15-4280-adfc-1fd320c2193f",
+    "page": 26,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "a3377589-c51e-4098-8120-a5b9edd904fe",
+    "page": 545,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "a4714b7c-e127-4c6a-9986-31543b09f565",
+    "page": 460,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "a92f75bb-f54e-4642-bff0-611de7e4f00c",
+    "page": 233,
+    "date": "2026-02-21",
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "a9fccc2d-079d-4f86-a415-4cef5f7d023d",
+    "page": 21,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "acbab8ae-1649-446d-94f5-87f2ed7aa3ea",
+    "page": 41,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ad08efaf-405b-46d0-aadf-1f2a417d2d04",
+    "page": 596,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ad1b1146-af8e-4968-bc30-7eacbf36e419",
+    "page": 439,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "aebf2929-37e9-457d-b8b4-6c017a33c98d",
+    "page": 74,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b14d0d0b-2f2d-4feb-8d99-f725af52bdbc",
+    "page": 448,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b1dc81b6-0360-4726-bcd4-2d385da9d6d8",
+    "page": 445,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b222e2e4-e8f0-47eb-9458-eb57d8833330",
+    "page": 11,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b3750327-0765-4dab-8f07-7ec9b5ef28a4",
+    "page": 2,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b56f91ee-a2f2-465a-b970-7b765f1b83fc",
+    "page": 57,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b575edff-30a7-49ec-90fe-7d038d4974ac",
+    "page": 32,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b5ae3490-f204-4cc7-9a32-c7af03314fdd",
+    "page": 559,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b63f9cbc-5d7b-4924-927c-5f9aac582db8",
+    "page": 588,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b73a3033-d29c-46a6-b546-6ec3e9333c70",
+    "page": 598,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "b82b7bcf-a3c6-4c49-8293-c49f60b9d034",
+    "page": 548,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "be6ad701-abb7-4f45-b645-5aed6aab9044",
+    "page": 564,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "bea5cbdf-77a1-45a8-927b-baacb817d9dd",
+    "page": 594,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "bee76acb-acc4-4ac3-b5f4-60907b6502a6",
+    "page": 430,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c073c4c5-a70a-4b13-ab74-f7b935208e35",
+    "page": 423,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c3186b21-92d3-466e-84ef-300a97e38baa",
+    "page": 446,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c49340b4-1dde-4b09-af44-257b91e64f8a",
+    "page": 550,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c4ffd3fc-cbee-454d-85da-4a26861ed894",
+    "page": 63,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c5a56ab5-b931-4a7f-b17d-8abc11d286d4",
+    "page": 8,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c66815ac-86a2-46ed-ada7-ca4fe740871a",
+    "page": 9,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c6b997f9-17f1-4f17-9cfa-075e58dc5a88",
+    "page": 441,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "c72dcaec-1003-4844-aad1-24ecd84364dc",
+    "page": 603,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ca207644-5f8a-4bac-bbb6-dea500553e3e",
+    "page": 554,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "cc37e189-2c33-4683-9b91-61308dee2e03",
+    "page": 422,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "cc9cc5d2-45b3-4052-afd8-84c90fb6ddae",
+    "page": 563,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ceb001a3-95f1-4a87-8908-aacef0eaeb70",
+    "page": 62,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "cf774258-083a-4d18-b028-11d6aad541f2",
+    "page": 81,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d03a0fe8-7c60-4e52-9307-69291412d2a9",
+    "page": 542,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d0c0f8d0-d6e1-4468-add9-30d5e1eeb298",
+    "page": 434,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d1b89b0a-653a-460c-88b5-93dee7d1847f",
+    "page": 435,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d2c7d070-10c6-4d99-97fe-49b3d881781e",
+    "page": 59,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d79631e5-6964-4677-b086-0bc18df3a394",
+    "page": 3,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "d9cf4364-26b3-4506-b25b-cd3e2bc5e1d8",
+    "page": 583,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "deaf8cd4-783c-4545-864f-0dcbcc3b851a",
+    "page": 14,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ded5cc9e-ffc3-41f2-94d4-eb98989a1eca",
+    "page": 425,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "df3393f8-4c24-4c38-b405-b432e256404a",
+    "page": 30,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "df7ec1e1-a37d-4358-9910-beaead90d958",
+    "page": 567,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e0ab82e7-b14e-4011-83c8-53880e6cbd10",
+    "page": 43,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e24aa268-8bc6-4b30-bf2b-6a35f7c45abe",
+    "page": 604,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e3763865-e49b-401c-9803-0fcd067cfd47",
+    "page": 579,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e4abe170-dbac-4d4c-9894-d37c5c2ad4ba",
+    "page": 543,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e601cc51-aff9-4153-963d-33d1732c0620",
+    "page": 73,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e73d72be-4d51-4ffb-9dfa-3aa275a714c4",
+    "page": 12,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "e8adbae6-1895-4870-8e7b-498d09eccdec",
+    "page": 558,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "eac95226-5b7f-46b9-8a68-6f7e9e7fa0f8",
+    "page": 68,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "eb636a65-8062-4a94-aec3-3d0f65ffec23",
+    "page": 574,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "edea7d1d-3af5-46e8-a896-801392354fc7",
+    "page": 590,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "ef964d85-cbe4-4fa3-8f0f-5f06ae4c1f59",
+    "page": 228,
+    "date": "2026-03-05",
+    "recordedAt": "2026-12-25T19:41:43.250Z"
+   },
+   {
+    "id": "f032794f-514a-46b2-b69d-4b81f4b4db9d",
+    "page": 20,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f1864582-0a71-484b-b5a1-51af8cf3dbb7",
+    "page": 27,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f2669d48-92f0-4c12-96ea-6a72b0c06a9c",
+    "page": 35,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f2abaabc-02fc-423d-acf5-d3011c4053be",
+    "page": 450,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f2e6b4d2-6aa4-4a8a-aeff-cb4ec4302758",
+    "page": 24,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f373f500-528e-455f-a2c7-f3684b3dab4e",
+    "page": 570,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f5763a2d-3043-4adb-940b-f62dca566600",
+    "page": 561,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f6d9a910-3af9-4014-a586-8db54cbc3577",
+    "page": 56,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "f6f34f45-c0a0-4752-a1f6-df3eee66481d",
+    "page": 34,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fa02f009-2618-4717-8ac9-a524e7e2bc8d",
+    "page": 65,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fa073597-6e44-44a8-867c-526c0362867d",
+    "page": 575,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fba93295-948c-4f8d-b207-41fa4379776a",
+    "page": 16,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fcd74ed3-7519-4e2d-9c9f-325b7639f22f",
+    "page": 565,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fdb2fe27-0438-4ed8-ac13-d1a047b437e2",
+    "page": 602,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   },
+   {
+    "id": "fe249d38-8044-466d-90b7-5db732f8e5d4",
+    "page": 557,
+    "date": null,
+    "recordedAt": "2026-12-25T19:41:43.123Z"
+   }
+  ],
+  "shortTermEvents": [
+   {
+    "id": "339da855-f33b-4e32-968c-c302c17596b2",
+    "page": 5,
+    "date": "2026-02-13",
+    "type": "add",
+    "recordedAt": "2026-12-25T19:41:43.182Z"
+   },
+   {
+    "id": "74c2d833-161a-49f2-964f-506b1df236d1",
+    "page": 241,
+    "date": "2026-02-16",
+    "type": "remove",
+    "recordedAt": "2026-12-25T19:41:43.192Z"
+   }
+  ],
+  "revisions": [
+   {
+    "id": "00463a5f-a25f-447a-b011-785ed95377fd",
+    "date": "2026-02-17",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.194Z"
+   },
+   {
+    "id": "00ca14ec-43cb-44dd-a379-b2f9da43589d",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.243Z"
+   },
+   {
+    "id": "0204e780-9a40-4b7b-a271-c948b7275878",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.225Z"
+   },
+   {
+    "id": "02a8e94f-193a-4517-a338-2d591f0445d9",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.196Z"
+   },
+   {
+    "id": "02c0f26a-1ab2-42b7-9a46-f4c456598152",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.214Z"
+   },
+   {
+    "id": "02f474f1-73bc-46dd-9482-55d21dfd81b0",
+    "date": "2026-02-16",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.190Z"
+   },
+   {
+    "id": "0846cf23-0ade-4cec-a14a-a7045a5308ba",
+    "date": "2026-03-02",
+    "kind": "long-term",
+    "pages": [
+     236,
+     237,
+     238,
+     239,
+     240
+    ],
+    "portionId": "juz-12",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.241Z"
+   },
+   {
+    "id": "092fbb5f-5c66-4a32-8395-6a874816f292",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.211Z"
+   },
+   {
+    "id": "0c06d10a-ef3d-4542-940b-87970a82429f",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.224Z"
+   },
+   {
+    "id": "0c33b507-8209-4ca9-935e-1bb2e5825918",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.225Z"
+   },
+   {
+    "id": "0f4ce4b5-ac56-4e8a-873e-aeea8e4e34ab",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.230Z"
+   },
+   {
+    "id": "109ddea8-36cc-4374-a22f-e151cb8d09fe",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.258Z"
+   },
+   {
+    "id": "1186204d-1813-4c96-9ff0-71e27f2666b8",
+    "date": "2026-02-16",
+    "kind": "long-term",
+    "pages": [
+     240
+    ],
+    "portionId": "juz-12",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.192Z"
+   },
+   {
+    "id": "11fe473a-9b0c-45f0-8055-079e39d636d8",
+    "date": "2026-02-17",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.194Z"
+   },
+   {
+    "id": "128549d3-a94f-43cf-ac51-3a280323979a",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.240Z"
+   },
+   {
+    "id": "148d0525-b2cf-4518-8991-f6c1d28a4a84",
+    "date": "2026-03-08",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.260Z"
+   },
+   {
+    "id": "161cca94-3290-46d3-b3fb-167eaf6a163d",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.243Z"
+   },
+   {
+    "id": "168a9368-4c39-406a-a449-46ea8307c69c",
+    "date": "2026-02-10",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.171Z"
+   },
+   {
+    "id": "191fcbd5-e8a2-4d13-9f57-fccbe536f9be",
+    "date": "2026-02-12",
+    "kind": "long-term",
+    "pages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "portionId": "juz-1",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.178Z"
+   },
+   {
+    "id": "1e97dfc7-d35d-479b-a050-58118e3f7b16",
+    "date": "2026-02-10",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.171Z"
+   },
+   {
+    "id": "248927db-f117-4eec-b84d-dd88bb08402c",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.229Z"
+   },
+   {
+    "id": "24897481-56ed-4bbd-8219-15e274fc9a4b",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.239Z"
+   },
+   {
+    "id": "25e2c1de-efb9-4565-9677-c046180b1e0b",
+    "date": "2026-03-05",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.251Z"
+   },
+   {
+    "id": "26077868-609f-4feb-9654-47302a85fa1f",
+    "date": "2026-03-12",
+    "kind": "long-term",
+    "pages": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "portionId": "juz-3",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.276Z"
+   },
+   {
+    "id": "26d1ee88-451c-4905-927d-da5241247db3",
+    "date": "2026-02-24",
+    "kind": "long-term",
+    "pages": [
+     582,
+     583,
+     584,
+     585,
+     586,
+     587,
+     588,
+     589,
+     590,
+     591,
+     592,
+     593,
+     594,
+     595,
+     596,
+     597,
+     598,
+     599,
+     600,
+     601,
+     602,
+     603,
+     604
+    ],
+    "portionId": "juz-30",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.218Z"
+   },
+   {
+    "id": "27bd8905-f2e6-42b7-b973-b0f521d9ca0c",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.207Z"
+   },
+   {
+    "id": "284e7394-b54d-4c7e-a0a3-e08619023719",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.202Z"
+   },
+   {
+    "id": "293aaafa-d1b6-4d6f-9d48-2768b39c20aa",
+    "date": "2026-03-05",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.251Z"
+   },
+   {
+    "id": "2d0cf6dd-20a5-4768-a47e-84ab92e26e6e",
+    "date": "2026-02-11",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.175Z"
+   },
+   {
+    "id": "2db58f9d-abbe-401b-8b2e-db9fe5597b5d",
+    "date": "2026-03-10",
+    "kind": "long-term",
+    "pages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "portionId": "juz-1",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.270Z"
+   },
+   {
+    "id": "2eba3711-b379-416e-bc1a-b4310d3e78b3",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.187Z"
+   },
+   {
+    "id": "2ecc2cf0-dddf-4cff-85c1-63a05c8f5a30",
+    "date": "2026-03-08",
+    "kind": "short-term",
+    "pages": [
+     228
+    ],
+    "recordedAt": "2026-12-25T19:41:43.260Z"
+   },
+   {
+    "id": "2f6abe3e-5697-4561-b212-124c1b483557",
+    "date": "2026-02-08",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.165Z"
+   },
+   {
+    "id": "33749acc-a198-45ea-ac03-bfa1880600aa",
+    "date": "2026-02-18",
+    "kind": "long-term",
+    "pages": [
+     422,
+     423,
+     424,
+     425,
+     426,
+     427,
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     434,
+     435,
+     436,
+     437,
+     438,
+     439
+    ],
+    "portionId": "juz-22",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.198Z"
+   },
+   {
+    "id": "3457a736-3441-4a87-a96a-1554a6fab547",
+    "date": "2026-02-12",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.176Z"
+   },
+   {
+    "id": "358e7e14-0a27-4155-ad08-ccab67df2a73",
+    "date": "2026-02-13",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.180Z"
+   },
+   {
+    "id": "36ef4bc9-eedd-4953-9686-13896da116a2",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.257Z"
+   },
+   {
+    "id": "370492dc-e7a6-46a0-ab0f-9a236e792884",
+    "date": "2026-02-28",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.234Z"
+   },
+   {
+    "id": "389f55ae-40ea-469c-baa8-3508703ffff9",
+    "date": "2026-02-09",
+    "kind": "long-term",
+    "pages": [
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     447,
+     448
+    ],
+    "portionId": "896a0014-819b-4ee0-87ad-a409367a6447",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.169Z"
+   },
+   {
+    "id": "3aeba64d-82b5-4e40-8114-166b9ce17220",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.258Z"
+   },
+   {
+    "id": "3f4aba98-5c86-4e2e-9b8e-ce5a1f6a47b1",
+    "date": "2026-02-12",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.177Z"
+   },
+   {
+    "id": "3fe5e1e1-fbe1-40e0-875d-f68c89327d07",
+    "date": "2026-02-28",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.233Z"
+   },
+   {
+    "id": "40d9028d-ba27-42c9-96fc-c51e24c86e79",
+    "date": "2026-02-03",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.151Z"
+   },
+   {
+    "id": "41484b6b-d6ca-4e1f-a84c-0c9fd166e8da",
+    "date": "2026-02-02",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.147Z"
+   },
+   {
+    "id": "416e7913-47be-4542-9592-1a8a90f7789e",
+    "date": "2026-02-02",
+    "kind": "long-term",
+    "pages": [
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "portionId": "juz-4",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.149Z"
+   },
+   {
+    "id": "424950ba-df66-40df-94d9-26a693e917f5",
+    "date": "2026-03-12",
+    "kind": "short-term",
+    "pages": [
+     229
+    ],
+    "recordedAt": "2026-12-25T19:41:43.274Z"
+   },
+   {
+    "id": "46598b60-5b29-478c-b765-60b8fc11e6b8",
+    "date": "2026-02-07",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.162Z"
+   },
+   {
+    "id": "4fe20476-bb6e-43b0-8b01-f195fde6854f",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.210Z"
+   },
+   {
+    "id": "51351047-0eaf-4333-a509-8317a1ae183d",
+    "date": "2026-02-05",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.157Z"
+   },
+   {
+    "id": "51a2bd36-cfe3-47ef-bec2-0e4c77ecf1a3",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.186Z"
+   },
+   {
+    "id": "52ffcd4f-eefd-4cdd-8c0f-1c8e24710500",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.215Z"
+   },
+   {
+    "id": "53b83388-6df8-4dd8-8dba-bf7856da3393",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.196Z"
+   },
+   {
+    "id": "54dd52de-2b28-40f8-8b17-0115b5009591",
+    "date": "2026-03-09",
+    "kind": "short-term",
+    "pages": [
+     229
+    ],
+    "recordedAt": "2026-12-25T19:41:43.264Z"
+   },
+   {
+    "id": "5515da27-c0c6-41ba-bef7-239e43747e24",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.197Z"
+   },
+   {
+    "id": "57f96098-c458-4080-b155-fc739339704c",
+    "date": "2026-03-04",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.247Z"
+   },
+   {
+    "id": "588c24ac-e4f9-4393-a12c-9899044f1b6d",
+    "date": "2026-02-12",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.177Z"
+   },
+   {
+    "id": "5aff2b6f-30e4-43e1-9e5a-c027912f6c34",
+    "date": "2026-02-06",
+    "kind": "long-term",
+    "pages": [
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561
+    ],
+    "portionId": "juz-28",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.160Z"
+   },
+   {
+    "id": "615a2037-9376-46f4-8342-7926ce5b0fa5",
+    "date": "2026-02-19",
+    "kind": "long-term",
+    "pages": [
+     449,
+     450,
+     451,
+     452,
+     453,
+     454,
+     455,
+     456,
+     457,
+     458,
+     459,
+     460,
+     461
+    ],
+    "portionId": "juz-23",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.201Z"
+   },
+   {
+    "id": "6181fa38-3632-4408-9abf-eef1d95e408d",
+    "date": "2026-02-13",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.181Z"
+   },
+   {
+    "id": "63320ef8-f6f5-455e-bf39-6d03ddbb4baa",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.203Z"
+   },
+   {
+    "id": "635d7625-0930-4a06-aca4-050ae426d5fe",
+    "date": "2026-03-03",
+    "kind": "long-term",
+    "pages": [
+     422,
+     423,
+     424,
+     425,
+     426,
+     427,
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     434,
+     435,
+     436,
+     437,
+     438,
+     439
+    ],
+    "portionId": "juz-22",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.245Z"
+   },
+   {
+    "id": "643c1a0f-48c4-4efb-b5a9-1289199956ad",
+    "date": "2026-03-11",
+    "kind": "long-term",
+    "pages": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "portionId": "juz-2",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.273Z"
+   },
+   {
+    "id": "654c0ab7-25cd-41fa-8216-fda9496b5592",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.243Z"
+   },
+   {
+    "id": "6636f988-0011-4c00-8c4d-7f885df5df8f",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.214Z"
+   },
+   {
+    "id": "67d5e265-e933-4e87-aae1-ad074f27f5b8",
+    "date": "2026-02-07",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.162Z"
+   },
+   {
+    "id": "6c26cdde-1fb4-464b-9397-99a1754e9dcd",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.229Z"
+   },
+   {
+    "id": "6c8d2889-9a7f-4f40-8ec8-2becb36b769a",
+    "date": "2026-02-15",
+    "kind": "long-term",
+    "pages": [
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "portionId": "juz-4",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.189Z"
+   },
+   {
+    "id": "6f003f90-4d08-4934-a3ca-d340c1473b22",
+    "date": "2026-02-25",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.221Z"
+   },
+   {
+    "id": "6f1ee4e2-555d-45c2-bcaa-42cbaa870fe0",
+    "date": "2026-03-08",
+    "kind": "long-term",
+    "pages": [
+     241,
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     447,
+     448
+    ],
+    "portionId": "896a0014-819b-4ee0-87ad-a409367a6447",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.262Z"
+   },
+   {
+    "id": "7001457c-2845-46fd-a96b-437ce971ab79",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     228
+    ],
+    "recordedAt": "2026-12-25T19:41:43.258Z"
+   },
+   {
+    "id": "710a7263-34aa-448e-b3c5-1112239cfa1c",
+    "date": "2026-02-11",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.174Z"
+   },
+   {
+    "id": "719d1ebe-5e40-4c8a-ade3-2a4cde40275f",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "727a0a62-b21f-41f9-90b7-182de553b604",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "72824713-6628-4adc-89ef-a3165a1c4833",
+    "date": "2026-03-09",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.264Z"
+   },
+   {
+    "id": "732a8e60-e2cc-4d9e-aaba-6a7b70efb558",
+    "date": "2026-03-05",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.251Z"
+   },
+   {
+    "id": "748ec7c0-f040-4a25-9b27-192d82616d27",
+    "date": "2026-03-09",
+    "kind": "long-term",
+    "pages": [
+     582,
+     583,
+     584,
+     585,
+     586,
+     587,
+     588,
+     589,
+     590,
+     591,
+     592,
+     593,
+     594,
+     595,
+     596,
+     597,
+     598,
+     599,
+     600,
+     601,
+     602,
+     603,
+     604
+    ],
+    "portionId": "juz-30",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.266Z"
+   },
+   {
+    "id": "768a9947-3523-422e-a690-1e2cf3b736b2",
+    "date": "2026-02-08",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.165Z"
+   },
+   {
+    "id": "76988cd7-2b15-44e6-baea-42501d8cc027",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.225Z"
+   },
+   {
+    "id": "7865a8b6-549d-479b-8ef9-52f2bce7bc74",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.211Z"
+   },
+   {
+    "id": "7901ee31-3c7a-4e37-a773-51a61f8e40d7",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.214Z"
+   },
+   {
+    "id": "7be415e4-70ac-449b-a4ca-c7e67f90e91f",
+    "date": "2026-02-13",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.180Z"
+   },
+   {
+    "id": "7c9faca6-9acf-4843-9d4c-f86b4c04f2ff",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.203Z"
+   },
+   {
+    "id": "817638c9-a1fc-4f81-8400-bcc5d919ebc2",
+    "date": "2026-02-25",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.220Z"
+   },
+   {
+    "id": "842f451a-2e2b-4387-9fd9-f14bdc48666f",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.239Z"
+   },
+   {
+    "id": "87268138-dcb5-41ff-bbb0-1d66ea9cfe18",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     229
+    ],
+    "recordedAt": "2026-12-25T19:41:43.258Z"
+   },
+   {
+    "id": "87fe683a-9497-4154-8ceb-e8cf21474328",
+    "date": "2026-02-17",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.194Z"
+   },
+   {
+    "id": "88117973-7fc2-44e5-8622-0b146be7a477",
+    "date": "2026-02-10",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.171Z"
+   },
+   {
+    "id": "8add8403-3765-4bcd-95cd-2ad81b025ec9",
+    "date": "2026-02-10",
+    "kind": "long-term",
+    "pages": [
+     582,
+     583,
+     584,
+     585,
+     586,
+     587,
+     588,
+     589,
+     590,
+     591,
+     592,
+     593,
+     594,
+     595,
+     596,
+     597,
+     598,
+     599,
+     600,
+     601,
+     602,
+     603,
+     604
+    ],
+    "portionId": "juz-30",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.173Z"
+   },
+   {
+    "id": "8d525df9-e73b-4496-b112-1ccc872c500d",
+    "date": "2026-02-11",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.174Z"
+   },
+   {
+    "id": "8ec5de51-9910-427f-a805-452b7c987447",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.244Z"
+   },
+   {
+    "id": "8efe99d5-58ba-49ba-97d2-0f6eaabbf766",
+    "date": "2026-02-21",
+    "kind": "long-term",
+    "pages": [
+     562,
+     563,
+     564,
+     565,
+     566,
+     567,
+     568,
+     569,
+     570,
+     571,
+     572,
+     573,
+     574,
+     575,
+     576,
+     577,
+     578,
+     579,
+     580,
+     581
+    ],
+    "portionId": "juz-29",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.208Z"
+   },
+   {
+    "id": "8f0746ff-eeea-407c-bf22-f254ab1537a7",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.196Z"
+   },
+   {
+    "id": "8f92fb25-1827-4abb-9f93-7d3b190f7577",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.214Z"
+   },
+   {
+    "id": "90417a59-f5c8-4831-a7f8-3d1ddc295d80",
+    "date": "2026-02-12",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.176Z"
+   },
+   {
+    "id": "94de6ce3-6867-4870-9839-a98180358e74",
+    "date": "2026-03-04",
+    "kind": "long-term",
+    "pages": [
+     449,
+     450,
+     451,
+     452,
+     453,
+     454,
+     455,
+     456,
+     457,
+     458,
+     459,
+     460,
+     461
+    ],
+    "portionId": "juz-23",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.249Z"
+   },
+   {
+    "id": "96d37ca3-caf7-4028-aeaa-d07e919e0eaf",
+    "date": "2026-02-04",
+    "kind": "long-term",
+    "pages": [
+     449,
+     450,
+     451,
+     452,
+     453,
+     454,
+     455,
+     456,
+     457,
+     458,
+     459,
+     460,
+     461
+    ],
+    "portionId": "juz-23",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.155Z"
+   },
+   {
+    "id": "97f90c41-18aa-417e-8629-ed17f7fd7416",
+    "date": "2026-02-28",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.233Z"
+   },
+   {
+    "id": "981787f5-c996-4124-bacf-2324f05f0988",
+    "date": "2026-02-28",
+    "kind": "long-term",
+    "pages": [
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "portionId": "juz-4",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.235Z"
+   },
+   {
+    "id": "9a3c2784-db88-4761-8609-71dfae3f940d",
+    "date": "2026-02-11",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.174Z"
+   },
+   {
+    "id": "9b06a809-b6fc-4172-945f-62bb7c19a1d1",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.243Z"
+   },
+   {
+    "id": "9bb1d087-5ea1-4f6a-9ef9-41c68916b090",
+    "date": "2026-02-13",
+    "kind": "long-term",
+    "pages": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "portionId": "juz-2",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.182Z"
+   },
+   {
+    "id": "9ec5581e-e9d7-47b8-aa19-e4ae96f51b95",
+    "date": "2026-02-28",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.233Z"
+   },
+   {
+    "id": "a3506b74-395c-4300-86d5-1ab8118c9c91",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.186Z"
+   },
+   {
+    "id": "a468b650-a2f9-43e9-87d7-ed67da6bb259",
+    "date": "2026-02-06",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.158Z"
+   },
+   {
+    "id": "a47e8e30-ac5b-4af8-b779-bcb114d96ddb",
+    "date": "2026-02-05",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.157Z"
+   },
+   {
+    "id": "a5373ead-7854-42c3-879a-ad1a35ccb207",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.202Z"
+   },
+   {
+    "id": "a6fbad1c-c844-4c0f-9712-ac62a8995aab",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.215Z"
+   },
+   {
+    "id": "a7da815b-0b5d-4f83-b729-8b8f59f4a3ae",
+    "date": "2026-03-04",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.247Z"
+   },
+   {
+    "id": "a86649bc-9583-4b29-8529-6d8daa7886c7",
+    "date": "2026-03-12",
+    "kind": "short-term",
+    "pages": [
+     228
+    ],
+    "recordedAt": "2026-12-25T19:41:43.274Z"
+   },
+   {
+    "id": "a8f67a4e-449d-4acc-94a6-421678bf15a6",
+    "date": "2026-02-06",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.159Z"
+   },
+   {
+    "id": "a99c81a7-eaf8-4547-9f98-09d7ac2853a3",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.239Z"
+   },
+   {
+    "id": "a9cb22d0-83a3-4cbd-8c16-4d8fe262d305",
+    "date": "2026-03-09",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.264Z"
+   },
+   {
+    "id": "ac92770b-4fd5-4ebb-ac69-39906f871840",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "adbe7107-2eca-4317-bcaa-09068ded0479",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.186Z"
+   },
+   {
+    "id": "ae268de3-4c2c-4091-8915-689b991f5dee",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.211Z"
+   },
+   {
+    "id": "b022ca4f-67b2-458d-a633-f591bf5329dc",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.196Z"
+   },
+   {
+    "id": "b05e20d1-6910-4677-b479-82800607c645",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "b24e4a13-a7a7-46aa-b933-13b2acb09cb9",
+    "date": "2026-02-03",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.151Z"
+   },
+   {
+    "id": "b2ba0d10-2044-4b30-8c37-2949b8fdc097",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.197Z"
+   },
+   {
+    "id": "b414c78a-3cdb-49a8-81c7-7e03c6ab27b2",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "b5d31747-6bec-4fe1-b8f1-4f9e4cbfa4d6",
+    "date": "2026-03-08",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.260Z"
+   },
+   {
+    "id": "b66fe992-4154-4982-a13b-ae1f9c8bb5ea",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.210Z"
+   },
+   {
+    "id": "b986b721-8069-4bb5-8e3e-40b07eff77d7",
+    "date": "2026-02-18",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.196Z"
+   },
+   {
+    "id": "b9950fcf-1f28-4186-8675-2b1c498d2a37",
+    "date": "2026-03-04",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.247Z"
+   },
+   {
+    "id": "b9b0c6a8-fbff-427c-8c46-bf57ae9f5509",
+    "date": "2026-03-05",
+    "kind": "long-term",
+    "pages": [
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561
+    ],
+    "portionId": "juz-28",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.252Z"
+   },
+   {
+    "id": "bbedd53e-cf6f-4c64-a39b-faa95df8927a",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.229Z"
+   },
+   {
+    "id": "bd7f1806-8e5d-4673-8d1f-7f3aab182bc7",
+    "date": "2026-02-25",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.220Z"
+   },
+   {
+    "id": "beeee590-5f1f-4d94-82fe-0495c18aef17",
+    "date": "2026-02-11",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.175Z"
+   },
+   {
+    "id": "c1350d0f-946f-40fe-a858-00c306773bd6",
+    "date": "2026-02-01",
+    "kind": "long-term",
+    "pages": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "portionId": "juz-3",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.137Z"
+   },
+   {
+    "id": "c13532fe-20b8-45f0-b3df-13d16abfe567",
+    "date": "2026-02-25",
+    "kind": "long-term",
+    "pages": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "portionId": "juz-1",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.222Z"
+   },
+   {
+    "id": "c14be7fd-0403-487b-95b4-f68d34585d79",
+    "date": "2026-02-16",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.191Z"
+   },
+   {
+    "id": "c47a63d0-a01a-41bb-b4f0-52940825d76c",
+    "date": "2026-02-28",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.233Z"
+   },
+   {
+    "id": "c6ae4cb3-7728-41f1-b108-64ef3ffa5964",
+    "date": "2026-02-27",
+    "kind": "long-term",
+    "pages": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "portionId": "juz-3",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.231Z"
+   },
+   {
+    "id": "c7e21ac7-8807-492f-9c0c-79c1eca72d28",
+    "date": "2026-02-08",
+    "kind": "long-term",
+    "pages": [
+     562,
+     563,
+     564,
+     565,
+     566,
+     567,
+     568,
+     569,
+     570,
+     571,
+     572,
+     573,
+     574,
+     575,
+     576,
+     577,
+     578,
+     579,
+     580,
+     581
+    ],
+    "portionId": "juz-29",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.167Z"
+   },
+   {
+    "id": "c867a851-4e14-48c4-8de8-16e932d22580",
+    "date": "2026-02-16",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.191Z"
+   },
+   {
+    "id": "cc8bfd67-e755-4599-ad79-ddb7eda14b79",
+    "date": "2026-02-25",
+    "kind": "short-term",
+    "pages": [
+     233
+    ],
+    "recordedAt": "2026-12-25T19:41:43.221Z"
+   },
+   {
+    "id": "cd987f8b-4938-4d5e-a3f6-d7946dd125f1",
+    "date": "2026-02-22",
+    "kind": "long-term",
+    "pages": [
+     241,
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     447,
+     448
+    ],
+    "portionId": "896a0014-819b-4ee0-87ad-a409367a6447",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.212Z"
+   },
+   {
+    "id": "ce059371-f40b-4968-ab6e-e97917bf1ba7",
+    "date": "2026-03-07",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.258Z"
+   },
+   {
+    "id": "cebfafb6-efb7-4cb1-a979-b76e99ab89a8",
+    "date": "2026-03-05",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.251Z"
+   },
+   {
+    "id": "cee0a440-4697-4c6a-a40a-372d5bf6de50",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.203Z"
+   },
+   {
+    "id": "d30b468a-0aa0-4450-a8a8-dbedc5af3ecc",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.225Z"
+   },
+   {
+    "id": "d56ae064-be43-40b9-b35e-281c7773a380",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.238Z"
+   },
+   {
+    "id": "d59774d1-e542-4bde-8bbc-f710bf40fe73",
+    "date": "2026-02-20",
+    "kind": "long-term",
+    "pages": [
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561
+    ],
+    "portionId": "juz-28",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.204Z"
+   },
+   {
+    "id": "d67755ca-e2f1-4d37-9c25-2959eac26895",
+    "date": "2026-03-02",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.238Z"
+   },
+   {
+    "id": "d6cd584b-fb1d-4e29-a07a-c4fefb149974",
+    "date": "2026-03-12",
+    "kind": "short-term",
+    "pages": [
+     227
+    ],
+    "recordedAt": "2026-12-25T19:41:43.275Z"
+   },
+   {
+    "id": "d70e9bd9-a8d3-4a44-80aa-5ab4c3546388",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     229
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "d9646dbf-f350-41e6-b028-40c59b0597e6",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     228
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "da967135-c56b-4c0c-8b5b-69b604505d58",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     238
+    ],
+    "recordedAt": "2026-12-25T19:41:43.187Z"
+   },
+   {
+    "id": "db604159-2471-48c2-a5dc-1de790b02d0b",
+    "date": "2026-02-16",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.190Z"
+   },
+   {
+    "id": "dcf7388c-55e6-496c-9259-44a3ce234273",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     227
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "e00d9826-c1a7-4daa-885d-7e515cc76632",
+    "date": "2026-02-16",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.190Z"
+   },
+   {
+    "id": "e28b61cd-0d8b-4a41-b742-3487a260d69b",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.229Z"
+   },
+   {
+    "id": "e2cd4c29-17fd-4c9a-a0fa-02290a00a209",
+    "date": "2026-02-17",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.194Z"
+   },
+   {
+    "id": "e52c3f46-1d46-4118-bc63-20ff75a8cfc7",
+    "date": "2026-02-06",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.159Z"
+   },
+   {
+    "id": "e56b2c0e-aa60-4d62-b293-ec9a68e7e3e5",
+    "date": "2026-02-10",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.171Z"
+   },
+   {
+    "id": "e800201d-7e93-4220-97fa-fc959648ca00",
+    "date": "2026-02-27",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.229Z"
+   },
+   {
+    "id": "ec9f3326-0370-42d3-8558-4a139bac1844",
+    "date": "2026-03-08",
+    "kind": "short-term",
+    "pages": [
+     229
+    ],
+    "recordedAt": "2026-12-25T19:41:43.260Z"
+   },
+   {
+    "id": "ed3a5e59-5310-4af2-9e81-9798a2de1405",
+    "date": "2026-03-10",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.268Z"
+   },
+   {
+    "id": "edcad041-5a10-4adb-a249-deb7a1210e5f",
+    "date": "2026-02-26",
+    "kind": "long-term",
+    "pages": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "portionId": "juz-2",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.227Z"
+   },
+   {
+    "id": "ee9c368b-26f3-417a-b117-95465b89ba6c",
+    "date": "2026-02-12",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.177Z"
+   },
+   {
+    "id": "eff5d9ed-8ce7-4303-9f14-74b5eecfd50e",
+    "date": "2026-02-17",
+    "kind": "short-term",
+    "pages": [
+     239
+    ],
+    "recordedAt": "2026-12-25T19:41:43.194Z"
+   },
+   {
+    "id": "f010c797-3074-40c5-86a0-ffac610a6727",
+    "date": "2026-02-14",
+    "kind": "long-term",
+    "pages": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "portionId": "juz-3",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.185Z"
+   },
+   {
+    "id": "f0aa7b6e-a2e5-4d14-bca2-6058df8579fc",
+    "date": "2026-02-07",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.161Z"
+   },
+   {
+    "id": "f0c8572b-be2a-4325-96c2-35229e08d953",
+    "date": "2026-02-13",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.181Z"
+   },
+   {
+    "id": "f1250b7b-a783-4669-a478-9e59c0db1230",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     232
+    ],
+    "recordedAt": "2026-12-25T19:41:43.226Z"
+   },
+   {
+    "id": "f2a838d9-566b-498d-a3b4-3daeada1e4ce",
+    "date": "2026-03-12",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.274Z"
+   },
+   {
+    "id": "f2e23f07-6c18-4bc1-a5a0-c9a799b6a336",
+    "date": "2026-02-07",
+    "kind": "long-term",
+    "pages": [
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561
+    ],
+    "portionId": "juz-28",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.163Z"
+   },
+   {
+    "id": "f38644c8-14eb-4459-bb9b-7fa715b27ab2",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "f5e913db-d9e1-4666-8ac5-43de543f235a",
+    "date": "2026-02-10",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.171Z"
+   },
+   {
+    "id": "f620cdb7-a0b9-48b9-a07e-1c417b66d0cd",
+    "date": "2026-03-09",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.263Z"
+   },
+   {
+    "id": "f6d4e42b-6ab3-4bb6-8ad9-67ea177b8818",
+    "date": "2026-02-23",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.215Z"
+   },
+   {
+    "id": "f8142208-e27e-4b28-80d7-a57bec97ec68",
+    "date": "2026-03-03",
+    "kind": "short-term",
+    "pages": [
+     230
+    ],
+    "recordedAt": "2026-12-25T19:41:43.244Z"
+   },
+   {
+    "id": "f838d530-4438-415d-b27d-25adaf9a38b1",
+    "date": "2026-02-02",
+    "kind": "short-term",
+    "pages": [
+     241
+    ],
+    "recordedAt": "2026-12-25T19:41:43.147Z"
+   },
+   {
+    "id": "f8e7f7a6-8d81-490b-af63-cfc984dfb6c2",
+    "date": "2026-02-13",
+    "kind": "short-term",
+    "pages": [
+     240
+    ],
+    "recordedAt": "2026-12-25T19:41:43.180Z"
+   },
+   {
+    "id": "f93e252b-a548-4bb8-8c19-a3e57711db29",
+    "date": "2026-03-04",
+    "kind": "short-term",
+    "pages": [
+     231
+    ],
+    "recordedAt": "2026-12-25T19:41:43.247Z"
+   },
+   {
+    "id": "fa2b8533-1c5b-4a39-bde2-efa09425cd6b",
+    "date": "2026-02-22",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.210Z"
+   },
+   {
+    "id": "fa6a2d9a-2d8c-4df5-84d2-071390bd5f27",
+    "date": "2026-02-03",
+    "kind": "long-term",
+    "pages": [
+     422,
+     423,
+     424,
+     425,
+     426,
+     427,
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     434,
+     435,
+     436,
+     437,
+     438,
+     439
+    ],
+    "portionId": "juz-22",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.152Z"
+   },
+   {
+    "id": "fa9ff8fa-6c23-4122-b621-c2a108227c59",
+    "date": "2026-02-21",
+    "kind": "short-term",
+    "pages": [
+     237
+    ],
+    "recordedAt": "2026-12-25T19:41:43.206Z"
+   },
+   {
+    "id": "fb1b9c8b-f41c-4a6b-847e-594ed1503e17",
+    "date": "2026-03-06",
+    "kind": "long-term",
+    "pages": [
+     562,
+     563,
+     564,
+     565,
+     566,
+     567,
+     568,
+     569,
+     570,
+     571,
+     572,
+     573,
+     574,
+     575,
+     576,
+     577,
+     578,
+     579,
+     580,
+     581
+    ],
+    "portionId": "juz-29",
+    "advancesLoop": true,
+    "recordedAt": "2026-12-25T19:41:43.256Z"
+   },
+   {
+    "id": "fc53bb07-4db3-4cbe-b13d-d24e444127e3",
+    "date": "2026-02-26",
+    "kind": "short-term",
+    "pages": [
+     235
+    ],
+    "recordedAt": "2026-12-25T19:41:43.225Z"
+   },
+   {
+    "id": "fdad8dae-418f-45a0-a09c-aa7a8cd6c74b",
+    "date": "2026-02-25",
+    "kind": "short-term",
+    "pages": [
+     5
+    ],
+    "recordedAt": "2026-12-25T19:41:43.220Z"
+   },
+   {
+    "id": "ff41a9c3-1dc7-43aa-8aa7-b76c828c8729",
+    "date": "2026-03-09",
+    "kind": "short-term",
+    "pages": [
+     228
+    ],
+    "recordedAt": "2026-12-25T19:41:43.264Z"
+   },
+   {
+    "id": "ff56eec8-b286-45de-8e4a-2ab76dec05bb",
+    "date": "2026-02-20",
+    "kind": "short-term",
+    "pages": [
+     234
+    ],
+    "recordedAt": "2026-12-25T19:41:43.203Z"
+   },
+   {
+    "id": "ffeadbc4-68d9-4872-9fec-3b8c94ddb87d",
+    "date": "2026-02-15",
+    "kind": "short-term",
+    "pages": [
+     236
+    ],
+    "recordedAt": "2026-12-25T19:41:43.187Z"
+   }
+  ],
+  "customPortions": [
+   {
+    "id": "896a0014-819b-4ee0-87ad-a409367a6447",
+    "name": "Yasin and more",
+    "selection": {
+     "juzs": [],
+     "surahs": [
+      36
+     ],
+     "pages": [
+      446,
+      447,
+      448,
+      241
+     ]
+    }
+   }
+  ],
+  "loopStarts": [
+   {
+    "id": "4bf004e5-b5ad-4a79-bfc1-0378f81718e5",
+    "date": "2026-02-01",
+    "portionId": "juz-3",
+    "pages": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ],
+    "reason": "setup",
+    "recordedAt": "2026-12-25T19:41:43.131Z"
+   },
+   {
+    "id": "cff4a9d3-bf81-416f-83e2-a589b51ff47a",
+    "date": "2026-02-07",
+    "portionId": "juz-28",
+    "pages": [
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561
+    ],
+    "reason": "swap",
+    "recordedAt": "2026-12-25T19:41:43.162Z"
+   },
+   {
+    "id": "ff562031-bf70-40f1-93d4-d7ea5015fa1e",
+    "date": "2026-03-13",
+    "portionId": "896a0014-819b-4ee0-87ad-a409367a6447",
+    "pages": [
+     241,
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     447,
+     448
+    ],
+    "reason": "swap",
+    "recordedAt": "2026-12-25T19:41:43.278Z"
+   }
+  ],
+  "dailyAnswers": [
+   {
+    "date": "2026-02-01",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-02",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-05",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-06",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-09",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-10",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-13",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-14",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-17",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-18",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-21",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-22",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-02-25",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-02-26",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-03-01",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-03-02",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-03-05",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-03-06",
+    "answer": "not-yet"
+   },
+   {
+    "date": "2026-03-09",
+    "answer": "yes"
+   },
+   {
+    "date": "2026-03-10",
+    "answer": "not-yet"
+   }
+  ],
+  "settings": [
+   {
+    "direction": "backwards",
+    "nextPageOverride": 100,
+    "shortTermDays": 14,
+    "portionOrder": [
+     "juz-30",
+     "juz-1",
+     "juz-2",
+     "juz-3",
+     "juz-4",
+     "juz-5",
+     "juz-6",
+     "juz-7",
+     "juz-8",
+     "juz-9",
+     "juz-10",
+     "juz-11",
+     "juz-12",
+     "juz-13",
+     "juz-14",
+     "juz-15",
+     "juz-16",
+     "juz-17",
+     "juz-18",
+     "juz-19",
+     "juz-20",
+     "juz-21",
+     "juz-22",
+     "juz-23",
+     "juz-24",
+     "juz-25",
+     "juz-26",
+     "juz-27",
+     "juz-28",
+     "juz-29"
+    ],
+    "theme": "dark",
+    "id": "settings"
+   }
+  ]
+ }
+}

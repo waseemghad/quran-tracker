@@ -1,50 +1,84 @@
-// Short-term revision: which recently memorised pages are due on a date.
+// Short-term revision: what was recently memorised and is due on a date.
 
 import { daysBetween, type LocalDate } from './dates';
-import { activeShortTermPeriod } from './pageStatus';
+import { describeParts, partName } from './format';
+import { activeShortTermPeriod, joinNeighbours, piecesOf } from './pageStatus';
+import { subtractParts, type PagePart } from './parts';
 import type { Facts } from './types';
 
-export interface ShortTermItem {
-  page: number;
+/** A part of a page due for revision, with its own place in its own 14 days. */
+export interface ShortTermPart {
+  part: PagePart;
   startDate: LocalDate;
   endDate: LocalDate;
   /** 1 on the first day of revision, up to totalDays on the last. */
   dayNumber: number;
   totalDays: number;
+}
+
+/** One page to revise today: one row and one tick, however many parts of it are due. */
+export interface ShortTermItem {
+  page: number;
+  /** From the top of the page. Parts on the same day of revision are joined. */
+  parts: ShortTermPart[];
+  /** True once every part listed has been ticked. */
   revisedToday: boolean;
 }
 
+/** Every part ticked for short-term revision on this date. */
+export function shortTermRevisedOn(date: LocalDate, facts: Facts): PagePart[] {
+  return facts.revisions
+    .filter((revision) => revision.kind === 'short-term' && revision.date === date)
+    .flatMap((revision) => revision.parts);
+}
+
 /**
- * Every page due for short-term revision on this date, oldest first
- * (by the day its revision started, then by page number).
+ * Every page with something due for short-term revision on this date, oldest
+ * first (by the day its earliest part started, then by page number).
  */
 export function shortTermDueOn(date: LocalDate, facts: Facts, shortTermDays: number): ShortTermItem[] {
-  const candidatePages = new Set<number>([
-    ...facts.memorisations.map((record) => record.page),
-    ...facts.shortTermEvents.map((event) => event.page),
-  ]);
-
-  const revisedToday = new Set(
-    facts.revisions
-      .filter((revision) => revision.kind === 'short-term' && revision.date === date)
-      .flatMap((revision) => revision.pages),
-  );
-
-  const items: ShortTermItem[] = [];
-  for (const page of candidatePages) {
-    const period = activeShortTermPeriod(page, date, facts, shortTermDays);
+  const due: ShortTermPart[] = [];
+  for (const piece of piecesOf(facts, shortTermDays)) {
+    const period = activeShortTermPeriod(piece, date);
     if (!period) continue;
-    items.push({
-      page,
+    due.push({
+      part: piece.part,
       startDate: period.startDate,
       endDate: period.endDate,
       dayNumber: daysBetween(period.startDate, date) + 1,
       totalDays: daysBetween(period.startDate, period.endDate) + 1,
-      revisedToday: revisedToday.has(page),
     });
   }
 
-  return items.sort((a, b) => a.startDate.localeCompare(b.startDate) || a.page - b.page);
+  const partsByPage = new Map<number, ShortTermPart[]>();
+  for (const each of joinNeighbours(due, (a, b) => a.startDate === b.startDate && a.endDate === b.endDate)) {
+    partsByPage.set(each.part.page, [...(partsByPage.get(each.part.page) ?? []), each]);
+  }
+
+  const revised = shortTermRevisedOn(date, facts);
+  return [...partsByPage]
+    .map(([page, parts]) => ({
+      page,
+      parts,
+      revisedToday: subtractParts(partsDue({ parts }), revised).length === 0,
+    }))
+    .sort((a, b) => earliestStart(a).localeCompare(earliestStart(b)) || a.page - b.page);
+}
+
+/** Just the parts of the page an item covers: what ticking it records. */
+export function partsDue(item: Pick<ShortTermItem, 'parts'>): PagePart[] {
+  return item.parts.map((due) => due.part);
+}
+
+/** "day 5 of 14", or "first half: day 9, second half: day 7" when the parts are on different days. */
+export function describeDays(item: Pick<ShortTermItem, 'parts'>): string {
+  const [first] = item.parts;
+  if (item.parts.length === 1) return `day ${first.dayNumber} of ${first.totalDays}`;
+  return item.parts.map((due) => `${partName(due.part)}: day ${due.dayNumber}`).join(', ');
+}
+
+function earliestStart(item: ShortTermItem): LocalDate {
+  return item.parts.reduce((earliest, due) => (due.startDate < earliest ? due.startDate : earliest), item.parts[0].startDate);
 }
 
 /**
@@ -53,6 +87,8 @@ export function shortTermDueOn(date: LocalDate, facts: Facts, shortTermDays: num
  */
 export function describeShortTerm(items: ShortTermItem[]): string {
   if (items.length === 0) return "There's nothing to revise (short-term) today.";
-  if (items.length === 1) return `Page ${items[0].page}`;
-  return `Start from page ${items[0].page}, up to page ${items[items.length - 1].page}`;
+  const first = describeParts(partsDue(items[0]));
+  if (items.length === 1) return first;
+  const last = describeParts(partsDue(items[items.length - 1]));
+  return `Start from ${first.toLowerCase()}, up to ${last.toLowerCase()}`;
 }

@@ -1,6 +1,7 @@
-// Which page to memorise next.
+// What to memorise next.
 
 import { TOTAL_PAGES } from '../quran/quran';
+import { subtractParts, wholePage, type PagePart } from './parts';
 import type { Facts, Memorisation, Settings } from './types';
 
 /** The dated memorisation made most recently (setup pages have no date, so they never count). */
@@ -19,29 +20,40 @@ export function lastMemorisation(facts: Facts): Memorisation | null {
   return latest;
 }
 
-/**
- * The suggested next page, or null when every page is memorised.
- *
- * A page I chose myself wins until I memorise it. Otherwise it is the next
- * unmemorised page after the last one I memorised, in my chosen direction.
- * With nothing memorised yet it starts from page 1 (forwards) or the last
- * page (backwards). Reaching the end of the Quran wraps round to the other
- * end, so a gap left behind is still found.
- */
-export function nextPageToMemorise(facts: Facts, settings: Pick<Settings, 'direction' | 'nextPageOverride'>): number | null {
-  const memorised = new Set(facts.memorisations.map((record) => record.page));
-
-  if (settings.nextPageOverride !== null && !memorised.has(settings.nextPageOverride)) {
-    return settings.nextPageOverride;
+/** For each page not fully memorised, the first part of it still to learn, from the top. */
+function firstGapByPage(facts: Facts): Map<number, PagePart> {
+  const allPages = Array.from({ length: TOTAL_PAGES }, (_, index) => wholePage(index + 1));
+  const gaps = subtractParts(allPages, facts.memorisations.map((record) => record.part));
+  const firstGaps = new Map<number, PagePart>();
+  for (const gap of gaps) {
+    if (!firstGaps.has(gap.page)) firstGaps.set(gap.page, gap);
   }
+  return firstGaps;
+}
+
+/**
+ * The suggested next part to memorise, or null when every page is memorised.
+ *
+ * A page I chose myself wins until all of it is memorised. Otherwise it is
+ * the rest of the page I last memorised from, and after that the next page
+ * with anything left to learn, in my chosen direction. The direction only
+ * decides the order of the pages: each page is learned from top to bottom
+ * either way. With nothing memorised yet it starts from page 1 (forwards) or
+ * the last page (backwards). Reaching the end of the Quran wraps round to
+ * the other end, so a gap left behind is still found.
+ */
+export function nextPartToMemorise(facts: Facts, settings: Pick<Settings, 'direction' | 'nextPageOverride'>): PagePart | null {
+  const gaps = firstGapByPage(facts);
+
+  const chosen = settings.nextPageOverride === null ? undefined : gaps.get(settings.nextPageOverride);
+  if (chosen) return chosen;
 
   const step = settings.direction === 'forwards' ? 1 : -1;
-  const last = lastMemorisation(facts);
-  const startPage = last ? last.page + step : settings.direction === 'forwards' ? 1 : TOTAL_PAGES;
+  const startPage = lastMemorisation(facts)?.part.page ?? (settings.direction === 'forwards' ? 1 : TOTAL_PAGES);
 
   for (let checked = 0; checked < TOTAL_PAGES; checked++) {
-    const page = wrapPage(startPage + checked * step);
-    if (!memorised.has(page)) return page;
+    const gap = gaps.get(wrapPage(startPage + checked * step));
+    if (gap) return gap;
   }
   return null;
 }

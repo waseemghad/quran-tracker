@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
+import { pagesOf, wholePages } from '../../logic/parts';
 import type { PortionSelection } from '../../logic/types';
 import { getSurah, isValidPage, TOTAL_JUZ, TOTAL_PAGES, TOTAL_SURAHS } from '../../quran/quran';
 import { SurahName } from './SurahNames';
@@ -17,13 +18,13 @@ const numbersFrom = (count: number) => Array.from({ length: count }, (_, index) 
 
 export function pickerToSelection(value: PickerValue): PortionSelection {
   const pages = value.pageRanges.flatMap(([from, to]) => numbersFrom(to - from + 1).map((offset) => from + offset - 1));
-  return { juzs: value.juzs, surahs: value.surahs, pages: [...new Set(pages)].sort((a, b) => a - b) };
+  return { juzs: value.juzs, surahs: value.surahs, parts: wholePages([...new Set(pages)].sort((a, b) => a - b)) };
 }
 
 /** Turns a saved list of pages back into ranges, e.g. [1,2,3,7] → [[1,3],[7,7]]. */
 export function selectionToPicker(selection: PortionSelection): PickerValue {
   const ranges: [number, number][] = [];
-  for (const page of [...selection.pages].sort((a, b) => a - b)) {
+  for (const page of pagesOf(selection.parts)) {
     const last = ranges[ranges.length - 1];
     if (last && page === last[1] + 1) last[1] = page;
     else ranges.push([page, page]);
@@ -95,7 +96,7 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
                   <span>
                     {number}. <SurahName number={number} />
                   </span>
-                  <span className="muted small">{describePages(getSurah(number).pages)}</span>
+                  <span className="muted small">{describeParts(wholePages(getSurah(number).pages))}</span>
                 </span>
               </label>
             </li>

@@ -1,11 +1,13 @@
-import { setShortTermRevised, tickAllShortTerm } from '../../db/actions';
+import { setShortTermRevised } from '../../db/actions';
+import { describeParts } from '../../logic/format';
+import { describeDays, partsDue } from '../../logic/shortTerm';
 import type { TodayView } from '../../logic/today';
 import { getPage } from '../../quran/quran';
 import { SurahNames } from './SurahNames';
 
 export function ShortTermSection({ view }: { view: TodayView }) {
   const items = view.shortTerm;
-  const notYetTicked = items.filter((item) => !item.revisedToday).map((item) => item.page);
+  const notYetTicked = items.filter((item) => !item.revisedToday);
 
   return (
     <section className="card">
@@ -21,26 +23,24 @@ export function ShortTermSection({ view }: { view: TodayView }) {
                   <input
                     type="checkbox"
                     checked={item.revisedToday}
-                    onChange={(event) => setShortTermRevised(view.date, item.page, event.target.checked)}
+                    onChange={(event) => setShortTermRevised(view.date, partsDue(item), event.target.checked)}
                   />
                   <span className="tick-text">
                     <span className="page-title">
-                      Page {item.page} <span className="muted">· Juz {getPage(item.page).juz}</span>
+                      {describeParts(partsDue(item))} <span className="muted">· Juz {getPage(item.page).juz}</span>
                     </span>
                     <span className="muted small">
                       <SurahNames numbers={getPage(item.page).surahs} />
                     </span>
                   </span>
-                  <span className="progress-tag">
-                    day {item.dayNumber} of {item.totalDays}
-                  </span>
+                  <span className="progress-tag">{describeDays(item)}</span>
                 </label>
               </li>
             ))}
           </ul>
           {notYetTicked.length > 1 && (
             <div className="buttons">
-              <button className="secondary" onClick={() => tickAllShortTerm(view.date, notYetTicked)}>
+              <button className="secondary" onClick={() => setShortTermRevised(view.date, notYetTicked.flatMap(partsDue), true)}>
                 Tick all
               </button>
             </div>

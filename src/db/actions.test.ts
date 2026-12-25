@@ -2,26 +2,30 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { pagesOfJuz } from '../quran/quran';
+import { pagesOf, wholePage, wholePages } from '../logic/parts';
+import { firstHalf, firstThird, part, secondHalf } from '../logic/testHelpers';
 import { buildTodayView } from '../logic/today';
 import {
   createCustomPortion,
   deleteCustomPortion,
   savePortionOrder,
-  addKnownPages,
+  addKnownParts,
   addShortTermChange,
-  changeMemorisation,
-  deleteRevisedPage,
+  changeMemorised,
+  changeRevisionDate,
+  deleteShortTermChange,
+  forgetMemorised,
   answerNotYet,
   completeLongTermPortion,
-  recordMemorisedPages,
+  recordMemorised,
   setLoopStart,
   setShortTermRevised,
   swapTodaysPortion,
-  tickAllShortTerm,
   undoSwap,
 } from './actions';
 import { db } from './database';
 import { answeredOn, loadAll } from './loadAll';
+import { updateSettings } from './settings';
 
 async function todayView(date: string) {
   const data = await loadAll();
@@ -34,13 +38,13 @@ beforeEach(async () => {
 
 describe('database actions', () => {
   it('records memorised pages, answers the question and skips pages already known', async () => {
-    await addKnownPages([5]);
-    const result = await recordMemorisedPages('2026-03-12', [241, 5]);
-    expect(result.alreadyMemorised).toEqual([5]);
+    await addKnownParts([wholePage(5)]);
+    const result = await recordMemorised('2026-03-12', wholePages([241, 5]));
+    expect(result.alreadyMemorised).toEqual([wholePage(5)]);
 
     const view = await todayView('2026-03-12');
     expect(view.askDailyQuestion).toBe(false);
-    expect(view.memorisedToday).toEqual([241]);
+    expect(view.memorisedToday).toEqual([wholePage(241)]);
     expect((await todayView('2026-03-13')).askDailyQuestion).toBe(true);
   });
 
@@ -51,20 +55,21 @@ describe('database actions', () => {
   });
 
   it('ticks and unticks short-term pages', async () => {
-    await recordMemorisedPages('2026-03-12', [241]);
-    await recordMemorisedPages('2026-03-15', [242]);
-    await setShortTermRevised('2026-03-16', 241, true);
+    await recordMemorised('2026-03-12', wholePages([241]));
+    await recordMemorised('2026-03-15', wholePages([242]));
+    await setShortTermRevised('2026-03-16', [wholePage(241)], true);
     let view = await todayView('2026-03-16');
     expect(view.shortTerm.map((item) => [item.page, item.revisedToday])).toEqual([[241, true], [242, false]]);
 
-    await setShortTermRevised('2026-03-16', 241, false);
-    await tickAllShortTerm('2026-03-16', [241, 242]);
+    await setShortTermRevised('2026-03-16', [wholePage(241)], false);
+    expect((await todayView('2026-03-16')).shortTerm.some((item) => item.revisedToday)).toBe(false);
+    await setShortTermRevised('2026-03-16', wholePages([241, 242]), true);
     view = await todayView('2026-03-16');
     expect(view.shortTerm.every((item) => item.revisedToday)).toBe(true);
   });
 
   it('runs first-time setup, starts the loop where chosen, completes and swaps', async () => {
-    await addKnownPages([...pagesOfJuz(1), ...pagesOfJuz(2), ...pagesOfJuz(3), ...pagesOfJuz(30)]);
+    await addKnownParts(wholePages([...pagesOfJuz(1), ...pagesOfJuz(2), ...pagesOfJuz(3), ...pagesOfJuz(30)]));
     let view = await todayView('2026-01-01');
     expect(view.loop!.portion.name).toBe('Juz 1');
 
@@ -88,38 +93,37 @@ describe('database actions', () => {
 
 describe('manual editing', () => {
   it('changing a past memorisation date recalculates the page straight away', async () => {
-    await recordMemorisedPages('2026-03-12', [241]);
+    await recordMemorised('2026-03-12', wholePages([241]));
     expect((await todayView('2026-03-20')).shortTerm.map((item) => item.page)).toEqual([241]);
 
-    const record = (await db.memorisations.toArray())[0];
-    await changeMemorisation(record.id, { date: '2026-02-01' });
+    await changeMemorised(wholePage(241), { part: wholePage(241), date: '2026-02-01' });
     const view = await todayView('2026-03-20');
     expect(view.shortTerm).toEqual([]);
-    expect(view.loop?.portion.pages).toEqual([241]);
+    expect(view.loop?.portion.parts).toEqual([wholePage(241)]);
   });
 
   it('refuses to change a memorisation to a page already recorded', async () => {
-    await addKnownPages([5]);
-    await recordMemorisedPages('2026-03-12', [6]);
-    const record = (await db.memorisations.where('page').equals(6).first())!;
-    expect(await changeMemorisation(record.id, { page: 5 })).toBe(false);
+    await addKnownParts([wholePage(5)]);
+    await recordMemorised('2026-03-12', [wholePage(6)]);
+    expect(await changeMemorised(wholePage(6), { part: wholePage(5), date: '2026-03-12' })).toBe(false);
+    expect((await todayView('2026-03-12')).memorisedToday).toEqual([wholePage(6)]);
   });
 
   it('puts an old page back into short-term and takes it out again', async () => {
-    await addKnownPages([50]);
-    await addShortTermChange(50, '2026-07-01', 'add');
+    await addKnownParts([wholePage(50)]);
+    await addShortTermChange(wholePage(50), '2026-07-01', 'add');
     expect((await todayView('2026-07-02')).shortTerm.map((item) => item.page)).toEqual([50]);
-    await addShortTermChange(50, '2026-07-03', 'remove');
+    await addShortTermChange(wholePage(50), '2026-07-03', 'remove');
     expect((await todayView('2026-07-03')).shortTerm).toEqual([]);
   });
 
-  it('removes one page from a revision, then the whole record', async () => {
-    await recordMemorisedPages('2026-03-12', [241, 242]);
-    await db.revisions.add({ id: 'r1', date: '2026-03-13', kind: 'short-term', pages: [241, 242], recordedAt: '' });
-    await deleteRevisedPage('r1', 241);
-    expect((await db.revisions.get('r1'))!.pages).toEqual([242]);
-    await deleteRevisedPage('r1', 242);
-    expect(await db.revisions.get('r1')).toBeUndefined();
+  it('removes one page from a day of revision, then the other', async () => {
+    await recordMemorised('2026-03-12', wholePages([241, 242]));
+    await setShortTermRevised('2026-03-13', wholePages([241, 242]), true);
+    await setShortTermRevised('2026-03-13', [wholePage(241)], false);
+    expect((await db.revisions.toArray()).map((record) => record.parts)).toEqual([[wholePage(242)]]);
+    await setShortTermRevised('2026-03-13', [wholePage(242)], false);
+    expect(await db.revisions.count()).toBe(0);
   });
 });
 
@@ -127,23 +131,23 @@ describe('custom portions', () => {
   const allPages = Array.from({ length: 604 }, (_, index) => index + 1);
 
   it('a Yasin + As-Saffat portion is one daily portion, and deleting it gives the pages back', async () => {
-    await addKnownPages(allPages);
-    const id = await createCustomPortion('Yasin and As-Saffat', { juzs: [], surahs: [36, 37], pages: [] });
+    await addKnownParts(wholePages(allPages));
+    const id = await createCustomPortion('Yasin and As-Saffat', { juzs: [], surahs: [36, 37], parts: [] });
 
     let view = await todayView('2026-01-01');
     const custom = view.loopPortions.find((portion) => portion.id === id)!;
-    expect(custom.pages).toEqual(Array.from({ length: 13 }, (_, index) => 440 + index));
-    expect(view.loopPortions.find((portion) => portion.id === 'juz-22')!.pages).not.toContain(440);
-    expect(view.loopPortions.find((portion) => portion.id === 'juz-23')!.pages).not.toContain(452);
+    expect(custom.parts).toEqual(wholePages(Array.from({ length: 13 }, (_, index) => 440 + index)));
+    expect(pagesOf(view.loopPortions.find((portion) => portion.id === 'juz-22')!.parts)).not.toContain(440);
+    expect(pagesOf(view.loopPortions.find((portion) => portion.id === 'juz-23')!.parts)).not.toContain(452);
 
     await deleteCustomPortion(id);
     view = await todayView('2026-01-01');
-    expect(view.loopPortions.find((portion) => portion.id === 'juz-22')!.pages).toContain(440);
+    expect(pagesOf(view.loopPortions.find((portion) => portion.id === 'juz-22')!.parts)).toContain(440);
     expect(view.loopPortions).toHaveLength(30);
   });
 
   it('reordering keeps the place in the loop', async () => {
-    await addKnownPages([...pagesOfJuz(1), ...pagesOfJuz(2), ...pagesOfJuz(3)]);
+    await addKnownParts(wholePages([...pagesOfJuz(1), ...pagesOfJuz(2), ...pagesOfJuz(3)]));
     let view = await todayView('2026-01-01');
     await completeLongTermPortion('2026-01-01', view.loop!.portion); // juz 1 done
     await savePortionOrder(['juz-3', 'juz-1', 'juz-2']);
@@ -151,5 +155,125 @@ describe('custom portions', () => {
     expect(view.loop!.portion.name).toBe('Juz 2');
     expect(view.loop!.position).toBe(3);
     expect(view.loop!.next.name).toBe('Juz 3');
+  });
+});
+
+describe('part pages', () => {
+  it('records halves on different days, and never the same part twice', async () => {
+    await recordMemorised('2026-03-12', [firstHalf(241)]);
+    const result = await recordMemorised('2026-03-14', [wholePage(241)]);
+    expect(result.alreadyMemorised).toEqual([firstHalf(241)]);
+
+    const view = await todayView('2026-03-14');
+    expect(view.memorisedToday).toEqual([secondHalf(241)]);
+    expect(view.nextPart).toEqual(wholePage(242));
+  });
+
+  it('adds only what is not known yet', async () => {
+    await recordMemorised('2026-03-12', [firstHalf(241)]);
+    await addKnownParts(wholePages([240, 241]));
+    const { facts } = await loadAll();
+    expect(facts.memorisations.map((record) => [record.part, record.date])).toEqual([
+      [wholePage(240), null],
+      [firstHalf(241), '2026-03-12'],
+      [secondHalf(241), null],
+    ]);
+  });
+
+  it('one tick covers every part due that day', async () => {
+    await recordMemorised('2026-03-12', [firstHalf(241)]);
+    await recordMemorised('2026-03-14', [secondHalf(241)]);
+    await setShortTermRevised('2026-03-15', [firstHalf(241), secondHalf(241)], true);
+    expect((await todayView('2026-03-15')).shortTerm[0].revisedToday).toBe(true);
+    await setShortTermRevised('2026-03-15', [secondHalf(241)], false);
+    expect((await loadAll()).facts.revisions.map((record) => record.parts)).toEqual([[firstHalf(241)]]);
+  });
+
+  it('unticking part of what was ticked keeps the rest', async () => {
+    await setShortTermRevised('2026-03-15', [wholePage(241)], true);
+    await setShortTermRevised('2026-03-15', [firstHalf(241)], false);
+    expect((await loadAll()).facts.revisions.map((record) => record.parts)).toEqual([[secondHalf(241)]]);
+  });
+
+  it('changes the date of one half and leaves the other as it was', async () => {
+    await recordMemorised('2026-03-12', [wholePage(241)]);
+    expect(await changeMemorised(firstHalf(241), { part: firstHalf(241), date: '2026-03-01' })).toBe(true);
+    const { facts } = await loadAll();
+    expect(facts.memorisations.map((record) => [record.part, record.date])).toEqual([
+      [firstHalf(241), '2026-03-01'],
+      [secondHalf(241), '2026-03-12'],
+    ]);
+  });
+
+  it('forgets one third and leaves the rest', async () => {
+    await addKnownParts([wholePage(241)]);
+    await forgetMemorised([firstThird(241)]);
+    expect((await loadAll()).facts.memorisations.map((record) => record.part)).toEqual([part(241, 4, 12)]);
+  });
+});
+
+describe('records that can be matched between devices', () => {
+  it('builds ids from the fact, so repeating it changes nothing', async () => {
+    await recordMemorised('2026-03-12', [wholePage(241)]);
+    await setShortTermRevised('2026-03-13', [wholePage(241)], true);
+    const { loop } = await todayView('2026-04-01');
+    await completeLongTermPortion('2026-04-01', loop!.portion);
+    await completeLongTermPortion('2026-04-01', loop!.portion);
+
+    expect((await db.memorisations.toArray()).map((record) => record.id)).toEqual(['241:0-12']);
+    expect((await db.revisions.toArray()).map((record) => record.id)).toEqual([
+      'long-term|2026-04-01|juz-12',
+      'short-term|2026-03-13|241:0-12',
+    ]);
+  });
+
+  it('remembers a deletion, and forgets it if the fact is recorded again', async () => {
+    await setShortTermRevised('2026-03-13', [wholePage(241)], true);
+    await setShortTermRevised('2026-03-13', [wholePage(241)], false);
+    const [deletion] = await db.deletions.toArray();
+    expect(deletion).toMatchObject({ table: 'revisions', recordId: 'short-term|2026-03-13|241:0-12' });
+
+    await setShortTermRevised('2026-03-13', [wholePage(241)], true);
+    expect(await db.deletions.count()).toBe(0);
+    const [again] = await db.revisions.toArray();
+    expect(again.updatedAt > deletion.deletedAt).toBe(true);
+  });
+
+  it('always stamps a change later than what it replaces, even if the clock was wrong before', async () => {
+    await answerNotYet('2026-03-12');
+    await db.dailyAnswers.update('2026-03-12', { updatedAt: '2099-01-01T00:00:00.000Z' });
+    await recordMemorised('2026-03-12', [wholePage(241)]);
+    const answer = (await db.dailyAnswers.get('2026-03-12'))!;
+    expect(answer.answer).toBe('yes');
+    expect(answer.updatedAt > '2099-01-01T00:00:00.000Z').toBe(true);
+  });
+
+  it('keeps each setting as its own record', async () => {
+    await updateSettings({ direction: 'backwards' });
+    await updateSettings({ shortTermDays: 10 });
+    expect((await db.settings.toArray()).map((record) => [record.id, record.value])).toEqual([
+      ['direction', 'backwards'],
+      ['shortTermDays', 10],
+    ]);
+    expect((await loadAll()).settings).toMatchObject({ direction: 'backwards', shortTermDays: 10, theme: 'system' });
+  });
+
+  it('moves a revision to another date, joining one already there', async () => {
+    await addKnownParts(wholePages(pagesOfJuz(1)));
+    const { loop } = await todayView('2026-04-01');
+    await completeLongTermPortion('2026-04-01', loop!.portion);
+    await completeLongTermPortion('2026-04-02', loop!.portion);
+    await changeRevisionDate('long-term|2026-04-01|juz-1', '2026-04-03');
+    await changeRevisionDate('long-term|2026-04-02|juz-1', '2026-04-03');
+    const revisions = await db.revisions.toArray();
+    expect(revisions.map((record) => [record.id, record.date])).toEqual([['long-term|2026-04-03|juz-1', '2026-04-03']]);
+  });
+
+  it('undoes a manual short-term change', async () => {
+    await addKnownParts([wholePage(50)]);
+    await addShortTermChange(firstHalf(50), '2026-07-01', 'add');
+    const [change] = await db.shortTermEvents.toArray();
+    await deleteShortTermChange(change.id);
+    expect((await todayView('2026-07-02')).shortTerm).toEqual([]);
   });
 });

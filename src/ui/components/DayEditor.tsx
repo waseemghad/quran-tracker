@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import {
   addMemorisation,
-  changeMemorisation,
+  changeMemorised,
   changeRevisionDate,
   completeLongTermPortion,
-  deleteMemorisation,
-  deleteRevisedPage,
   deleteRevision,
+  forgetMemorised,
   setShortTermRevised,
 } from '../../db/actions';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
 import { portionDisplayName } from '../../logic/history';
-import { longTermPagesOn } from '../../logic/pageStatus';
+import { longTermPartsOn } from '../../logic/pageStatus';
+import { wholePage, type PagePart } from '../../logic/parts';
 import { buildLoopPortions } from '../../logic/portions';
+import { shortTermRevisedOn } from '../../logic/shortTerm';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
 import { displayDate } from '../displayDate';
 import { DateInput } from './DateInput';
@@ -30,9 +31,7 @@ interface Props {
 export function DayEditor({ date, data, onClose }: Props) {
   const { facts } = data;
   const memorised = facts.memorisations.filter((record) => record.date === date);
-  const shortTerm = facts.revisions
-    .filter((revision) => revision.date === date && revision.kind === 'short-term')
-    .flatMap((revision) => revision.pages.map((page) => ({ recordId: revision.id, page })));
+  const shortTerm = shortTermRevisedOn(date, facts);
   const longTerm = facts.revisions.filter((revision) => revision.date === date && revision.kind === 'long-term');
 
   return (
@@ -41,29 +40,33 @@ export function DayEditor({ date, data, onClose }: Props) {
         <h3>Memorised</h3>
         {memorised.length === 0 && <p className="muted small">Nothing recorded.</p>}
         {memorised.map((record) => (
-          <MemorisationRow key={record.id} id={record.id} page={record.page} date={date} />
+          <MemorisationRow key={record.id} part={record.part} date={date} />
         ))}
         <AddPage
           buttonLabel="Add memorised page"
-          onAdd={async (page) => ((await addMemorisation(page, date)) ? '' : `Page ${page} is already recorded. Change its date from the page itself.`)}
+          onAdd={async (page) => ((await addMemorisation(wholePage(page), date)) ? '' : `Page ${page} is already recorded. Change its date from the page itself.`)}
         />
       </div>
 
       <div className="edit-block">
         <h3>Short-term revision</h3>
         {shortTerm.length === 0 && <p className="muted small">Nothing recorded.</p>}
-        {shortTerm.map((entry) => (
-          <div key={`${entry.recordId}-${entry.page}`} className="list-row">
-            <span>Page {entry.page}</span>
+        {shortTerm.map((part) => (
+          <div key={`${part.page}:${part.start}`} className="list-row">
+            <span>{describeParts([part])}</span>
             <button
               className="link danger"
-              onClick={() => confirmThen(`Remove the short-term revision of page ${entry.page}?`, () => deleteRevisedPage(entry.recordId, entry.page))}
+              onClick={() =>
+                confirmThen(`Remove the short-term revision of ${describeParts([part]).toLowerCase()}?`, () =>
+                  setShortTermRevised(date, [part], false),
+                )
+              }
             >
               Remove
             </button>
           </div>
         ))}
-        <AddPage buttonLabel="Add revised page" onAdd={async (page) => (await setShortTermRevised(date, page, true), '')} />
+        <AddPage buttonLabel="Add revised page" onAdd={async (page) => (await setShortTermRevised(date, [wholePage(page)], true), '')} />
       </div>
 
       <div className="edit-block">
@@ -74,7 +77,7 @@ export function DayEditor({ date, data, onClose }: Props) {
             key={revision.id}
             id={revision.id}
             date={date}
-            label={`${portionDisplayName(revision.portionId, facts.customPortions)} · ${describePages(revision.pages)}`}
+            label={`${portionDisplayName(revision.portionId, facts.customPortions)} · ${describeParts(revision.parts)}`}
           />
         ))}
         <AddLongTerm date={date} data={data} />
@@ -87,14 +90,14 @@ async function confirmThen(question: string, action: () => Promise<void>) {
   if (window.confirm(question)) await action();
 }
 
-function MemorisationRow({ id, page, date }: { id: string; page: number; date: LocalDate }) {
-  const [newPage, setNewPage] = useState(String(page));
+function MemorisationRow({ part, date }: { part: PagePart; date: LocalDate }) {
+  const [newPage, setNewPage] = useState(String(part.page));
   const [newDate, setNewDate] = useState(date);
   const [message, setMessage] = useState('');
-  const changed = Number(newPage) !== page || newDate !== date;
+  const changed = Number(newPage) !== part.page || newDate !== date;
 
   async function save() {
-    const ok = await changeMemorisation(id, { page: Number(newPage), date: newDate });
+    const ok = await changeMemorised(part, { part: { ...part, page: Number(newPage) }, date: newDate });
     setMessage(ok ? '' : `Page ${newPage} is already recorded.`);
   }
 
@@ -108,7 +111,10 @@ function MemorisationRow({ id, page, date }: { id: string; page: number; date: L
       <button className="secondary" disabled={!changed || !isValidPage(Number(newPage))} onClick={save}>
         Save
       </button>
-      <button className="link danger" onClick={() => confirmThen(`Remove page ${page} from memorised pages?`, () => deleteMemorisation(id))}>
+      <button
+        className="link danger"
+        onClick={() => confirmThen(`Remove ${describeParts([part]).toLowerCase()} from memorised pages?`, () => forgetMemorised([part]))}
+      >
         Remove
       </button>
       {message && <p className="warning">{message}</p>}
@@ -163,7 +169,7 @@ function AddPage({ buttonLabel, onAdd }: { buttonLabel: string; onAdd: (page: nu
 function AddLongTerm({ date, data }: { date: LocalDate; data: StoredData }) {
   const { facts, settings } = data;
   const portions = buildLoopPortions(
-    longTermPagesOn(date, facts, settings.shortTermDays),
+    longTermPartsOn(date, facts, settings.shortTermDays),
     facts.customPortions,
     settings.portionOrder,
   );
@@ -185,7 +191,7 @@ function AddLongTerm({ date, data }: { date: LocalDate; data: StoredData }) {
           <option value="">Choose…</option>
           {portions.map((portion) => (
             <option key={portion.id} value={portion.id}>
-              {portion.name} · {describePages(portion.pages)}
+              {portion.name} · {describeParts(portion.parts)}
             </option>
           ))}
         </select>

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { createCustomPortion, deleteCustomPortion, updateCustomPortion } from '../../db/actions';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
-import { longTermPagesOn } from '../../logic/pageStatus';
-import { pagesOfSelection, pagesTakenByOtherPortions, suggestPortionName } from '../../logic/portions';
+import { describeParts, formatPageCount } from '../../logic/format';
+import { longTermPartsOn } from '../../logic/pageStatus';
+import { overlapOf, subtractParts, totalPages, type PagePart } from '../../logic/parts';
+import { partsOfSelection, partsTakenByOtherPortions, suggestPortionName } from '../../logic/portions';
 import { juzOfPage } from '../../quran/quran';
 import {
   emptyPicker,
@@ -32,12 +33,11 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
   );
 
   const selection = pickerToSelection(picked);
-  const pages = pagesOfSelection(selection);
-  const longTerm = new Set(longTermPagesOn(today, facts, settings.shortTermDays));
-  const inLongTerm = pages.filter((page) => longTerm.has(page));
-  const waiting = pages.filter((page) => !longTerm.has(page));
-  const taken = pagesTakenByOtherPortions(selection, facts.customPortions, portionId);
-  const leavingJuz = juzPortionsLosingPages(inLongTerm);
+  const parts = partsOfSelection(selection);
+  const longTerm = longTermPartsOn(today, facts, settings.shortTermDays);
+  const waiting = subtractParts(parts, longTerm);
+  const taken = partsTakenByOtherPortions(selection, facts.customPortions, portionId);
+  const leavingJuz = juzPortionsLosing(overlapOf(parts, longTerm));
 
   async function save() {
     const finalName = name.trim() || suggestPortionName(selection);
@@ -70,7 +70,7 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
             type="text"
             className="wide"
             value={name}
-            placeholder={pages.length > 0 ? suggestPortionName(selection) : 'For example: Yasin and As-Saffat'}
+            placeholder={parts.length > 0 ? suggestPortionName(selection) : 'For example: Yasin and As-Saffat'}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
@@ -81,27 +81,25 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
       <div className="sticky-footer portion-footer">
         <div className="small">
           <p>
-            {pages.length === 0 ? 'Nothing chosen yet.' : `${describePages(pages)} (${pages.length} pages)`}
+            {parts.length === 0 ? 'Nothing chosen yet.' : `${describeParts(parts)} (${formatPageCount(totalPages(parts))} pages)`}
           </p>
           {leavingJuz.length > 0 && <p className="muted">Taken from: {leavingJuz.join(', ')}.</p>}
           {waiting.length > 0 && (
             <p className="muted">
-              Not in long-term revision yet: {describePages(waiting).toLowerCase()}. They join this portion
+              Not in long-term revision yet: {describeParts(waiting).toLowerCase()}. They join this portion
               automatically once they qualify.
             </p>
           )}
           {taken.length > 0 && (
             <p className="warning">
               Already in another portion:{' '}
-              {groupByPortion(taken)
-                .map((group) => `${describePages(group.pages).toLowerCase()} (${group.name})`)
-                .join('; ')}
+              {taken.map((entry) => `${describeParts(entry.parts).toLowerCase()} (${entry.portionName})`).join('; ')}
               . A page can only be in one portion, so remove them from here or from there first.
             </p>
           )}
         </div>
         <div className="buttons">
-          <button className="primary" disabled={pages.length === 0 || taken.length > 0} onClick={save}>
+          <button className="primary" disabled={parts.length === 0 || taken.length > 0} onClick={save}>
             Save
           </button>
           {existing && (
@@ -113,20 +111,14 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
       </div>
     </main>
   );
-
-  /** "Juz 22 (440–441)" for each juz portion that will lose pages to this one. */
-  function juzPortionsLosingPages(portionPages: number[]): string[] {
-    const byJuz = new Map<number, number[]>();
-    for (const page of portionPages) {
-      const juz = juzOfPage(page);
-      byJuz.set(juz, [...(byJuz.get(juz) ?? []), page]);
-    }
-    return [...byJuz].map(([juz, juzPages]) => `Juz ${juz} (${describePages(juzPages).toLowerCase()})`);
-  }
 }
 
-function groupByPortion(taken: { page: number; portionName: string }[]): { name: string; pages: number[] }[] {
-  const groups = new Map<string, number[]>();
-  for (const entry of taken) groups.set(entry.portionName, [...(groups.get(entry.portionName) ?? []), entry.page]);
-  return [...groups].map(([name, pages]) => ({ name, pages }));
+/** "Juz 22 (pages 440–441)" for each juz portion that will lose something to this one. */
+function juzPortionsLosing(parts: PagePart[]): string[] {
+  const byJuz = new Map<number, PagePart[]>();
+  for (const part of parts) {
+    const juz = juzOfPage(part.page);
+    byJuz.set(juz, [...(byJuz.get(juz) ?? []), part]);
+  }
+  return [...byJuz].map(([juz, juzParts]) => `Juz ${juz} (${describeParts(juzParts).toLowerCase()})`);
 }

@@ -3,7 +3,8 @@ import { pagesOfJuz } from '../quran/quran';
 import { addDays } from './dates';
 import { loopStateOn, type LoopState } from './loop';
 import { buildAllPortions, buildLoopPortions, defaultPortionOrder } from './portions';
-import { customPortion, emptyFacts, longTermCompleted, loopStart, memorisedInSetup } from './testHelpers';
+import { joinParts, wholePage } from './parts';
+import { customPortion, emptyFacts, firstHalf, longTermCompleted, loopStart, memorisedInSetup, secondHalf } from './testHelpers';
 import type { Facts } from './types';
 
 const KNOWN_JUZ = [1, 2, 3, 4, 5, 8, 9, 27, 28, 29, 30];
@@ -16,7 +17,7 @@ function factsKnowing(juzs: number[]): Facts {
 }
 
 function stateOn(date: string, facts: Facts, order = defaultPortionOrder()): LoopState {
-  const longTerm = facts.memorisations.map((record) => record.page);
+  const longTerm = joinParts(facts.memorisations.map((record) => record.part));
   const all = buildAllPortions(longTerm, facts.customPortions, order);
   const loop = buildLoopPortions(longTerm, facts.customPortions, order);
   return loopStateOn(date, facts, loop, all)!;
@@ -24,7 +25,7 @@ function stateOn(date: string, facts: Facts, order = defaultPortionOrder()): Loo
 
 function complete(date: string, facts: Facts, order = defaultPortionOrder()): string {
   const state = stateOn(date, facts, order);
-  facts.revisions.push(longTermCompleted(date, state.portion.id, state.portion.pages));
+  facts.revisions.push(longTermCompleted(date, state.portion.id, state.portion.parts));
   return state.portion.name;
 }
 
@@ -152,5 +153,19 @@ describe('changing portions mid-loop', () => {
     facts.customPortions = [];
     // Its pages go back to juz 28, which is where the loop now carries on.
     expect(stateOn(FIRST_DAY, facts).portion.name).toBe('Juz 28');
+  });
+
+  it('finds its place from half pages too when the portion is deleted', () => {
+    const facts = factsKnowing([12, 13]);
+    // Completed a deleted portion that held only the top half of page 241, the last page of juz 12.
+    facts.revisions.push(longTermCompleted(FIRST_DAY, 'deleted', [firstHalf(241)]));
+    expect(stateOn(FIRST_DAY, facts).portion.name).toBe('Juz 12');
+    expect(stateOn(addDays(FIRST_DAY, 1), facts).portion.name).toBe('Juz 13');
+
+    // A portion that starts lower down the same page comes after it.
+    const rest = customPortion('Bottom of 241', { parts: [secondHalf(241)] });
+    facts.customPortions.push(rest);
+    expect(stateOn(addDays(FIRST_DAY, 1), facts).portion.name).toBe('Bottom of 241');
+    expect(stateOn(FIRST_DAY, facts).portion.parts).not.toContainEqual(wholePage(241));
   });
 });

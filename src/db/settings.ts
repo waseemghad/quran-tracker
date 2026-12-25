@@ -1,26 +1,17 @@
-import { DEFAULT_MEMORISING_DIRECTION, DEFAULT_SHORT_TERM_DAYS, DEFAULT_THEME } from '../config';
-import { defaultPortionOrder } from '../logic/portions';
+import { settingsFrom } from '../logic/settings';
 import type { Settings } from '../logic/types';
 import { db } from './database';
+import { change, saveRecord } from './records';
 
-export function defaultSettings(): Settings {
-  return {
-    direction: DEFAULT_MEMORISING_DIRECTION,
-    nextPageOverride: null,
-    shortTermDays: DEFAULT_SHORT_TERM_DAYS,
-    portionOrder: defaultPortionOrder(),
-    theme: DEFAULT_THEME,
-  };
-}
-
-/** The saved settings, with defaults for anything never saved. */
 export async function loadSettings(): Promise<Settings> {
-  const saved = await db.settings.get('settings');
-  const { id: _id, ...rest } = saved ?? { id: 'settings' };
-  return { ...defaultSettings(), ...rest };
+  return settingsFrom(await db.settings.toArray());
 }
 
+/** Saves each changed setting as its own record. */
 export async function updateSettings(changes: Partial<Settings>): Promise<void> {
-  const current = await loadSettings();
-  await db.settings.put({ ...current, ...changes, id: 'settings' });
+  await change(async () => {
+    for (const name of Object.keys(changes) as (keyof Settings)[]) {
+      await saveRecord('settings', { id: name, value: changes[name]! });
+    }
+  });
 }

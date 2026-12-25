@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { deleteCustomPortion, savePortionOrder } from '../../db/actions';
 import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
-import { longTermPagesOn } from '../../logic/pageStatus';
-import { nextPageToMemorise } from '../../logic/nextPage';
+import { describeParts } from '../../logic/format';
+import { nextPartToMemorise } from '../../logic/nextPage';
+import { longTermPartsOn } from '../../logic/pageStatus';
 import { buildAllPortions, portionBeingMemorised, type Portion } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
 import { PortionSurahs } from '../components/PortionSurahs';
@@ -21,16 +21,16 @@ export function PortionsScreen({ today, data }: Props) {
   const [editing, setEditing] = useState<string | null>(null);
   const { facts, settings } = data;
 
-  const longTermPages = longTermPagesOn(today, facts, settings.shortTermDays);
-  const allPortions = buildAllPortions(longTermPages, facts.customPortions, settings.portionOrder);
+  const longTermParts = longTermPartsOn(today, facts, settings.shortTermDays);
+  const allPortions = buildAllPortions(longTermParts, facts.customPortions, settings.portionOrder);
   const loop = buildTodayView(today, facts, settings, answeredOn(today, data)).loop;
-  const memorising = portionBeingMemorised(allPortions, nextPageToMemorise(facts, settings));
+  const memorising = portionBeingMemorised(allPortions, nextPartToMemorise(facts, settings));
   // Juz portions with nothing in long-term revision are left out, unless you
   // are memorising into them; custom portions always show.
   const shown = allPortions.filter(
-    (portion) => portion.kind === 'custom' || portion.pages.length > 0 || portion === memorising,
+    (portion) => portion.kind === 'custom' || portion.parts.length > 0 || portion === memorising,
   );
-  const loopIds = allPortions.filter((portion) => portion.pages.length > 0).map((portion) => portion.id);
+  const loopIds = allPortions.filter((portion) => portion.parts.length > 0).map((portion) => portion.id);
 
   if (editing !== null) {
     return (
@@ -95,15 +95,15 @@ export function PortionsScreen({ today, data }: Props) {
                   {isToday && <span className="badge">{loop?.doneToday ? 'Done today' : 'Today'}</span>}
                   {isMemorising && <span className="badge memorising-badge">Memorising</span>}
                 </div>
-                <div>{portion.pages.length > 0 ? describePages(portion.pages) : 'Nothing to revise yet'}</div>
+                <div>{portion.parts.length > 0 ? describeParts(portion.parts) : 'Nothing to revise yet'}</div>
                 {portion.surahs.length > 0 && (
                   <div className="muted small">
                     <PortionSurahs surahs={portion.surahs} />
                   </div>
                 )}
-                {portion.kind === 'custom' && portion.waitingPages.length > 0 && (
+                {portion.kind === 'custom' && portion.waitingParts.length > 0 && (
                   <p className="muted small">
-                    Not in long-term revision yet: {describePages(portion.waitingPages).toLowerCase()}. They join
+                    Not in long-term revision yet: {describeParts(portion.waitingParts).toLowerCase()}. They join
                     automatically once they qualify.
                   </p>
                 )}

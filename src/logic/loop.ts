@@ -8,6 +8,7 @@
 // reordering portions never loses the place.
 
 import type { LocalDate } from './dates';
+import { TWELFTHS_IN_PAGE, type PagePart } from './parts';
 import type { Portion } from './portions';
 import type { Facts, LoopStart, RevisionRecord } from './types';
 
@@ -61,7 +62,7 @@ function latestAnchor(facts: Facts, date: LocalDate): Anchor | null {
  */
 function loopPortionFrom(
   portionId: string,
-  pagesItHeld: number[],
+  partsItHeld: PagePart[],
   loopPortions: Portion[],
   allPortions: Portion[],
   strictlyAfter: boolean,
@@ -76,13 +77,22 @@ function loopPortionFrom(
     }
   }
 
-  // The portion was deleted, so use the pages it held rather than jumping
-  // back to the start of the loop: carry on from (or after) where they were.
-  if (pagesItHeld.length === 0) return loopPortions[0];
+  // The portion was deleted, so use what it held rather than jumping back to
+  // the start of the loop: carry on from (or after) where that was.
+  if (partsItHeld.length === 0) return loopPortions[0];
+  const held = stretchOf(partsItHeld);
   const found = strictlyAfter
-    ? loopPortions.find((portion) => portion.pages[0] > Math.max(...pagesItHeld))
-    : loopPortions.find((portion) => portion.pages[portion.pages.length - 1] >= Math.min(...pagesItHeld));
+    ? loopPortions.find((portion) => stretchOf(portion.parts).start >= held.end)
+    : loopPortions.find((portion) => stretchOf(portion.parts).end > held.start);
   return found ?? loopPortions[0];
+}
+
+/** Where a list of parts starts and ends in the Quran, counted in twelfths of a page. */
+function stretchOf(parts: PagePart[]): { start: number; end: number } {
+  return {
+    start: Math.min(...parts.map((part) => part.page * TWELFTHS_IN_PAGE + part.start)),
+    end: Math.max(...parts.map((part) => part.page * TWELFTHS_IN_PAGE + part.end)),
+  };
 }
 
 /**
@@ -109,14 +119,14 @@ export function loopStateOn(
   if (!anchor) {
     portion = loopPortions[0];
   } else if (anchor.type === 'start') {
-    portion = loopPortionFrom(anchor.record.portionId, anchor.record.pages, loopPortions, allPortions, false);
+    portion = loopPortionFrom(anchor.record.portionId, anchor.record.parts, loopPortions, allPortions, false);
     if (anchor.record.reason === 'swap') activeSwap = anchor.record;
   } else if (anchor.record.date === date) {
     // Completed today: keep showing it, marked done. The next one appears tomorrow.
-    portion = loopPortionFrom(anchor.record.portionId ?? '', anchor.record.pages, loopPortions, allPortions, false);
+    portion = loopPortionFrom(anchor.record.portionId ?? '', anchor.record.parts, loopPortions, allPortions, false);
     doneToday = true;
   } else {
-    portion = loopPortionFrom(anchor.record.portionId ?? '', anchor.record.pages, loopPortions, allPortions, true);
+    portion = loopPortionFrom(anchor.record.portionId ?? '', anchor.record.parts, loopPortions, allPortions, true);
   }
 
   return {
@@ -124,7 +134,7 @@ export function loopStateOn(
     position: loopPortions.indexOf(portion) + 1,
     total: loopPortions.length,
     doneToday,
-    next: loopPortionFrom(portion.id, portion.pages, loopPortions, allPortions, true),
+    next: loopPortionFrom(portion.id, portion.parts, loopPortions, allPortions, true),
     activeSwap,
   };
 }

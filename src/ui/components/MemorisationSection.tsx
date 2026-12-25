@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { answerNotYet } from '../../db/actions';
 import { updateSettings } from '../../db/settings';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
 import type { TodayView } from '../../logic/today';
 import type { MemorisingDirection, Settings } from '../../logic/types';
 import { isValidPage, TOTAL_PAGES } from '../../quran/quran';
@@ -39,7 +39,7 @@ export function MemorisationSection({ view, settings }: Props) {
       {recording ? (
         <RecordPagesForm
           date={view.date}
-          suggestedPage={view.nextPage}
+          suggestedPage={view.nextPart?.page ?? null}
           step={step}
           onDone={() => setRecording(false)}
           onCancel={() => setRecording(false)}
@@ -48,19 +48,19 @@ export function MemorisationSection({ view, settings }: Props) {
         <>
           {view.memorisedToday.length > 0 && (
             <p className="done-note">
-              Memorised today: {describePages(view.memorisedToday).toLowerCase()}. Revision starts tomorrow.
+              Memorised today: {describeParts(view.memorisedToday).toLowerCase()}. Revision starts tomorrow.
             </p>
           )}
 
           <h3>Page to memorise next</h3>
-          {view.nextPage === null ? (
+          {view.nextPart === null ? (
             <p>Every page is memorised.</p>
           ) : (
-            <PageDetails page={view.nextPage} />
+            <PageDetails part={view.nextPart} />
           )}
 
           {changingNextPage ? (
-            <NextPageForm settings={settings} suggested={view.nextPage} onDone={() => setChangingNextPage(false)} />
+            <NextPageForm settings={settings} suggested={view.nextPart?.page ?? null} onDone={() => setChangingNextPage(false)} />
           ) : (
             <div className="buttons">
               {!view.askDailyQuestion && (

@@ -1,13 +1,19 @@
+import { formatParts } from '../../logic/format';
+import type { PagePart } from '../../logic/parts';
 import { useOpenPage } from '../openPage';
 
-/** Page numbers as small buttons; tapping one opens that page's details. */
-export function PageChips({ pages, missed = false }: { pages: number[]; missed?: boolean }) {
+/** Pages, or parts of them, as small buttons; tapping one opens that page's details. */
+export function PageChips({ parts, missed = false }: { parts: PagePart[]; missed?: boolean }) {
   const openPage = useOpenPage();
   return (
     <span className="chips">
-      {pages.map((page) => (
-        <button key={page} className={missed ? 'chip missed' : 'chip'} onClick={() => openPage(page)}>
-          {page}
+      {parts.map((part) => (
+        <button
+          key={`${part.page}:${part.start}`}
+          className={missed ? 'chip missed' : 'chip'}
+          onClick={() => openPage(part.page)}
+        >
+          {formatParts([part])}
         </button>
       ))}
     </span>

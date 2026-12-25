@@ -1,6 +1,6 @@
 import type { LocalDate } from '../logic/dates';
-import type { Facts, Settings } from '../logic/types';
-import { db, type DailyAnswer } from './database';
+import type { DailyAnswer, Facts, Settings } from '../logic/types';
+import { db } from './database';
 import { loadSettings } from './settings';
 
 export interface StoredData {

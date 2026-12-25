@@ -1,10 +1,12 @@
 // The Progress screen: how much is memorised, overall and per juz.
 
 import type { LocalDate } from './dates';
-import { pageStatusOn, type PageStatus } from './pageStatus';
+import { piecesOf, statusOn, type Status } from './pageStatus';
+import { totalPages, type PagePart } from './parts';
 import type { Facts } from './types';
-import { pagesOfJuz, TOTAL_JUZ, TOTAL_PAGES } from '../quran/quran';
+import { juzOfPage, pagesOfJuz, TOTAL_JUZ, TOTAL_PAGES } from '../quran/quran';
 
+/** Counts are in pages and include part pages, so half a page counts as 0.5. */
 export interface JuzProgress {
   juz: number;
   totalPages: number;
@@ -22,17 +24,25 @@ export interface ProgressSummary {
 }
 
 export function progressSummary(date: LocalDate, facts: Facts, shortTermDays: number): ProgressSummary {
-  const juzs: JuzProgress[] = [];
-  for (let juz = 1; juz <= TOTAL_JUZ; juz++) {
-    const statuses: PageStatus['kind'][] = pagesOfJuz(juz).map(
-      (page) => pageStatusOn(page, date, facts, shortTermDays).kind,
-    );
-    const shortTerm = statuses.filter((kind) => kind === 'short-term').length;
-    const longTerm = statuses.filter((kind) => kind === 'long-term').length;
-    juzs.push({ juz, totalPages: statuses.length, memorised: shortTerm + longTerm, shortTerm, longTerm });
+  const partsByJuz = Array.from({ length: TOTAL_JUZ }, () => ({
+    'short-term': [] as PagePart[],
+    'long-term': [] as PagePart[],
+    'not-memorised': [] as PagePart[],
+  }) satisfies Record<Status['kind'], PagePart[]>);
+
+  for (const piece of piecesOf(facts, shortTermDays)) {
+    partsByJuz[juzOfPage(piece.part.page) - 1][statusOn(piece, date).kind].push(piece.part);
   }
 
-  const memorisedPages = juzs.reduce((sum, juz) => sum + juz.memorised, 0);
+  const juzs = partsByJuz.map((parts, index) => ({
+    juz: index + 1,
+    totalPages: pagesOfJuz(index + 1).length,
+    memorised: totalPages([...parts['short-term'], ...parts['long-term']]),
+    shortTerm: totalPages(parts['short-term']),
+    longTerm: totalPages(parts['long-term']),
+  }));
+
+  const memorisedPages = totalPages(partsByJuz.flatMap((parts) => [...parts['short-term'], ...parts['long-term']]));
   return {
     memorisedPages,
     totalPages: TOTAL_PAGES,

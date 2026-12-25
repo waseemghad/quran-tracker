@@ -3,10 +3,11 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: phase 5 (complete).** Everything in `PROMPT.md` is built: Today,
-first-time setup, Progress, History, manual editing, Portions, Settings,
-backup, offline install. `HOSTING.md` explains how to put it online and
-install it on your phone.
+**Status: version 2, phase 1.** Version 1 (`PROMPT.md`) is complete and
+tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
+branch. Phase 1 changed how the app stores and works things out: everything is
+now measured in parts of a page. The screens still look and work as before.
+`HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
 
@@ -27,27 +28,32 @@ facts on the device and hands them to the screens.
 
 | Path | What it does |
 |---|---|
-| `PROMPT.md` | The full specification of the app. |
+| `PROMPT.md`, `PROMPT-V2.md` | The full specification of the app, and what version 2 changes. |
 | `scripts/build-quran-data.ts` | Run once with `npm run build-quran-data`. Fetches `/meta` from the Al Quran Cloud API and writes `src/quran/quran-data.json`. The app itself never calls the API. |
 | `src/quran/quran-data.json` | Generated, committed. For each page: its juz, its surahs and its first and last ayah. For each surah and juz: its pages. |
 | `src/quran/quran.ts` | The only way the rest of the code reads that JSON: `getPage`, `juzOfPage`, `pagesOfSurah`, `pagesOfJuz` and so on. |
 | `src/config.ts` | Rules that may change, such as the 14 days. Change them here only. |
 | `src/logic/dates.ts` | Dates as plain `YYYY-MM-DD` strings, plus `addDays` and `daysBetween`. |
 | `src/logic/types.ts` | The **facts** the app stores. Read this first to understand the data. |
-| `src/logic/pageStatus.ts` | Is a page not memorised, short-term or long-term on a given date? |
-| `src/logic/shortTerm.ts` | Which pages are due for short-term revision on a date, and the "Start from page 241, up to page 242" line. |
-| `src/logic/portions.ts` | Splits long-term pages into portions: one per juz, minus pages taken by custom portions. |
+| `src/logic/parts.ts` | **Parts of a page**: joining them, finding what two lists share, taking one list from another. |
+| `src/logic/recordIds.ts` | Builds each record's id from the fact it records. |
+| `src/logic/pageStatus.ts` | Cuts each page into pieces with the same facts, and says whether each is not memorised, short-term or long-term on a date. |
+| `src/logic/shortTerm.ts` | What is due for short-term revision on a date, one row per page, and the "Start from page 241, up to page 242" line. |
+| `src/logic/portions.ts` | Splits what is in long-term revision into portions: one per juz, minus anything taken by custom portions. |
 | `src/logic/loop.ts` | Which portion is due today, its place ("5 of 17") and what comes next. |
-| `src/logic/nextPage.ts` | The suggested next page to memorise. |
+| `src/logic/nextPage.ts` | What to memorise next: the rest of a page already started, or the next page. |
 | `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
-| `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7". |
+| `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
+| `src/logic/settings.ts` | The settings' defaults, and putting saved changes on top of them. |
+| `src/logic/upgradeVersion1.ts` | Converts version 1 data to version 2, for both the database and old backup files. |
 | `src/logic/progress.ts` | Pages memorised overall and per juz. |
-| `src/logic/pageDetails.ts` | A page's status and dates (memorised, short-term end, last revised), shown the same way everywhere. |
+| `src/logic/pageDetails.ts` | A page's status and dates (memorised, short-term end, last revised), shown the same way everywhere. A page learned in parts has a section for each. |
 | `src/logic/history.ts` | What happened on each day, including what was **missed**, worked out rather than stored. |
 | `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
-| `src/db/actions.ts` | Every change the app can make, one function each: record a page, tick a revision, complete or swap a portion, add known pages. |
+| `src/db/actions/` | Every change the app can make, one function each, grouped by area: `memorisation.ts`, `shortTerm.ts`, `longTerm.ts`, `portions.ts`. |
+| `src/db/records.ts` | The only two ways a record changes: saved or removed. Stamps every change with its time and remembers every deletion. |
 | `src/db/loadAll.ts` | Reads every table at once for the screens. |
-| `src/db/settings.ts` | Settings with their defaults. |
+| `src/db/settings.ts` | Loading and saving settings. |
 | `src/main.tsx` | Starts React. |
 | `src/ui/App.tsx` | Chooses which screen to show. |
 | `src/ui/useToday.ts` | Today's date, which moves on by itself after midnight. |
@@ -56,7 +62,7 @@ facts on the device and hands them to the screens.
 | `src/ui/screens/SetupScreen.tsx` | Adding pages you already know, then choosing where the loop starts. |
 | `src/ui/screens/ProgressScreen.tsx` | The total, the 30 juz, and each juz's pages with their dates. |
 | `src/ui/screens/HistoryScreen.tsx` | Days, newest first, filterable by juz, 30 days at a time. |
-| `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History; also where you change its memorised date or put it back into short-term. |
+| `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History. It puts together `PageDates.tsx` (the dates), `MemorisationEditor.tsx` (change the memorised date) and `ShortTermEditor.tsx` (put it back into short-term). |
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
 | `src/ui/components/BottomNav.tsx` | The tabs at the bottom. |
@@ -64,16 +70,18 @@ facts on the device and hands them to the screens.
 | `src/ui/screens/PortionEditor.tsx` | Creating or editing a custom portion, with what it takes from the juz portions and which pages are still waiting. |
 | `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
 | `src/ui/components/PortionSurahs.tsx` | A portion's surahs, shortened when there are many. |
-| `src/ui/screens/SettingsScreen.tsx` | Direction, short-term length, adding known pages, and backup. |
+| `src/ui/screens/SettingsScreen.tsx` | The list of settings. Each card is its own file in `src/ui/components/settings/`. |
 | `src/ui/theme.ts` | Applies light, dark or the device's setting (Settings → Appearance). |
-| `src/db/backup.ts` | Backup files: create, check every record, restore. Has its own version number. |
+| `src/db/backup.ts` | Backup files: create, read, restore. Has its own version number. |
+| `src/db/backupChecks.ts` | Checks every record in a backup file before it is used. |
+| `src/db/fixtures/` | Made-up version 1 data, and what version 1 showed for it. The upgrade tests compare against these. |
 | `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
 | `public/` | App icons (drawn by `scripts/make-icons.py`). |
 | `vite.config.ts` | Build settings, including the offline/install setup (service worker and manifest). |
 | `CLAUDE.md` | Short notes for future AI-assisted sessions: commands, structure, rules. |
 | `HOSTING.md` | Free hosting and installing on your phone. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
-| `src/ui/styles.css` | All styling, with light and dark colours at the top. |
+| `src/ui/styles/` | All styling. `colours.css` holds every colour, `shared.css` and `controls.css` what every screen uses, then one file per area. `index.css` lists them in order. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
 
 ## Key ideas
@@ -84,15 +92,35 @@ on 4 April". It never stores "page 241 is long-term". That is worked out each
 time from the facts and today's date, so fixing a wrong date in the past
 automatically fixes everything that depends on it.
 
-**Short-term periods.** A page memorised on day D is revised on days D+1 to
-D+14 (`shortTermPeriodsOf` in `pageStatus.ts`). A manual "add" starts a new
+**Parts of a page.** Everything is measured in parts: a page number, a start
+and an end, counted in twelfths from the top of the page. Twelfths let halves
+(6), thirds (4) and quarters (3) all be whole numbers. The first half of page
+241 is `{ page: 241, start: 0, end: 6 }`, and a whole page is simply 0 to 12, so
+the code never needs a special case for it. Almost everything is done with
+three small functions in `parts.ts`: `joinParts`, `overlapOf` and
+`subtractParts`. For example, "what is left in juz 12 after a custom portion
+took the first ¾ of page 241" is one call to `subtractParts`.
+
+**Pieces.** Two halves of a page can have different dates, so a status belongs
+to a piece of a page, not to the page. `piecesOf` in `pageStatus.ts` cuts each
+page wherever a record starts or ends. Each piece then has one memorised date
+and one status, and pieces that turn out the same are joined again for display.
+
+**Short-term periods.** Something memorised on day D is revised on days D+1 to
+D+14 (`shortTermPeriods` in `pageStatus.ts`). A manual "add" starts a new
 period on its own date; a manual "remove" cuts short any period running on
-that date. When no period is running, a memorised page is long-term.
+that date. When no period is running, what is memorised is long-term.
+
+**Ids made from facts.** A tick for page 241 on 13 March has the id
+`short-term|2026-03-13|241:0-12`. Two devices that both tick it make the same
+id, so once syncing arrives they will be one record, not two. Each record also
+has `updatedAt`, and the `deletions` table remembers what was removed. Custom
+portions are the one exception: each is something new, so it gets a random id.
 
 **Portions.** Each juz is a default portion holding only its long-term pages.
 A custom portion is saved as a *selection* (some juz, surahs and pages), not
 a fixed list, so pages that later become long-term join it automatically.
-Any page a custom portion holds is removed from the juz portions.
+Anything a custom portion holds is removed from the juz portions.
 
 **Custom portions in practice.** Saving a portion stores its name and
 selection, nothing else. The next time anything is shown, `buildAllPortions`
@@ -109,7 +137,14 @@ just before (or after) the neighbour you can see, so nothing else moves.
 import, `parseBackup` checks the file is ours, is not from a newer version,
 and that every record looks right (valid pages, dates and kinds) before
 anything is replaced, so a wrong file can't damage your data. A newer app can
-still read older backups: `upgradeBackup` is where conversions go.
+still read older backups: `readData` checks the file as the version that
+wrote it, then converts it.
+
+**Upgrading from version 1.** The first time version 2 opens on a device,
+Dexie sees a version 1 database and runs `convertVersion1Tables` in
+`database.ts`. It reads every table, passes them to `upgradeVersion1`, and
+writes the result back. This all happens in one step: if anything failed, the
+browser would undo it and leave the version 1 data untouched.
 
 **Offline.** `vite-plugin-pwa` writes a service worker when you build. It
 keeps a copy of every file on the device, so the app opens without a
@@ -156,13 +191,14 @@ update immediately. Deleting always asks first.
 
 ## What happens when you tick off a revision
 
-**A short-term page:** ticking the box calls `setShortTermRevised(today, page, true)`,
-which saves one fact: "page 241 revised short-term on this date". Dexie tells
-`useStoredData` the table changed, everything is re-read, `buildTodayView`
-runs again and the page now shows as ticked. Unticking deletes that fact.
+**A short-term page:** ticking the box calls `setShortTermRevised(today, parts, true)`
+with every part of the page due today. It saves one fact for each: "page 241
+revised short-term on this date". Dexie tells `useStoredData` the table
+changed, everything is re-read, `buildTodayView` runs again and the page now
+shows as ticked. Unticking deletes that fact, and remembers it was deleted.
 
 **The long-term portion:** "Mark complete" calls `completeLongTermPortion`,
-which saves "juz 4 (these pages) completed on this date, moving the loop".
+which saves "juz 4 (these parts) completed on this date, moving the loop".
 The loop logic now finds this completion as its most recent fact, so today
 shows the portion as done and tomorrow shows the next one.
 

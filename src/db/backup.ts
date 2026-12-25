@@ -1,33 +1,25 @@
 // Backup files: everything in the database as one JSON file, with a version
 // number, checked carefully before anything is replaced on import.
 
-import { isLocalDate } from '../logic/dates';
-import { isValidPage } from '../quran/quran';
-import { db, type DailyAnswer, type SettingsRecord } from './database';
-import type { CustomPortion, LoopStart, Memorisation, RevisionRecord, ShortTermEvent } from '../logic/types';
+import type { AllRecords } from '../logic/types';
+import { upgradeVersion1 } from '../logic/upgradeVersion1';
+import { BackupError, checkData, checkVersion1Data, isObject } from './backupChecks';
+import { db } from './database';
+
+export { BackupError };
 
 /**
  * The backup file format version. Raise it only if the file's shape changes,
- * and teach `upgradeBackup` to convert older files, so old backups still load.
+ * and teach `readData` to convert older files, so old backups still load.
  */
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 const APP_NAME = 'quran-tracker';
-
-export interface BackupData {
-  memorisations: Memorisation[];
-  shortTermEvents: ShortTermEvent[];
-  revisions: RevisionRecord[];
-  customPortions: CustomPortion[];
-  loopStarts: LoopStart[];
-  dailyAnswers: DailyAnswer[];
-  settings: SettingsRecord[];
-}
 
 export interface BackupFile {
   app: typeof APP_NAME;
   backupVersion: number;
   exportedAt: string;
-  data: BackupData;
+  data: AllRecords;
 }
 
 export async function createBackup(): Promise<BackupFile> {
@@ -39,6 +31,7 @@ export async function createBackup(): Promise<BackupFile> {
     loopStarts: await db.loopStarts.toArray(),
     dailyAnswers: await db.dailyAnswers.toArray(),
     settings: await db.settings.toArray(),
+    deletions: await db.deletions.toArray(),
   }));
   return { app: APP_NAME, backupVersion: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
 }
@@ -47,14 +40,8 @@ export async function createBackup(): Promise<BackupFile> {
 export async function restoreBackup(backup: BackupFile): Promise<void> {
   const { data } = backup;
   await db.transaction('rw', db.tables, async () => {
-    await Promise.all(db.tables.map((table) => table.clear()));
-    await db.memorisations.bulkAdd(data.memorisations);
-    await db.shortTermEvents.bulkAdd(data.shortTermEvents);
-    await db.revisions.bulkAdd(data.revisions);
-    await db.customPortions.bulkAdd(data.customPortions);
-    await db.loopStarts.bulkAdd(data.loopStarts);
-    await db.dailyAnswers.bulkAdd(data.dailyAnswers);
-    await db.settings.bulkAdd(data.settings);
+    await clearEverything();
+    for (const name of Object.keys(data) as (keyof AllRecords)[]) await db.table(name).bulkAdd(data[name]);
   });
 }
 
@@ -63,10 +50,6 @@ export async function clearEverything(): Promise<void> {
     await Promise.all(db.tables.map((table) => table.clear()));
   });
 }
-
-// ---- Checking a file before importing it ----
-
-export class BackupError extends Error {}
 
 /**
  * Reads a backup file's text and checks every record. Throws a BackupError
@@ -86,54 +69,24 @@ export function parseBackup(text: string): BackupFile {
   if (typeof parsed.backupVersion !== 'number' || parsed.backupVersion > BACKUP_VERSION) {
     throw new BackupError('This backup was made by a newer version of the app. Update the app first.');
   }
-  const backup = upgradeBackup(parsed);
-  checkData(backup.data);
-  return backup;
+  return {
+    app: APP_NAME,
+    backupVersion: BACKUP_VERSION,
+    exportedAt: String(parsed.exportedAt),
+    data: readData(parsed.backupVersion, parsed.data),
+  };
 }
 
-/** Converts older backup versions to the current one. Only version 1 exists so far. */
-function upgradeBackup(file: Record<string, unknown>): BackupFile {
-  return file as unknown as BackupFile;
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-const isString = (value: unknown) => typeof value === 'string';
-const isPageList = (value: unknown) => Array.isArray(value) && value.every((page) => isValidPage(page as number));
-const isNumberList = (value: unknown) => Array.isArray(value) && value.every((n) => Number.isInteger(n));
-
-type Check = (record: Record<string, unknown>) => boolean;
-
-const RECORD_CHECKS: Record<keyof BackupData, Check> = {
-  memorisations: (r) => isString(r.id) && isValidPage(r.page as number) && (r.date === null || isLocalDate(r.date)),
-  shortTermEvents: (r) =>
-    isString(r.id) && isValidPage(r.page as number) && isLocalDate(r.date) && (r.type === 'add' || r.type === 'remove'),
-  revisions: (r) =>
-    isString(r.id) && isLocalDate(r.date) && (r.kind === 'short-term' || r.kind === 'long-term') && isPageList(r.pages),
-  customPortions: (r) =>
-    isString(r.id) &&
-    isString(r.name) &&
-    isObject(r.selection) &&
-    isNumberList(r.selection.juzs) &&
-    isNumberList(r.selection.surahs) &&
-    isPageList(r.selection.pages),
-  loopStarts: (r) =>
-    isString(r.id) && isLocalDate(r.date) && isString(r.portionId) && isPageList(r.pages) && (r.reason === 'setup' || r.reason === 'swap'),
-  dailyAnswers: (r) => isLocalDate(r.date) && (r.answer === 'yes' || r.answer === 'not-yet'),
-  // Older backups may not have a theme yet; the default fills it in.
-  settings: (r) => r.id === 'settings' && (r.theme === undefined || ['system', 'light', 'dark'].includes(r.theme as string)),
-};
-
-function checkData(data: unknown): asserts data is BackupData {
-  if (!isObject(data)) throw new BackupError('This backup has no data in it.');
-  for (const [table, check] of Object.entries(RECORD_CHECKS) as [keyof BackupData, Check][]) {
-    const records = data[table];
-    if (!Array.isArray(records)) throw new BackupError(`This backup is missing its ${table}.`);
-    const badIndex = records.findIndex((record) => !isObject(record) || !check(record));
-    if (badIndex !== -1) throw new BackupError(`Record ${badIndex + 1} in ${table} is damaged.`);
+/** Checks the records as the version that wrote them, then converts them to the current one. */
+function readData(version: number, data: unknown): AllRecords {
+  if (version === 1) {
+    checkVersion1Data(data);
+    return upgradeVersion1(data);
   }
+  checkData(data);
+  // Only the known tables, so nothing unexpected in a file reaches the database.
+  const { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings, deletions } = data;
+  return { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings, deletions };
 }
 
 /** The file name for a backup made today, e.g. quran-tracker-backup-2026-12-15.json */

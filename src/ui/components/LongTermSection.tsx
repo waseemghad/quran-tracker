@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { completeLongTermPortion, swapTodaysPortion, undoSwap } from '../../db/actions';
-import { describePages } from '../../logic/format';
+import { describeParts } from '../../logic/format';
 import type { Portion } from '../../logic/portions';
 import type { TodayView } from '../../logic/today';
 import { PortionSurahs } from './PortionSurahs';
@@ -43,7 +43,7 @@ export function LongTermSection({ view }: { view: TodayView }) {
                 <li key={portion.id}>
                   <button className="choice-button" onClick={() => swapTo(portion)}>
                     <strong>{portion.name}</strong>
-                    <span className="muted small"> · {describePages(portion.pages)}</span>
+                    <span className="muted small"> · {describeParts(portion.parts)}</span>
                   </button>
                 </li>
               ))}
@@ -80,11 +80,10 @@ function PortionSummary({ portion }: { portion: Portion }) {
   return (
     <div className="portion-summary">
       <div className="page-title">{portion.name}</div>
-      <div>{describePages(portion.pages)}</div>
+      <div>{describeParts(portion.parts)}</div>
       <div className="muted small">
         <PortionSurahs surahs={portion.surahs} />
       </div>
     </div>
   );
 }
-

@@ -3,8 +3,9 @@
 
 import type { LocalDate } from './dates';
 import { loopStateOn, type LoopState } from './loop';
-import { nextPageToMemorise } from './nextPage';
-import { longTermPagesOn } from './pageStatus';
+import { nextPartToMemorise } from './nextPage';
+import { longTermPartsOn, piecesOf } from './pageStatus';
+import { joinParts, type PagePart } from './parts';
 import { buildAllPortions, buildLoopPortions, type Portion } from './portions';
 import { describeShortTerm, shortTermDueOn, type ShortTermItem } from './shortTerm';
 import type { Facts, Settings } from './types';
@@ -12,8 +13,9 @@ import type { Facts, Settings } from './types';
 export interface TodayView {
   date: LocalDate;
   askDailyQuestion: boolean;
-  nextPage: number | null;
-  memorisedToday: number[];
+  /** The next part to memorise: a whole page, or the rest of one already started. */
+  nextPart: PagePart | null;
+  memorisedToday: PagePart[];
   hasAnyMemorised: boolean;
   shortTerm: ShortTermItem[];
   shortTermSummary: string;
@@ -24,18 +26,19 @@ export interface TodayView {
 
 export function buildTodayView(date: LocalDate, facts: Facts, settings: Settings, answeredToday: boolean): TodayView {
   const shortTerm = shortTermDueOn(date, facts, settings.shortTermDays);
-  const longTermPages = longTermPagesOn(date, facts, settings.shortTermDays);
-  const allPortions = buildAllPortions(longTermPages, facts.customPortions, settings.portionOrder);
-  const loopPortions = buildLoopPortions(longTermPages, facts.customPortions, settings.portionOrder);
+  const longTermParts = longTermPartsOn(date, facts, settings.shortTermDays);
+  const allPortions = buildAllPortions(longTermParts, facts.customPortions, settings.portionOrder);
+  const loopPortions = buildLoopPortions(longTermParts, facts.customPortions, settings.portionOrder);
 
   return {
     date,
     askDailyQuestion: !answeredToday,
-    nextPage: nextPageToMemorise(facts, settings),
-    memorisedToday: facts.memorisations
-      .filter((record) => record.date === date)
-      .map((record) => record.page)
-      .sort((a, b) => a - b),
+    nextPart: nextPartToMemorise(facts, settings),
+    memorisedToday: joinParts(
+      piecesOf(facts, settings.shortTermDays)
+        .filter((piece) => piece.memorised?.date === date)
+        .map((piece) => piece.part),
+    ),
     hasAnyMemorised: facts.memorisations.length > 0,
     shortTerm,
     shortTermSummary: describeShortTerm(shortTerm),

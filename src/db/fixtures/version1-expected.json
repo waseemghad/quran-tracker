@@ -1,0 +1,1475 @@
+{
+ "settings": {
+  "direction": "backwards",
+  "nextPageOverride": 100,
+  "shortTermDays": 14,
+  "portionOrder": [
+   "juz-30",
+   "juz-1",
+   "juz-2",
+   "juz-3",
+   "juz-4",
+   "juz-5",
+   "juz-6",
+   "juz-7",
+   "juz-8",
+   "juz-9",
+   "juz-10",
+   "juz-11",
+   "juz-12",
+   "juz-13",
+   "juz-14",
+   "juz-15",
+   "juz-16",
+   "juz-17",
+   "juz-18",
+   "juz-19",
+   "juz-20",
+   "juz-21",
+   "juz-22",
+   "juz-23",
+   "juz-24",
+   "juz-25",
+   "juz-26",
+   "juz-27",
+   "juz-28",
+   "juz-29"
+  ],
+  "theme": "dark"
+ },
+ "days": {
+  "2026-02-01": {
+   "asks": false,
+   "memorisedPages": 186,
+   "percent": 30.8,
+   "juzTotals": [
+    [
+     21,
+     0,
+     21
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [],
+   "shortTermSummary": "There's nothing to revise (short-term) today.",
+   "loop": "Juz 3, 5 of 10, done, next Juz 4",
+   "portions": [
+    "Yasin and more: Pages 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 long-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 not-memorised, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 short-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  },
+  "2026-02-08": {
+   "asks": true,
+   "memorisedPages": 187,
+   "percent": 31,
+   "juzTotals": [
+    [
+     21,
+     0,
+     21
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [
+    "240 day 7 of 14",
+    "241 day 7 of 14 ticked",
+    "239 day 3 of 14 ticked"
+   ],
+   "shortTermSummary": "Start from page 240, up to page 239",
+   "loop": "Juz 29, 10 of 10, done, next Yasin and more",
+   "portions": [
+    "Yasin and more: Pages 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 long-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 not-memorised, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 short-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  },
+  "2026-02-20": {
+   "asks": true,
+   "memorisedPages": 192,
+   "percent": 31.8,
+   "juzTotals": [
+    [
+     21,
+     1,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     8,
+     5,
+     3
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [
+    "237 day 11 of 14 ticked",
+    "238 day 11 of 14 ticked",
+    "5 day 8 of 14 ticked",
+    "236 day 7 of 14 ticked",
+    "234 day 3 of 14 ticked",
+    "235 day 3 of 14 ticked"
+   ],
+   "shortTermSummary": "Start from page 237, up to page 235",
+   "loop": "Juz 28, 10 of 11, done, next Juz 29",
+   "portions": [
+    "Yasin and more: Pages 241, 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–4, 6–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 12: Pages 239–240",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 short-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 not-memorised, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 long-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  },
+  "2026-03-12": {
+   "asks": true,
+   "memorisedPages": 199,
+   "percent": 32.9,
+   "juzTotals": [
+    [
+     21,
+     0,
+     21
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     4,
+     11
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [
+    "230 day 11 of 14 ticked",
+    "228 day 7 of 14 ticked",
+    "229 day 7 of 14 ticked",
+    "227 day 3 of 14 ticked"
+   ],
+   "shortTermSummary": "Start from page 230, up to page 227",
+   "loop": "Juz 3, 5 of 11, done, next Juz 4",
+   "portions": [
+    "Yasin and more: Pages 241, 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 12: Pages 231–240",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 long-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 short-term, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 long-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  },
+  "2026-03-13": {
+   "asks": true,
+   "memorisedPages": 199,
+   "percent": 32.9,
+   "juzTotals": [
+    [
+     21,
+     0,
+     21
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     4,
+     11
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [
+    "230 day 12 of 14",
+    "228 day 8 of 14",
+    "229 day 8 of 14",
+    "227 day 4 of 14"
+   ],
+   "shortTermSummary": "Start from page 230, up to page 227",
+   "loop": "Yasin and more, 1 of 11, swapped, next Juz 30",
+   "portions": [
+    "Yasin and more: Pages 241, 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 12: Pages 231–240",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 long-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 short-term, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 long-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  },
+  "2026-04-10": {
+   "asks": true,
+   "memorisedPages": 199,
+   "percent": 32.9,
+   "juzTotals": [
+    [
+     21,
+     0,
+     21
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     0,
+     15
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     20
+    ],
+    [
+     23,
+     0,
+     23
+    ]
+   ],
+   "shortTerm": [],
+   "shortTermSummary": "There's nothing to revise (short-term) today.",
+   "loop": "Yasin and more, 1 of 11, swapped, next Juz 30",
+   "portions": [
+    "Yasin and more: Pages 241, 440–448",
+    "Juz 30: Pages 582–604",
+    "Juz 1: Pages 1–21",
+    "Juz 2: Pages 22–41",
+    "Juz 3: Pages 42–61",
+    "Juz 4: Pages 62–81",
+    "Juz 12: Pages 227–240",
+    "Juz 22: Pages 422–439",
+    "Juz 23: Pages 449–461",
+    "Juz 28: Pages 542–561",
+    "Juz 29: Pages 562–581"
+   ],
+   "next": 100,
+   "details": [
+    "5 long-term, memorised null, short-term end 2026-02-26, last revised 2026-03-10",
+    "225 not-memorised, memorised never, short-term end null, last revised null",
+    "230 long-term, memorised 2026-03-01, short-term end 2026-03-15, last revised 2026-03-12",
+    "241 long-term, memorised 2026-02-01, short-term end 2026-02-15, last revised 2026-03-08",
+    "300 not-memorised, memorised never, short-term end null, last revised null",
+    "446 long-term, memorised null, short-term end null, last revised 2026-03-08"
+   ]
+  }
+ },
+ "history": {
+  "2026-03-12": [
+   "memorised No pages",
+   "short-term Pages 227–230",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 3: Pages 42–61",
+   "long-term missed false"
+  ],
+  "2026-03-11": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 227–232",
+   "finished Pages 231–232",
+   "long-term Juz 2: Pages 22–41",
+   "long-term missed false"
+  ],
+  "2026-03-10": [
+   "memorised No pages",
+   "short-term Pages 227–232",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 1: Pages 1–21",
+   "long-term missed false"
+  ],
+  "2026-03-09": [
+   "memorised Page 227",
+   "short-term Pages 228–232",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 30: Pages 582–604",
+   "long-term missed false"
+  ],
+  "2026-03-08": [
+   "memorised No pages",
+   "short-term Pages 228–230, 232",
+   "missed Page 231",
+   "finished No pages",
+   "long-term Yasin and more: Pages 241, 440–448",
+   "long-term missed false"
+  ],
+  "2026-03-07": [
+   "memorised No pages",
+   "short-term Pages 228–233",
+   "missed No pages",
+   "finished Page 233",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-03-06": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 228–233",
+   "finished No pages",
+   "long-term Juz 29: Pages 562–581",
+   "long-term missed false"
+  ],
+  "2026-03-05": [
+   "memorised Pages 228–229",
+   "short-term Pages 230–233",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 28: Pages 542–561",
+   "long-term missed false"
+  ],
+  "2026-03-04": [
+   "memorised No pages",
+   "short-term Pages 230–233",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 23: Pages 449–461",
+   "long-term missed false"
+  ],
+  "2026-03-03": [
+   "memorised No pages",
+   "short-term Pages 230–235",
+   "missed No pages",
+   "finished Pages 234–235",
+   "long-term Juz 22: Pages 422–439",
+   "long-term missed false"
+  ],
+  "2026-03-02": [
+   "memorised No pages",
+   "short-term Pages 230–235",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 12: Pages 236–240",
+   "long-term missed false"
+  ],
+  "2026-03-01": [
+   "memorised Page 230",
+   "short-term No pages",
+   "missed Pages 231–235",
+   "finished No pages",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-02-28": [
+   "memorised No pages",
+   "short-term Pages 231–235",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 4: Pages 62–81",
+   "long-term missed false"
+  ],
+  "2026-02-27": [
+   "memorised No pages",
+   "short-term Pages 231–236",
+   "missed No pages",
+   "finished Page 236",
+   "long-term Juz 3: Pages 42–61",
+   "long-term missed false"
+  ],
+  "2026-02-26": [
+   "memorised No pages",
+   "short-term Pages 5, 231–236",
+   "missed No pages",
+   "finished Page 5",
+   "long-term Juz 2: Pages 22–41",
+   "long-term missed false"
+  ],
+  "2026-02-25": [
+   "memorised Pages 231–232",
+   "short-term Pages 5, 233–236",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 1: Pages 1–4, 6–21",
+   "long-term missed false"
+  ],
+  "2026-02-24": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 5, 233–236",
+   "finished No pages",
+   "long-term Juz 30: Pages 582–604",
+   "long-term missed false"
+  ],
+  "2026-02-23": [
+   "memorised No pages",
+   "short-term Pages 5, 233–238",
+   "missed No pages",
+   "finished Pages 237–238",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-02-22": [
+   "memorised No pages",
+   "short-term Pages 5, 233–236, 238",
+   "missed Page 237",
+   "finished No pages",
+   "long-term Yasin and more: Pages 241, 440–448",
+   "long-term missed false"
+  ],
+  "2026-02-21": [
+   "memorised Page 233",
+   "short-term Pages 5, 234–238",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 29: Pages 562–581",
+   "long-term missed false"
+  ],
+  "2026-02-20": [
+   "memorised No pages",
+   "short-term Pages 5, 234–238",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 28: Pages 542–561",
+   "long-term missed false"
+  ],
+  "2026-02-19": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 5, 234–239",
+   "finished Page 239",
+   "long-term Juz 23: Pages 449–461",
+   "long-term missed false"
+  ],
+  "2026-02-18": [
+   "memorised No pages",
+   "short-term Pages 5, 234–239",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 22: Pages 422–439",
+   "long-term missed false"
+  ],
+  "2026-02-17": [
+   "memorised Pages 234–235",
+   "short-term Pages 5, 236–239",
+   "missed No pages",
+   "finished No pages",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-02-16": [
+   "memorised No pages",
+   "short-term Pages 5, 236–239",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 12: Page 240",
+   "long-term missed false"
+  ],
+  "2026-02-15": [
+   "memorised No pages",
+   "short-term Pages 5, 236–239, 241",
+   "missed Page 240",
+   "finished Pages 240–241",
+   "long-term Juz 4: Pages 62–81",
+   "long-term missed false"
+  ],
+  "2026-02-14": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 5, 236–241",
+   "finished No pages",
+   "long-term Juz 3: Pages 42–61",
+   "long-term missed false"
+  ],
+  "2026-02-13": [
+   "memorised Page 236",
+   "short-term Pages 237–241",
+   "missed Page 5",
+   "finished No pages",
+   "long-term Juz 2: Pages 22–41",
+   "long-term missed false"
+  ],
+  "2026-02-12": [
+   "memorised No pages",
+   "short-term Pages 237–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 1: Pages 1–21",
+   "long-term missed false"
+  ],
+  "2026-02-11": [
+   "memorised No pages",
+   "short-term Pages 237–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-02-10": [
+   "memorised No pages",
+   "short-term Pages 237–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 30: Pages 582–604",
+   "long-term missed false"
+  ],
+  "2026-02-09": [
+   "memorised Pages 237–238",
+   "short-term No pages",
+   "missed Pages 239–241",
+   "finished No pages",
+   "long-term Yasin and more: Pages 440–448",
+   "long-term missed false"
+  ],
+  "2026-02-08": [
+   "memorised No pages",
+   "short-term Pages 239, 241",
+   "missed Page 240",
+   "finished No pages",
+   "long-term Juz 29: Pages 562–581",
+   "long-term missed false"
+  ],
+  "2026-02-07": [
+   "memorised No pages",
+   "short-term Pages 239–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 28: Pages 542–561",
+   "long-term missed false"
+  ],
+  "2026-02-06": [
+   "memorised No pages",
+   "short-term Pages 239–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 28: Pages 542–561",
+   "long-term missed false"
+  ],
+  "2026-02-05": [
+   "memorised Page 239",
+   "short-term Pages 240–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term ",
+   "long-term missed true"
+  ],
+  "2026-02-04": [
+   "memorised No pages",
+   "short-term No pages",
+   "missed Pages 240–241",
+   "finished No pages",
+   "long-term Juz 23: Pages 449–461",
+   "long-term missed false"
+  ],
+  "2026-02-03": [
+   "memorised No pages",
+   "short-term Pages 240–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 22: Pages 422–439",
+   "long-term missed false"
+  ],
+  "2026-02-02": [
+   "memorised No pages",
+   "short-term Pages 240–241",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 4: Pages 62–81",
+   "long-term missed false"
+  ],
+  "2026-02-01": [
+   "memorised Pages 240–241",
+   "short-term No pages",
+   "missed No pages",
+   "finished No pages",
+   "long-term Juz 3: Pages 42–61",
+   "long-term missed false"
+  ]
+ }
+}

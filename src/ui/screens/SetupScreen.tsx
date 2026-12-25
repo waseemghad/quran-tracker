@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { addKnownPages, setLoopStart } from '../../db/actions';
+import { addKnownParts, setLoopStart } from '../../db/actions';
 import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
-import { describePages } from '../../logic/format';
-import { pagesOfSelection } from '../../logic/portions';
+import { describeParts, formatPageCount } from '../../logic/format';
+import { subtractParts, totalPages } from '../../logic/parts';
+import { partsOfSelection } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
 import { emptyPicker, pickerToSelection, SelectionPicker, type PickerValue } from '../components/SelectionPicker';
 
@@ -30,12 +31,13 @@ export function SetupScreen({ today, data, onClose }: Props) {
 function ChoosePages({ data, onSaved, onCancel }: { data: StoredData; onSaved: () => void; onCancel: () => void }) {
   const [picked, setPicked] = useState<PickerValue>(emptyPicker);
 
-  const alreadyKnown = new Set(data.facts.memorisations.map((record) => record.page));
-  const selectedPages = pagesOfSelection(pickerToSelection(picked));
-  const newPages = selectedPages.filter((page) => !alreadyKnown.has(page));
+  const selected = partsOfSelection(pickerToSelection(picked));
+  const newParts = subtractParts(selected, data.facts.memorisations.map((record) => record.part));
+  const newCount = totalPages(newParts);
+  const alreadyKnownCount = totalPages(selected) - newCount;
 
   async function save() {
-    await addKnownPages(newPages);
+    await addKnownParts(newParts);
     onSaved();
   }
 
@@ -53,12 +55,10 @@ function ChoosePages({ data, onSaved, onCancel }: { data: StoredData; onSaved: (
 
       <div className="sticky-footer">
         <p>
-          {newPages.length} new {newPages.length === 1 ? 'page' : 'pages'} selected
-          {selectedPages.length > newPages.length && (
-            <span className="muted"> ({selectedPages.length - newPages.length} already recorded)</span>
-          )}
+          {formatPageCount(newCount)} new {newCount === 1 ? 'page' : 'pages'} selected
+          {alreadyKnownCount > 0 && <span className="muted"> ({formatPageCount(alreadyKnownCount)} already recorded)</span>}
         </p>
-        <button className="primary" disabled={newPages.length === 0} onClick={save}>
+        <button className="primary" disabled={newParts.length === 0} onClick={save}>
           Add to long-term revision
         </button>
       </div>
@@ -90,7 +90,7 @@ function ChooseLoopStart({ today, data, onDone }: { today: LocalDate; data: Stor
                 <input type="radio" name="loop-start" checked={chosenId === portion.id} onChange={() => setChosenId(portion.id)} />
                 <span className="tick-text">
                   <strong>{portion.name}</strong>
-                  <span className="muted small">{describePages(portion.pages)}</span>
+                  <span className="muted small">{describeParts(portion.parts)}</span>
                 </span>
               </label>
             </li>
