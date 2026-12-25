@@ -47,9 +47,11 @@ li:last-child .juz-row {
   overflow: hidden;
 }
 
+/* Long-term is the app's green in these bars, not brown (the user's choice).
+   Short-term keeps its yellow. */
 .bar-part,
 .swatch {
-  background: var(--job);
+  background: var(--job, var(--accent));
 }
 
 .swatch {
@@ -57,7 +59,7 @@ li:last-child .juz-row {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  margin: 0 4px 0 12px;
+  margin-right: 4px;
   vertical-align: middle;
 }
 

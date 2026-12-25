@@ -48,7 +48,7 @@ export function ProgressScreen({ today, data }: Props) {
         </ul>
       </section>
       <p className="muted small legend">
-        <span className="swatch long-term" /> Long-term <span className="swatch short-term" /> Short-term
+        <span className="swatch short-term" /> Short-term
       </p>
     </main>
   );
@@ -59,7 +59,7 @@ function JuzBar({ juz }: { juz: JuzProgress }) {
   const percent = (count: number) => `${(count / juz.totalPages) * 100}%`;
   return (
     <span className="bar" aria-hidden="true">
-      <span className="bar-part long-term" style={{ width: percent(juz.longTerm) }} />
+      <span className="bar-part" style={{ width: percent(juz.longTerm) }} />
       <span className="bar-part short-term" style={{ width: percent(juz.shortTerm) }} />
     </span>
   );

@@ -39,6 +39,7 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   `--job…` for everything inside; buttons, ticks and notes use it and fall back to green. The user chose this
   brighter yellow and darker brown, so the values in `colours.css` replace the table in `PROMPT-V2.md`. Text
   contrast stays at 4.5:1 or better, and a word always goes with a colour.
+  One exception, by the user's choice: long-term in the Progress screen's juz bars is green, with no key for it.
 - Titles are always clearly larger than the text under them: `--text-title` for a screen or panel, `--text-heading`
   for a section in it (`shared.css`). Only quiet labels such as "Next to memorise" are smaller than body text.
 - Surah names are always shown with `SurahName`/`SurahNames`/`PortionSurahs` (tiles that never break inside).
