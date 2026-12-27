@@ -1,20 +1,18 @@
 # Guide to the code
 
-This explains, in plain English, how the app is put together. It is updated
-at the end of every phase.
+This explains, in plain English, how the app is put together.
 
-**Status: version 2, phase 5.** Version 1 (`PROMPT.md`) is complete and
-tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
-branch. Phase 1 changed how the app stores and works things out: everything is
-now measured in parts of a page. Phase 2 lets you use those parts on every
-screen: when memorising, revising and correcting something by hand. Portions
-are chosen in whole pages, or as a quarter, half or three quarters of a juz.
-Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
-tiles, and more compact screens. Phase 4 adds the save file: "Save locally", and
-merging two devices' records without losing anything from either. Phase 5 adds
-syncing: your devices stay the same by themselves, through a small server. After it
-came break days: weekdays without long-term revision.
-`HOSTING.md` explains how to put it online and install it on your phone.
+**Status: version 2, finished.** `PROMPT.md` describes version 1, which is
+tagged `v1.0`, and `PROMPT-V2.md` what version 2 changed:
+
+- everything is measured in **parts of a page**, not only whole pages;
+- each of the three jobs has a **colour**, and surah names are in tiles;
+- a **save file**, and one way of **merging** two devices' records;
+- **syncing** through a small server, so your devices stay the same by themselves;
+- **break days**: weekdays without long-term revision.
+
+`HOSTING.md` explains how to put it online, set up syncing, install it on your
+phone, and move to a new version or back again.
 
 ## The three layers
 
@@ -58,7 +56,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/logic/juzParts.ts` | Quarters, halves and three quarters of a juz, always in whole pages. |
 | `src/logic/pageRanges.ts` | Ranges that can start and end partway through a page, such as page 440 to the first half of 446. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
-| `src/logic/merge.ts` | Puts two sets of records together, and works out what to store when everything is replaced. Used for the save file now and the cloud later. |
+| `src/logic/merge.ts` | Puts two sets of records together, and works out what to store when everything is replaced. Used for both the save file and the cloud. |
 | `src/logic/cloudRows.ts` | Turns records into rows for the cloud and back, and works out which rows differ. |
 | `src/logic/cloudMessages.ts` | What the app and the server say to each other. |
 | `src/logic/timestamps.ts` | The moments records were changed, which decide what is newest. |
@@ -112,6 +110,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/db/backupChecks.ts` | Checks every record in a backup file before it is used. |
 | `src/db/fixtures/` | Made-up version 1 data, and what version 1 showed for it. The upgrade tests compare against these. |
 | `server/sync.ts` | The server: checks the sync code, stores rows, hands out what changed. |
+| `server/fakeD1.ts` | A stand-in for Cloudflare's database, using real SQLite, so the server can be tested here. `cloudflare.ts` beside it describes the few parts of Cloudflare the server uses. |
 | `functions/api/` | Tells Cloudflare which addresses run the server: `/api/pull` and `/api/push`. |
 | `public/_routes.json` | Keeps the server to `/api/`, so opening the app never uses up the free requests. |
 | `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
@@ -172,7 +171,7 @@ that date. When no period is running, what is memorised is long-term.
 
 **Ids made from facts.** A tick for page 241 on 13 March has the id
 `short-term|2026-03-13|241:0-12`. Two devices that both tick it make the same
-id, so once syncing arrives they will be one record, not two. Each record also
+id, so after syncing they are one record, not two. Each record also
 has `updatedAt`, and the `deletions` table remembers what was removed. Custom
 portions are the one exception: each is something new, so it gets a random id.
 
@@ -262,11 +261,14 @@ to save as a file.
 Dexie sees a version 1 database and runs `convertVersion1Tables` in
 `database.ts`. It reads every table, passes them to `upgradeVersion1`, and
 writes the result back. This all happens in one step: if anything failed, the
-browser would undo it and leave the version 1 data untouched.
+browser would undo it and leave the version 1 data untouched. It only goes one
+way: version 1 cannot read the new records and shows an empty screen, which is why
+going back needs a version 1 backup (see `HOSTING.md`).
 
 **Offline.** `vite-plugin-pwa` writes a service worker when you build. It
 keeps a copy of every file on the device, so the app opens without a
-connection, and quietly fetches new files when a new version is deployed.
+connection. After a new version is deployed, the next opening still shows the old
+one while the new files are fetched, and the opening after that shows the new one.
 Your data is in IndexedDB, which the service worker never touches, and it leaves
 everything under `/api/` alone, so syncing always reaches the real server.
 
@@ -308,7 +310,7 @@ update immediately. Deleting always asks first.
    a newer schema version).
 4. `TodayScreen` calls `buildTodayView(today, facts, settings, …)`, which
    uses the logic layer to work out:
-   - whether to ask "Have you memorised a new page today?" (only if there is
+   - whether to ask "Have you memorised anything new today?" (only if there is
      no answer saved for today);
    - the next page to memorise;
    - the short-term pages due today, oldest first;

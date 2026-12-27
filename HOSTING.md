@@ -49,8 +49,8 @@ free Cloudflare D1 database. It stays off until you do the steps below, and
 nobody can read or save anything without your **sync code**. Only ever type the
 code into Cloudflare, your password manager and the app itself.
 
-Do this twice: once for **Preview** (the test app) and, when version 2 goes live,
-once for **Production**. Use a different database *and* a different code each time.
+Do this twice: once for **Preview** (the test app) and once for **Production** (the
+real app). Use a different database *and* a different code each time.
 
 | | Preview (test app) | Production (real app) |
 |---|---|---|
@@ -90,6 +90,43 @@ then on each device choose **Stop syncing on this device** and connect again.
 and 5 million rows read a day, and 500 MB for each database. One person's records use
 a tiny part of that. If a limit is ever reached, the app keeps working and syncs later.
 
+## Moving from version 1 to version 2
+
+Version 2 converts the records on each device the first time it opens. Nothing is
+lost, but version 1 cannot read them afterwards, so make the backups first.
+
+1. **On both devices, while they still have version 1:** open **Settings → Save a
+   backup file**, and keep the two files somewhere safe, such as iCloud Drive. Do not
+   delete them until you have used version 2 for a while.
+2. **Set up syncing for Production:** steps 1 to 5 above. Step 6 is not needed, because
+   the next step deploys anyway.
+3. **Merge `version-2` into `main`** and push. Cloudflare publishes it in a minute or two.
+4. **On each device,** open the app, close it fully and open it again. Check that
+   Progress shows the same total as before, and Today the same portion.
+5. **Connect the devices** (step 7 above), one after the other. Each saves another backup
+   and shows how much is on both sides before anything is merged.
+
+## Going back to version 1
+
+First ask whether you need to: a fault in version 2 can usually be fixed without going
+back, and your records stay on the device meanwhile. Whatever you recorded in version 2
+is not in the version 1 backups, so it would have to be entered again.
+
+1. **On both devices, in version 2:** choose **Settings → Save a separate backup with
+   today's date**. Version 1 cannot load this file, but version 2 can, later.
+2. **Put version 1 back online:** in the Cloudflare dashboard open **Workers & Pages →
+   quran-tracker → Deployments**, find the last Production deployment from before the
+   merge, and choose **Rollback to this deployment** in its **⋯** menu.
+3. **Clear the app on each device.** Without this, version 1 shows an empty screen.
+   - **iPhone:** delete the app from the Home Screen, then add it again from Safari.
+   - **Mac (Chrome):** open the address, click the icon to the left of it, then
+     **Cookies and site data → Manage on-device site data**, and delete the entry for
+     this address.
+4. **Load the version 1 backup** made on that device: **Settings → Restore from a backup**.
+
+If you see an empty screen after going back, the records are still there: they reappear
+as soon as version 2 is online again.
+
 ## Netlify, if you prefer it
 
 Syncing needs Cloudflare, so on Netlify the app works without it.
@@ -104,8 +141,9 @@ and publish directory `dist`.
 - **Android (Chrome):** open the address, tap **⋮ → Install app** (or **Add to Home screen**).
 - **Laptop (Chrome or Edge):** click the install icon in the address bar.
 
-Once installed, it works offline. When a new version is deployed, it updates
-itself the next time you open it with a connection.
+Once installed, it works offline. After a new version is deployed, open the app with
+a connection, close it fully, and open it again: the first opening fetches the new
+version and the second one shows it.
 
 **Each device has its own data.** To bring two together, or to move to a new
 phone, press **Save locally** on one and use **Settings → Load a save file** on

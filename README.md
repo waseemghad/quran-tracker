@@ -1,12 +1,25 @@
 # Quran Tracker
 
-A calm, offline app for tracking Quran memorisation and revision: the new page
-to memorise, short-term revision of recent pages, and a long-term revision loop.
+A calm app for tracking Quran memorisation and revision, for one person. It has
+three jobs:
 
-See `GUIDE.md` for how the code works and `PROMPT.md` for the full specification.
+- **Memorisation:** what to memorise next, as a whole page or part of one.
+- **Short-term revision:** everything new is revised daily for 14 days.
+- **Long-term revision:** the rest, one portion a day, in a loop. Portions can be
+  customised, and some weekdays can be break days.
+
+It works fully offline. Records stay on the device, can be saved to a file, and can be
+kept the same on several devices through a small private server.
 
 ```bash
 npm install
 npm test
 npm run dev
 ```
+
+| File | What it is for |
+|---|---|
+| `GUIDE.md` | How the code works, in plain English. |
+| `HOSTING.md` | Putting it online, syncing, installing, and changing version. |
+| `PROMPT.md`, `PROMPT-V2.md` | The full specification, and what version 2 changes. |
+| `CLAUDE.md` | Notes for AI-assisted sessions. |

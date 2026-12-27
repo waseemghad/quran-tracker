@@ -79,6 +79,12 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   `src/db/backup.ts` and convert older files in `readData`.
 - Prefer clear, ordinary code with descriptive names and small functions; comment the why.
 - Don't add features that weren't asked for. Not now: audio, Quran text, notifications, accounts.
+- Every push to `main` updates the live app, so never merge or push there until the user says so. Work on a branch: Cloudflare
+  gives it a preview address with its own data.
+- Database upgrades only go one way: an older version of the app shows an empty screen on newer records. Before releasing one,
+  have the user save a backup on every device with the old version. `HOSTING.md` has the steps for going forward and back.
+- The built-in browser cannot run service workers. Test offline use and updating between versions in a separate Chrome with a
+  throwaway profile, never on the user's own data.
 - The repository is private. Never commit secrets or backup files (`*.backup.json`, `quran-tracker-backup*.json`, `quran-tracker-save*.json`,
   `quran-tracker-test*.json`).
 - Test in the browser on a separate port (`quran-tracker-test` in `.claude/launch.json`, port 5179) so the

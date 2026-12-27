@@ -1,5 +1,5 @@
 // Puts two sets of records together: this device's, and those from a save
-// file or (later) the cloud. Both use this one function, so they can never
+// file or the cloud. Both use this one function, so they can never
 // give different results.
 //
 // It works record by record. Where both sides have the same record, the
