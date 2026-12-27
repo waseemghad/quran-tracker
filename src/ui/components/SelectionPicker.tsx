@@ -7,7 +7,7 @@ import type { PortionSelection } from '../../logic/types';
 import { getSurah, TOTAL_JUZ, TOTAL_SURAHS } from '../../quran/quran';
 import { JuzPartForm } from './JuzPartForm';
 import { PageRangeForm } from './PageRangeForm';
-import { SurahName } from './SurahNames';
+import { SurahArabicName } from './SurahNames';
 
 /** What the picker holds while you choose: page ranges are kept as ranges so they read naturally. */
 export interface PickerValue {
@@ -77,19 +77,18 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
         <ul className="surah-list">
           {visibleSurahs.map((number) => (
             <li key={number}>
-              <label className="tick-row">
+              <label className="tick-row surah-row">
                 <input
                   type="checkbox"
                   checked={value.surahs.includes(number)}
                   onChange={() => onChange({ ...value, surahs: toggle(value.surahs, number) })}
                 />
+                <span className="surah-number muted">{number}</span>
                 <span className="tick-text">
-                  <span className="line">
-                    <span className="surah-number muted">{number}</span>
-                    <SurahName number={number} />
-                  </span>
-                  <span className="muted small">{describeParts(wholePages(getSurah(number).pages))}</span>
+                  <span className="page-title">{getSurah(number).englishName}</span>
+                  <span className="muted">{describeParts(wholePages(getSurah(number).pages))}</span>
                 </span>
+                <SurahArabicName number={number} />
               </label>
             </li>
           ))}

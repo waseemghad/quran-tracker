@@ -1,14 +1,20 @@
 import { getSurah } from '../../quran/quran';
 
+/** A surah's Arabic name in the Amiri font. */
+export function SurahArabicName({ number }: { number: number }) {
+  return (
+    <span className="arabic" lang="ar" dir="rtl">
+      {getSurah(number).arabicName}
+    </span>
+  );
+}
+
 /** A surah in its own faint tile: English on the left, Arabic on the right. It never breaks inside. */
 export function SurahName({ number }: { number: number }) {
-  const surah = getSurah(number);
   return (
     <span className="surah-tile">
-      <span>{surah.englishName}</span>
-      <span className="arabic" lang="ar" dir="rtl">
-        {surah.arabicName}
-      </span>
+      <span>{getSurah(number).englishName}</span>
+      <SurahArabicName number={number} />
     </span>
   );
 }

@@ -42,7 +42,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   One exception, by the user's choice: long-term in the Progress screen's juz bars is green, with no key for it.
 - Titles are always clearly larger than the text under them: `--text-title` for a screen or panel, `--text-heading`
   for a section in it (`shared.css`). Only quiet labels such as "Next to memorise" are smaller than body text.
-- Surah names are always shown with `SurahName`/`SurahNames`/`PortionSurahs` (tiles that never break inside).
+- Surah names are always shown with `SurahName`/`SurahNames`/`PortionSurahs` (tiles that never break inside), except in
+  the list of surahs to tick, which the user wants in columns: number, English name over its pages, Arabic at the edge.
 - Record ids are built from the fact (`src/logic/recordIds.ts`) so two devices make the same id; only custom
   portions have random ids. Every save goes through `saveRecord` and every delete through `removeRecord`,
   which stamp `updatedAt` and remember deletions.

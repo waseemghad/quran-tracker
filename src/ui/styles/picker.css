@@ -3,6 +3,8 @@
 .surah-list {
   max-height: 22rem;
   overflow-y: auto;
+  /* Keeps the Arabic names clear of the scroll bar. */
+  padding-right: 6px;
 }
 
 .juz-grid {
@@ -23,9 +25,48 @@
   font-weight: 600;
 }
 
-/* Numbers take the same width, so the names line up. */
+/* A surah to tick, in columns: its number, its English name over its pages, and
+   its Arabic name at the far edge. */
+.surah-row {
+  gap: 10px;
+  padding: 6px 0;
+}
+
+/* Every number takes the same width, so the names line up. */
 .surah-number {
-  min-width: 2em;
+  width: 1.7em;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.surah-row .tick-text {
+  font-size: var(--text-tiny);
+  line-height: 1.35;
+}
+
+.surah-row .page-title {
+  font-size: 0.95rem;
+}
+
+.surah-row .arabic {
+  white-space: nowrap;
+}
+
+/* The narrowest phones: a little smaller, so most surahs keep to two lines. */
+@media (max-width: 350px) {
+  .surah-row {
+    gap: 7px;
+  }
+
+  .surah-row .page-title {
+    font-size: 0.85rem;
+  }
+
+  .surah-row .arabic {
+    font-size: 0.95rem;
+  }
 }
 
 /* How much of a page: whole, half, third. */

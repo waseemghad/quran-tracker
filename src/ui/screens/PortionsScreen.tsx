@@ -67,7 +67,7 @@ export function PortionsScreen({ today, data }: Props) {
         </p>
       </header>
 
-      <div className="buttons">
+      <div className="buttons portion-tools">
         {!reordering && (
           <button className="primary" onClick={() => setEditing('new')}>
             New custom portion
