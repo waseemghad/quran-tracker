@@ -1,4 +1,7 @@
-// The sync server: keeps one copy of the records for my devices to share.
+// The sync server: keeps one copy of a person's records for their devices to
+// share. Several people can use the same database, each with a code of their own.
+// The code alone decides whose records a request can reach, so every query below
+// names the person.
 //
 // It checks the sync code before anything else, then only stores rows and
 // hands them out. It never merges. A device brings itself up to date first and
@@ -40,19 +43,20 @@ class Refusal extends Error {
 
 /** Hands out the rows that changed after the point the device has reached. */
 export function pull(request: Request, env: Env): Promise<Response> {
-  return answer(request, env, async (db, message): Promise<PullAnswer> => {
+  return answer(request, env, async (db, person, message): Promise<PullAnswer> => {
     if (!isPullRequest(message)) throw new Refusal('bad-request');
     const { revision, id } = message.after;
     const { store, rows } = await readStore<CloudRow & { revision: number }>(
       db,
+      person,
       message.app,
       // One more than fits, to know whether there are more.
       db
         .prepare(
-          `SELECT id, content, revision FROM records
-           WHERE (revision, id) > (?1, ?2) ORDER BY revision, id LIMIT ${MOST_ROWS + 1}`,
+          `SELECT id, content, revision FROM person_records
+           WHERE person = ?1 AND (revision, id) > (?2, ?3) ORDER BY revision, id LIMIT ${MOST_ROWS + 1}`,
         )
-        .bind(revision, id),
+        .bind(person, revision, id),
     );
     return { store: store.name, revision: store.revision, rows: rows.slice(0, MOST_ROWS), more: rows.length > MOST_ROWS };
   });
@@ -60,38 +64,39 @@ export function pull(request: Request, env: Env): Promise<Response> {
 
 /** Saves a device's changes, unless another device has written since it last looked. */
 export function push(request: Request, env: Env): Promise<Response> {
-  return answer(request, env, async (db, message): Promise<PushAnswer> => {
+  return answer(request, env, async (db, person, message): Promise<PushAnswer> => {
     if (!isPushRequest(message)) throw new Refusal('bad-request');
-    await readStore(db, message.app);
+    await readStore(db, person, message.app);
 
     const { store, base, put, remove } = message;
-    const unchanged = '(SELECT revision FROM store WHERE name = ?2) = ?3';
+    const unchanged = '(SELECT revision FROM stores WHERE person = ?2 AND name = ?3) = ?4';
     const results = await db.batch([
       db
         .prepare(
-          `INSERT INTO records (id, content, revision)
-           SELECT value ->> 'id', value ->> 'content', ?3 + 1 FROM json_each(?1) WHERE ${unchanged}
-           ON CONFLICT (id) DO UPDATE SET content = excluded.content, revision = excluded.revision`,
+          `INSERT INTO person_records (person, id, content, revision)
+           SELECT ?2, value ->> 'id', value ->> 'content', ?4 + 1 FROM json_each(?1) WHERE ${unchanged}
+           ON CONFLICT (person, id) DO UPDATE SET content = excluded.content, revision = excluded.revision`,
         )
-        .bind(JSON.stringify(put), store, base),
+        .bind(JSON.stringify(put), person, store, base),
       db
-        .prepare(`DELETE FROM records WHERE id IN (SELECT value FROM json_each(?1)) AND ${unchanged}`)
-        .bind(JSON.stringify(remove), store, base),
-      db.prepare('UPDATE store SET revision = revision + 1 WHERE name = ?1 AND revision = ?2').bind(store, base),
+        .prepare(`DELETE FROM person_records WHERE person = ?2 AND id IN (SELECT value FROM json_each(?1)) AND ${unchanged}`)
+        .bind(JSON.stringify(remove), person, store, base),
+      db
+        .prepare('UPDATE stores SET revision = revision + 1 WHERE person = ?1 AND name = ?2 AND revision = ?3')
+        .bind(person, store, base),
     ]);
     return { accepted: results[2].meta.changes === 1 };
   });
 }
 
+type Work = (db: Database, person: string, message: unknown) => Promise<object>;
+
 /** Checks the sync code, then does the work and turns the result, or what went wrong, into an answer. */
-async function answer(request: Request, env: Env, work: (db: Database, message: unknown) => Promise<object>): Promise<Response> {
+async function answer(request: Request, env: Env, work: Work): Promise<Response> {
   try {
-    const secret = env.SYNC_CODE?.trim() ?? '';
-    if (secret.length < SHORTEST_CODE) throw new Refusal('not-set-up');
-    const given = request.headers.get('Authorization')?.replace(/^Bearer /, '') ?? '';
-    if (!(await isSameText(given, secret))) throw new Refusal('wrong-code');
+    const person = await whoseCode(request.headers.get('Authorization')?.replace(/^Bearer /, '') ?? '', env);
     if (!env.DB) throw new Refusal('not-set-up');
-    return reply(200, await work(env.DB, await readMessage(request)));
+    return reply(200, await work(env.DB, person, await readMessage(request)));
   } catch (error) {
     if (error instanceof Refusal) return reply(STATUS[error.problem], { problem: error.problem });
     // Only the database's own message. Never the request: it holds the code.
@@ -105,6 +110,26 @@ function reply(status: number, body: object): Response {
 }
 
 /**
+ * The person a code belongs to, named by the secret that holds it: SYNC_CODE, or
+ * SYNC_CODE_ and a name. As it is the name that counts, a code can be changed
+ * without losing the records.
+ */
+async function whoseCode(given: string, env: Env): Promise<string> {
+  const codes = Object.entries(env)
+    .filter(([name]) => name === 'SYNC_CODE' || name.startsWith('SYNC_CODE_'))
+    .map(([person, secret]) => ({ person, code: typeof secret === 'string' ? secret.trim() : '' }))
+    .filter(({ code }) => code.length >= SHORTEST_CODE);
+  if (codes.length === 0) throw new Refusal('not-set-up');
+
+  const matches = await Promise.all(codes.map(({ code }) => isSameText(given, code)));
+  const people = codes.filter((_, index) => matches[index]).map(({ person }) => person);
+  if (people.length === 0) throw new Refusal('wrong-code');
+  // The same code set for two people: refuse, or their records would be mixed up.
+  if (people.length > 1) throw new Refusal('not-set-up');
+  return people[0];
+}
+
+/**
  * Compares two texts without giving away, by how long it takes, how much of a
  * guess was right.
  */
@@ -115,22 +140,35 @@ async function isSameText(a: string, b: string): Promise<boolean> {
   return hashA.reduce((difference, byte, index) => difference | (byte ^ hashB[index]), 0) === 0;
 }
 
-/** Creates the tables the first time, then reads the store's state together with `query`. */
+/** Creates the tables and the person's store the first time, then reads its state together with `query`. */
 async function readStore<Row = never>(
   db: Database,
+  person: string,
   app: string,
   query?: ReturnType<Database['prepare']>,
 ): Promise<{ store: { name: string; revision: number }; rows: Row[] }> {
   await db.batch([
-    db.prepare('CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, content TEXT NOT NULL, revision INTEGER NOT NULL) WITHOUT ROWID'),
-    db.prepare('CREATE INDEX IF NOT EXISTS records_by_revision ON records (revision, id)'),
-    // One row: this database's own random name, the app it belongs to, and how often it has changed.
-    db.prepare('CREATE TABLE IF NOT EXISTS store (only INTEGER PRIMARY KEY, name TEXT NOT NULL, app TEXT NOT NULL, revision INTEGER NOT NULL)'),
-    db.prepare('INSERT OR IGNORE INTO store VALUES (1, lower(hex(randomblob(16))), ?1, 0)').bind(app),
+    db.prepare(
+      `CREATE TABLE IF NOT EXISTS person_records
+       (person TEXT NOT NULL, id TEXT NOT NULL, content TEXT NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY (person, id)) WITHOUT ROWID`,
+    ),
+    db.prepare('CREATE INDEX IF NOT EXISTS person_records_by_revision ON person_records (person, revision, id)'),
+    // One row for each person: their store's own random name, the app it belongs to, and how often it has changed.
+    db.prepare('CREATE TABLE IF NOT EXISTS stores (person TEXT PRIMARY KEY, name TEXT NOT NULL, app TEXT NOT NULL, revision INTEGER NOT NULL)'),
+    // The whole database belongs to the first app that used it, whoever the person is.
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO stores
+         SELECT ?1, lower(hex(randomblob(16))), ?2, 0 WHERE NOT EXISTS (SELECT 1 FROM stores WHERE app <> ?2)`,
+      )
+      .bind(person, app),
   ]);
-  const [state, rows] = await db.batch<unknown>([db.prepare('SELECT name, app, revision FROM store'), ...(query ? [query] : [])]);
-  const store = state.results[0] as { name: string; app: string; revision: number };
-  if (store.app !== app) throw new Refusal('wrong-app');
+  const [state, rows] = await db.batch<unknown>([
+    db.prepare('SELECT name, app, revision FROM stores WHERE person = ?1').bind(person),
+    ...(query ? [query] : []),
+  ]);
+  const store = state.results[0] as { name: string; app: string; revision: number } | undefined;
+  if (store?.app !== app) throw new Refusal('wrong-app');
   return { store, rows: (rows?.results ?? []) as Row[] };
 }
 

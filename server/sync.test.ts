@@ -4,8 +4,9 @@ import type { Env } from './cloudflare';
 import { fakeD1 } from './fakeD1';
 import { pull, push } from './sync';
 
-// Made up for these tests; it opens nothing.
+// Made up for these tests; they open nothing.
 const CODE = 'a-made-up-code-only-for-these-tests';
+const AHMEDS_CODE = 'another-made-up-code-only-for-tests';
 const APP = 'quran-tracker';
 
 let db: ReturnType<typeof fakeD1>;
@@ -23,15 +24,15 @@ function ask(body: unknown, code: string | null = CODE): Request {
 const row = (id: string, content = `{"about":"${id}"}`): CloudRow => ({ id, content });
 const everything = { app: APP, after: { revision: 0, id: '' } };
 
-async function pullAll(after = everything.after): Promise<PullAnswer> {
-  const response = await pull(ask({ app: APP, after }), env);
+async function pullAll(after = everything.after, code = CODE): Promise<PullAnswer> {
+  const response = await pull(ask({ app: APP, after }, code), env);
   expect(response.status).toBe(200);
   return response.json();
 }
 
-async function send(changes: Partial<PushRequest>): Promise<boolean> {
-  const { store, revision } = await pullAll();
-  const response = await push(ask({ app: APP, store, base: revision, put: [], remove: [], ...changes }), env);
+async function send(changes: Partial<PushRequest>, code = CODE): Promise<boolean> {
+  const { store, revision } = await pullAll(everything.after, code);
+  const response = await push(ask({ app: APP, store, base: revision, put: [], remove: [], ...changes }, code), env);
   expect(response.status).toBe(200);
   return (await response.json()).accepted;
 }
@@ -144,5 +145,99 @@ describe('storing and handing out rows', () => {
 
   it('never lets an answer be kept in a cache', async () => {
     expect((await pull(ask(everything), env)).headers.get('Cache-Control')).toBe('no-store');
+  });
+});
+
+describe('several people sharing one database', () => {
+  const ahmed = {
+    pull: () => pullAll(everything.after, AHMEDS_CODE),
+    send: (changes: Partial<PushRequest>) => send(changes, AHMEDS_CODE),
+  };
+  const contents = ({ rows }: PullAnswer) => rows.map(({ id, content }) => ({ id, content }));
+  beforeEach(() => {
+    env.SYNC_CODE_AHMED = AHMEDS_CODE;
+  });
+
+  it('gives each their own store, even for a record with the same id', async () => {
+    await send({ put: [row('a', 'mine')] });
+    await ahmed.send({ put: [row('a', 'his'), row('b')] });
+    expect(contents(await pullAll())).toEqual([row('a', 'mine')]);
+    expect(contents(await ahmed.pull())).toEqual([row('a', 'his'), row('b')]);
+    expect((await ahmed.pull()).store).not.toBe((await pullAll()).store);
+  });
+
+  it('removes only their own record', async () => {
+    await send({ put: [row('a')] });
+    await ahmed.send({ put: [row('a')] });
+    await ahmed.send({ remove: ['a'] });
+    expect(contents(await pullAll())).toEqual([row('a')]);
+    expect(contents(await ahmed.pull())).toEqual([]);
+  });
+
+  it('counts revisions separately, so nobody has to wait for anybody else', async () => {
+    await send({ put: [row('a')] });
+    await send({ put: [row('b')] });
+    expect((await ahmed.pull()).revision).toBe(0);
+    expect(await ahmed.send({ put: [row('a')] })).toBe(true);
+    expect((await pullAll()).revision).toBe(2);
+  });
+
+  it("saves nothing in someone else's store, even if its name is known", async () => {
+    await send({ put: [row('a')] });
+    const { store, revision } = await pullAll();
+    expect(await ahmed.send({ store, base: revision, put: [row('a', 'changed'), row('b')], remove: ['a'] })).toBe(false);
+    expect(contents(await pullAll())).toEqual([row('a')]);
+    expect(contents(await ahmed.pull())).toEqual([]);
+    expect((await pullAll()).revision).toBe(revision);
+  });
+
+  it('keeps the records when their code is changed, and refuses the old code', async () => {
+    await ahmed.send({ put: [row('a')] });
+    env.SYNC_CODE_AHMED = 'a-newer-made-up-code-only-for-tests';
+    expect(contents(await pullAll(everything.after, env.SYNC_CODE_AHMED))).toEqual([row('a')]);
+    expect((await pull(ask(everything, AHMEDS_CODE), env)).status).toBe(401);
+  });
+
+  it('refuses someone whose code was taken away, and nobody else', async () => {
+    delete env.SYNC_CODE_AHMED;
+    expect((await pull(ask(everything, AHMEDS_CODE), env)).status).toBe(401);
+    expect((await pull(ask(everything), env)).status).toBe(200);
+  });
+
+  it('works without a plain SYNC_CODE, when everyone has a named one', async () => {
+    env = { DB: db, SYNC_CODE_AHMED: AHMEDS_CODE };
+    expect(await ahmed.send({ put: [row('a')] })).toBe(true);
+  });
+
+  it('refuses a code given to two people, rather than mixing them up', async () => {
+    env.SYNC_CODE_AHMED = `${CODE}\n`;
+    const response = await pull(ask(everything), env);
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ problem: 'not-set-up' });
+  });
+
+  it('never lets in a code that is too short, while the others work', async () => {
+    env.SYNC_CODE_AHMED = 'short';
+    expect((await pull(ask(everything, 'short'), env)).status).toBe(401);
+    expect((await pull(ask(everything), env)).status).toBe(200);
+  });
+
+  it('takes no other setting for a code', async () => {
+    const other = { ...env, OTHER_SECRET: 'long-enough-but-not-a-sync-code-at-all' };
+    expect((await pull(ask(everything, other.OTHER_SECRET), other)).status).toBe(401);
+  });
+
+  it('keeps the test app out of the real database for a new person too', async () => {
+    await send({ put: [row('a')] });
+    const response = await pull(ask({ ...everything, app: 'quran-tracker-test' }, AHMEDS_CODE), env);
+    expect(response.status).toBe(409);
+  });
+
+  it('works in a database from before there were several people', async () => {
+    db.sqlite.exec(`CREATE TABLE records (id TEXT PRIMARY KEY, content TEXT NOT NULL, revision INTEGER NOT NULL) WITHOUT ROWID;
+      CREATE TABLE store (only INTEGER PRIMARY KEY, name TEXT NOT NULL, app TEXT NOT NULL, revision INTEGER NOT NULL);
+      INSERT INTO store VALUES (1, 'old-name', '${APP}', 7);`);
+    expect(await pullAll()).toMatchObject({ revision: 0, rows: [] });
+    expect(await send({ put: [row('a')] })).toBe(true);
   });
 });

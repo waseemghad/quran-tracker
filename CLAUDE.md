@@ -1,7 +1,7 @@
 # Quran Tracker: notes for future sessions
 
-A one-user, offline-first PWA for Quran memorisation and revision. No accounts; the
-only backend is a tiny optional sync server on Cloudflare. `PROMPT.md` is the full specification and `PROMPT-V2.md` what version 2
+An offline-first PWA for Quran memorisation and revision. The app itself holds one person's records. No accounts; the
+only backend is a tiny optional sync server on Cloudflare, which a few people can share. `PROMPT.md` is the full specification and `PROMPT-V2.md` what version 2
 changes (it wins where they differ); `GUIDE.md` explains the code in plain English
 (keep it updated when the structure changes).
 
@@ -59,6 +59,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - The server only stores rows and never merges: a push based on an old revision is refused and the device tries again.
   `src/db/cloud.ts` holds the whole exchange. A row the app does not understand is an error, never skipped, or it would
   be deleted from the cloud.
+- Each person has one secret, `SYNC_CODE` or `SYNC_CODE_<NAME>`, and its name is the person (`whoseCode` in `server/sync.ts`).
+  Every query in the server must name the person, taken from the code and never from the message. Keep the tests that prove it.
 - The sync code is checked before anything else. Never put it in a URL, a message body, a log, a save file, the
   repository or the chat; the user sets the secrets (`SYNC_CODE`) in Cloudflare without showing them. Preview and
   Production each have their own database and code. The service worker must never handle `/api/`.

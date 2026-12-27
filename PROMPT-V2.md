@@ -97,6 +97,15 @@ Write one function that merges two sets of data, and use it for both the cloud a
 - The first time I connect a device that already has data, save a backup file first. Then show me how much is on each side before merging.
 - Show a small, quiet status: "Synced", "Saved on this device, will sync later", or a clear reason if something is wrong.
 
+### Several people, one database
+
+Added in phase 6.
+
+- A few people I know can sync through my one database, each with a code of their own: a secret named `SYNC_CODE` for me, and `SYNC_CODE_` and a name for anyone else.
+- The code alone decides whose records are used. One person can never see, change or merge into another's.
+- Changing someone's code keeps their records. The same code given to two people is refused.
+- Still no accounts, and the app still holds one person's records on each device.
+
 ### Save file and "Save locally"
 
 - Put a simple **Save locally** button on Today and in Settings. It writes one file, `quran-tracker-save.json`, and also syncs with the cloud if it can.

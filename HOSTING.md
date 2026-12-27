@@ -81,14 +81,46 @@ real app). Use a different database *and* a different code each time.
    Passwords and press **Connect**.
 
 If the app says "the cloud is not set up at this address yet", check steps 4 to 6:
-the names must be exactly `DB` and `SYNC_CODE`, in the right environment.
+the names must be exactly `DB` and `SYNC_CODE`, in the right environment. It says the same
+if two people were given the same code.
 
 **To change the code** (for example if someone saw it): repeat steps 1, 2, 5 and 6,
-then on each device choose **Stop syncing on this device** and connect again.
+keeping the secret's name the same, then on each device choose **Stop syncing on this
+device** and connect again. The records belong to the name, so they stay.
+
+### Letting someone else sync too
+
+Anyone can use the app at your address without syncing: their records stay on their own
+device. If they want syncing as well, give them a code of their own. Their records are
+kept in the same database but apart from yours, and neither of you can reach the other's
+through the app. **Never give anyone your own code:** their records would be merged into
+yours. You can see everything in the database in Cloudflare, so tell them that.
+
+1. Make a new code, as in step 1 above.
+2. Add it as another **Secret** in the Production environment, named `SYNC_CODE_` and their
+   name in capital letters, such as `SYNC_CODE_AHMED`. Yours stays `SYNC_CODE`.
+3. Deploy again (step 6), then give them the code privately. They enter it in
+   **Settings → Sync** on each of their own devices.
+
+Each person needs their own device, or at least their own browser profile, because the
+app holds one person's records at a time.
+
+**To stop someone syncing,** delete their secret and deploy again. Their devices keep their
+records. The copy in the cloud stays too, and a new person given the same name would get
+it, so use a new name each time or remove the copy first: in the Cloudflare dashboard open
+the database's **Console** and run these with the right name, one at a time.
+
+```sql
+DELETE FROM person_records WHERE person = 'SYNC_CODE_AHMED';
+```
+
+```sql
+DELETE FROM stores WHERE person = 'SYNC_CODE_AHMED';
+```
 
 **Free limits** (checked December 2026): 100,000 requests a day, 100,000 rows written
-and 5 million rows read a day, and 500 MB for each database. One person's records use
-a tiny part of that. If a limit is ever reached, the app keeps working and syncs later.
+and 5 million rows read a day, and 500 MB for each database. Everyone who syncs
+shares these, but one person's records use a tiny part of them. If a limit is ever reached, the app keeps working and syncs later.
 
 ## Moving from version 1 to version 2
 

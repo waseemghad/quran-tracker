@@ -23,7 +23,7 @@ export interface PullRequest {
 }
 
 export interface PullAnswer {
-  /** Names this database. If it changes, everything known about the old one is worthless. */
+  /** Names this person's store in the cloud. If it changes, everything known about the old one is worthless. */
   store: string;
   revision: number;
   rows: (CloudRow & { revision: number })[];

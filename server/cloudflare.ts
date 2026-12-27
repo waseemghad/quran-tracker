@@ -15,7 +15,8 @@ export interface Database {
 /** Set in the Cloudflare dashboard, separately for the live app and for previews. See HOSTING.md. */
 export interface Env {
   DB?: Database;
-  SYNC_CODE?: string;
+  /** One for each person: SYNC_CODE, or SYNC_CODE_ and a name. */
+  [syncCode: `SYNC_CODE${string}`]: string | undefined;
 }
 
 export interface FunctionContext {

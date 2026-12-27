@@ -61,7 +61,7 @@ class Device {
       await this.unpack(others.records, others.values);
     }
   }
-  sync = () => this.use(() => syncWithCloud(CODE));
+  sync = (code = CODE) => this.use(() => syncWithCloud(code));
   pages = () => this.use(async () => pagesOf((await readAllRecords()).memorisations.map((record) => record.part)));
 
   private async unpack(records: AllRecords, values: unknown[]) {
@@ -186,6 +186,28 @@ describe('syncing two devices', () => {
   });
 });
 
+describe('two people with a code each', () => {
+  it('never see or change what the other recorded', async () => {
+    const ahmedsCode = 'another-made-up-code-only-for-tests';
+    env.SYNC_CODE_AHMED = ahmedsCode;
+    const [mine, myLaptop, ahmeds] = [new Device(), new Device(), new Device()];
+    await mine.use(() => recordMemorised(DAY, [wholePage(241)]));
+    await ahmeds.use(() => recordMemorised(DAY, [wholePage(241), wholePage(300)]));
+    await mine.sync();
+    await ahmeds.sync(ahmedsCode);
+
+    // He replaces everything, which my devices would follow if they could see it.
+    await ahmeds.use(() => replaceEverything(noRecords()));
+    await ahmeds.sync(ahmedsCode);
+    await mine.sync();
+    await myLaptop.sync();
+
+    expect(await mine.pages()).toEqual([241]);
+    expect(await myLaptop.pages()).toEqual([241]);
+    expect(await ahmeds.pages()).toEqual([]);
+  });
+});
+
 describe('after replacing everything on one device', () => {
   it('the other follows, but first keeps a copy of what it had', async () => {
     const [phone, laptop] = [new Device(), new Device()];
@@ -233,8 +255,8 @@ describe('what can go wrong', () => {
     for (const content of ['{"id":"999:0-12","part":{"page":999}}', 'nonsense']) {
       env.DB = fakeD1();
       await lookInCloud(CODE);
-      (env.DB as ReturnType<typeof fakeD1>).sqlite.prepare("INSERT INTO records VALUES ('memorisations/999:0-12', ?, 1)").run(content);
-      (env.DB as ReturnType<typeof fakeD1>).sqlite.exec('UPDATE store SET revision = 1');
+      (env.DB as ReturnType<typeof fakeD1>).sqlite.prepare("INSERT INTO person_records VALUES ('SYNC_CODE', 'memorisations/999:0-12', ?, 1)").run(content);
+      (env.DB as ReturnType<typeof fakeD1>).sqlite.exec('UPDATE stores SET revision = 1');
       expect(await reasonOf(phone.sync())).toBe('unreadable');
     }
     expect(pushes()).toEqual([]);

@@ -109,7 +109,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/db/backup.ts` | Save files and backups, which are the same kind of file: create, read, restore. Has its own version number. |
 | `src/db/backupChecks.ts` | Checks every record in a backup file before it is used. |
 | `src/db/fixtures/` | Made-up version 1 data, and what version 1 showed for it. The upgrade tests compare against these. |
-| `server/sync.ts` | The server: checks the sync code, stores rows, hands out what changed. |
+| `server/sync.ts` | The server: checks whose sync code it is, stores that person's rows, hands out what changed. |
 | `server/fakeD1.ts` | A stand-in for Cloudflare's database, using real SQLite, so the server can be tested here. `cloudflare.ts` beside it describes the few parts of Cloudflare the server uses. |
 | `functions/api/` | Tells Cloudflare which addresses run the server: `/api/pull` and `/api/push`. |
 | `public/_routes.json` | Keeps the server to `/api/`, so opening the app never uses up the free requests. |
@@ -247,7 +247,14 @@ It syncs when the app opens, comes into view or gets its connection back, and
 shortly after each change. While there is no connection nothing is lost: the
 differences are simply still there the next time.
 
-**The sync code.** The server compares the code with Cloudflare's secret before it
+**One database, several people.** Each person has a code of their own, kept in
+Cloudflare as a secret named `SYNC_CODE` or, for example, `SYNC_CODE_AHMED`. `whoseCode`
+in `server/sync.ts` finds which secret the code matches, and that name is the person.
+Every row is stored with its person, and every query asks for one person's rows only.
+Each person also has their own store name and revision number, so to the app it looks
+like a database of its own. The app never says who it is: only the code decides.
+
+**The sync code.** The server compares the code with Cloudflare's secrets before it
 does anything else. The app sends it in a header, never in an address, and keeps it
 in the device-only database, so it can't end up in a save file. The test app and the
 real app give the server different names, and a database only ever answers the first

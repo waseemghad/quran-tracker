@@ -1,7 +1,6 @@
 # Quran Tracker
 
-A calm app for tracking Quran memorisation and revision, for one person. It has
-three jobs:
+A calm app for tracking your own Quran memorisation and revision. It has three jobs:
 
 - **Memorisation:** what to memorise next, as a whole page or part of one.
 - **Short-term revision:** everything new is revised daily for 14 days.
@@ -9,7 +8,8 @@ three jobs:
   customised, and some weekdays can be break days.
 
 It works fully offline. Records stay on the device, can be saved to a file, and can be
-kept the same on several devices through a small private server.
+kept the same on several devices through a small private server, with a code for each
+person.
 
 ```bash
 npm install
