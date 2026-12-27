@@ -12,8 +12,8 @@ type SyncState = 'syncing' | 'synced' | SyncProblem;
 export const SYNC_WORDS: Record<SyncState, string> = {
   syncing: 'Syncing…',
   synced: 'Synced',
-  offline: 'Saved on this device, will sync later',
-  server: 'Saved on this device. The cloud had a problem, so it will try again soon.',
+  offline: 'Offline. Your changes are kept in the app and will sync later.',
+  server: 'Your changes are kept in the app. The cloud had a problem, so it will try again soon.',
   'wrong-code': 'Not syncing: the sync code was not accepted. Stop syncing in Settings, then connect again.',
   'not-set-up': 'Not syncing: the cloud is not set up at this address yet.',
   'wrong-app': 'Not syncing: the test app and the real app cannot share one cloud database.',
