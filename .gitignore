@@ -13,6 +13,7 @@ dist/
 *.backup.json
 quran-tracker-backup*.json
 quran-tracker-save*.json
+quran-tracker-test*.json
 
 # Editor / OS noise
 .DS_Store

@@ -6,8 +6,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 // own separate data, so it gets its own name: that way the test app on the
 // Home Screen is never mistaken for the real one.
 const branch = process.env.CF_PAGES_BRANCH;
-const appName = branch && branch !== 'main' ? 'Quran Tracker (test)' : 'Quran Tracker';
+const isTestApp = Boolean(branch) && branch !== 'main';
+const appName = isTestApp ? 'Quran Tracker (test)' : 'Quran Tracker';
 process.env.VITE_APP_NAME = appName; // index.html reads it as %VITE_APP_NAME%
+process.env.VITE_IS_TEST_APP = isTestApp ? 'yes' : 'no'; // src/config.ts gives its files their own name
 
 export default defineConfig({
   plugins: [

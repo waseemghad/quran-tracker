@@ -1,12 +1,18 @@
-// Backup files: everything in the database as one JSON file, with a version
-// number, checked carefully before anything is replaced on import.
+// Save files and backups: everything in the database as one JSON file, with a
+// version number, checked carefully before any of it is used. Both are the
+// same kind of file; only their names differ.
 
+import { SAVE_NAME } from '../config';
+import { isTimestamp } from '../logic/timestamps';
 import type { AllRecords } from '../logic/types';
 import { upgradeVersion1 } from '../logic/upgradeVersion1';
+import { readAllRecords, writeAllRecords } from './allRecords';
 import { BackupError, checkData, checkVersion1Data, isObject } from './backupChecks';
-import { db } from './database';
 
 export { BackupError };
+
+/** The file was made by a newer version of the app, so it must not be written over. */
+export class NewerVersionError extends BackupError {}
 
 /**
  * The backup file format version. Raise it only if the file's shape changes,
@@ -23,32 +29,22 @@ export interface BackupFile {
 }
 
 export async function createBackup(): Promise<BackupFile> {
-  const data = await db.transaction('r', db.tables, async () => ({
-    memorisations: await db.memorisations.toArray(),
-    shortTermEvents: await db.shortTermEvents.toArray(),
-    revisions: await db.revisions.toArray(),
-    customPortions: await db.customPortions.toArray(),
-    loopStarts: await db.loopStarts.toArray(),
-    dailyAnswers: await db.dailyAnswers.toArray(),
-    settings: await db.settings.toArray(),
-    deletions: await db.deletions.toArray(),
-  }));
-  return { app: APP_NAME, backupVersion: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
+  return {
+    app: APP_NAME,
+    backupVersion: BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    data: await readAllRecords(),
+  };
 }
 
-/** Replaces everything on this device with the backup. Call `parseBackup` first. */
+/** The text of the file itself. */
+export function backupText(backup: BackupFile): string {
+  return JSON.stringify(backup, null, 1);
+}
+
+/** Makes this device hold exactly what the backup does. Call `parseBackup` first. */
 export async function restoreBackup(backup: BackupFile): Promise<void> {
-  const { data } = backup;
-  await db.transaction('rw', db.tables, async () => {
-    await clearEverything();
-    for (const name of Object.keys(data) as (keyof AllRecords)[]) await db.table(name).bulkAdd(data[name]);
-  });
-}
-
-export async function clearEverything(): Promise<void> {
-  await db.transaction('rw', db.tables, async () => {
-    await Promise.all(db.tables.map((table) => table.clear()));
-  });
+  await writeAllRecords(backup.data);
 }
 
 /**
@@ -67,12 +63,15 @@ export function parseBackup(text: string): BackupFile {
     throw new BackupError('This file is not a Quran Tracker backup.');
   }
   if (typeof parsed.backupVersion !== 'number' || parsed.backupVersion > BACKUP_VERSION) {
-    throw new BackupError('This backup was made by a newer version of the app. Update the app first.');
+    throw new NewerVersionError('This backup was made by a newer version of the app. Update the app first.');
+  }
+  if (!isTimestamp(parsed.exportedAt)) {
+    throw new BackupError('This backup does not say when it was made.');
   }
   return {
     app: APP_NAME,
     backupVersion: BACKUP_VERSION,
-    exportedAt: String(parsed.exportedAt),
+    exportedAt: parsed.exportedAt,
     data: readData(parsed.backupVersion, parsed.data),
   };
 }
@@ -89,7 +88,16 @@ function readData(version: number, data: unknown): AllRecords {
   return { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings, deletions };
 }
 
+/** The save file's name never changes, so each save takes the place of the one before. */
+export const SAVE_FILE_NAME = `${SAVE_NAME}-save.json`;
+export const PREVIOUS_SAVE_FILE_NAME = `${SAVE_NAME}-save-previous.json`;
+
 /** The file name for a backup made today, e.g. quran-tracker-backup-2026-12-15.json */
 export function backupFileName(today: string): string {
-  return `quran-tracker-backup-${today}.json`;
+  return `${SAVE_NAME}-backup-${today}.json`;
+}
+
+/** Kept in the save folder before this device follows a replacement made on the other one. */
+export function safetyBackupFileName(today: string): string {
+  return `${SAVE_NAME}-backup-before-replace-${today}.json`;
 }

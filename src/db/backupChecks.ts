@@ -3,7 +3,9 @@
 
 import { isLocalDate } from '../logic/dates';
 import { isPagePart } from '../logic/parts';
+import { EVERYTHING } from '../logic/recordIds';
 import { defaultSettings } from '../logic/settings';
+import { isTimestamp } from '../logic/timestamps';
 import type { AllRecords } from '../logic/types';
 import type { Version1Data } from '../logic/upgradeVersion1';
 import { isValidPage } from '../quran/quran';
@@ -26,21 +28,24 @@ const isOneOf = (value: unknown, ...allowed: string[]) => allowed.includes(value
 const isSelection = (value: unknown, hasRightPages: (selection: UnknownRecord) => boolean) =>
   isObject(value) && isListOf(value.juzs, Number.isInteger) && isListOf(value.surahs, Number.isInteger) && hasRightPages(value);
 
+// The newest change wins, so a time that can't be compared must never get in.
+const isVersion1Event: Check = (r) => isString(r.id) && isTimestamp(r.recordedAt);
+
 const VERSION_1_CHECKS: Record<keyof Version1Data, Check> = {
-  memorisations: (r) => isString(r.id) && isPage(r.page) && isDateOrNull(r.date),
-  shortTermEvents: (r) => isString(r.id) && isPage(r.page) && isLocalDate(r.date) && isOneOf(r.type, 'add', 'remove'),
+  memorisations: (r) => isVersion1Event(r) && isPage(r.page) && isDateOrNull(r.date),
+  shortTermEvents: (r) => isVersion1Event(r) && isPage(r.page) && isLocalDate(r.date) && isOneOf(r.type, 'add', 'remove'),
   revisions: (r) =>
-    isString(r.id) && isLocalDate(r.date) && isOneOf(r.kind, 'short-term', 'long-term') && isListOf(r.pages, isPage),
+    isVersion1Event(r) && isLocalDate(r.date) && isOneOf(r.kind, 'short-term', 'long-term') && isListOf(r.pages, isPage),
   customPortions: (r) =>
     isString(r.id) && isString(r.name) && isSelection(r.selection, (selection) => isListOf(selection.pages, isPage)),
   loopStarts: (r) =>
-    isString(r.id) && isLocalDate(r.date) && isString(r.portionId) && isListOf(r.pages, isPage) && isOneOf(r.reason, 'setup', 'swap'),
+    isVersion1Event(r) && isLocalDate(r.date) && isString(r.portionId) && isListOf(r.pages, isPage) && isOneOf(r.reason, 'setup', 'swap'),
   dailyAnswers: (r) => isLocalDate(r.date) && isOneOf(r.answer, 'yes', 'not-yet'),
   // Older backups may not have a theme yet; the default fills it in.
   settings: (r) => r.id === 'settings' && (r.theme === undefined || isOneOf(r.theme, 'system', 'light', 'dark')),
 };
 
-const isStored: Check = (r) => isString(r.id) && isString(r.updatedAt);
+const isStored: Check = (r) => isString(r.id) && isTimestamp(r.updatedAt);
 
 const CHECKS: Record<keyof AllRecords, Check> = {
   memorisations: (r) => isStored(r) && isPagePart(r.part) && isDateOrNull(r.date),
@@ -53,7 +58,8 @@ const CHECKS: Record<keyof AllRecords, Check> = {
     isStored(r) && isLocalDate(r.date) && isString(r.portionId) && isListOf(r.parts, isPagePart) && isOneOf(r.reason, 'setup', 'swap'),
   dailyAnswers: (r) => isStored(r) && isLocalDate(r.date) && isOneOf(r.answer, 'yes', 'not-yet'),
   settings: (r) => isStored(r) && Object.keys(defaultSettings()).includes(r.id as string) && r.value !== undefined,
-  deletions: (r) => isString(r.id) && isString(r.recordId) && isString(r.deletedAt) && Object.keys(CHECKS).includes(r.table as string),
+  deletions: (r) =>
+    isString(r.id) && isString(r.recordId) && isTimestamp(r.deletedAt) && isOneOf(r.table, EVERYTHING, ...Object.keys(CHECKS)),
 };
 
 export function checkVersion1Data(data: unknown): asserts data is Version1Data {

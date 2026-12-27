@@ -8,6 +8,7 @@ import { ProgressScreen } from './screens/ProgressScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SetupScreen } from './screens/SetupScreen';
 import { TodayScreen } from './screens/TodayScreen';
+import { useSaveProgress } from './useSaveProgress';
 import { useStoredData } from './useStoredData';
 import { applyTheme } from './theme';
 import { useToday } from './useToday';
@@ -15,6 +16,7 @@ import { useToday } from './useToday';
 export function App() {
   const today = useToday();
   const data = useStoredData();
+  const progress = useSaveProgress(today);
   const [screen, setScreen] = useState<MainScreen>('today');
   const [settingUp, setSettingUp] = useState(false);
   const [openPage, setOpenPage] = useState<number | null>(null);
@@ -32,11 +34,11 @@ export function App() {
 
   return (
     <OpenPageContext.Provider value={setOpenPage}>
-      {screen === 'today' && <TodayScreen today={today} data={data} onOpenSetup={() => setSettingUp(true)} />}
+      {screen === 'today' && <TodayScreen today={today} data={data} progress={progress} onOpenSetup={() => setSettingUp(true)} />}
       {screen === 'progress' && <ProgressScreen today={today} data={data} />}
       {screen === 'history' && <HistoryScreen today={today} data={data} />}
       {screen === 'portions' && <PortionsScreen today={today} data={data} />}
-      {screen === 'settings' && <SettingsScreen today={today} data={data} onOpenSetup={() => setSettingUp(true)} />}
+      {screen === 'settings' && <SettingsScreen today={today} data={data} progress={progress} onOpenSetup={() => setSettingUp(true)} />}
       <BottomNav current={screen} onChange={setScreen} />
       {openPage !== null && (
         <PageSheet key={openPage} page={openPage} today={today} data={data} onClose={() => setOpenPage(null)} />

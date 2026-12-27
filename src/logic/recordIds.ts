@@ -6,6 +6,9 @@ import type { LocalDate } from './dates';
 import type { PagePart } from './parts';
 import type { LoopStart, ShortTermEvent, TableName } from './types';
 
+/** Names the one deletion that stands for everything, made when all data is replaced by a save file. */
+export const EVERYTHING = 'everything';
+
 /** "241:0-6" is the first half of page 241. */
 function partId(part: PagePart): string {
   return `${part.page}:${part.start}-${part.end}`;

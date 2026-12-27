@@ -13,7 +13,8 @@ import {
   setShortTermRevised,
   swapTodaysPortion,
 } from './actions';
-import { BackupError, clearEverything, createBackup, parseBackup, restoreBackup } from './backup';
+import { clearEverything } from './allRecords';
+import { BackupError, createBackup, parseBackup, restoreBackup } from './backup';
 import { db } from './database';
 import { answeredOn, loadAll } from './loadAll';
 import { updateSettings } from './settings';
@@ -93,6 +94,10 @@ describe('backup', () => {
     const badPart = structuredClone(good);
     badPart.data.memorisations[1].part.end = 13;
     expect(() => parseBackup(JSON.stringify(badPart))).toThrow('Record 2 in memorisations is damaged');
+
+    const badTime = structuredClone(good);
+    badTime.data.memorisations[0].updatedAt = 'yesterday';
+    expect(() => parseBackup(JSON.stringify(badTime))).toThrow('Record 1 in memorisations is damaged');
 
     const missingTable = structuredClone(good) as unknown as { data: Record<string, unknown> };
     delete missingTable.data.revisions;

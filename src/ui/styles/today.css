@@ -56,3 +56,19 @@
 .portion-summary .surah-tiles {
   margin-top: 6px;
 }
+
+/* Slightly smaller words, so both fit on one line on a phone. */
+.today-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: var(--text-small);
+}
+
+.today-footer p {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}

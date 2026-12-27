@@ -8,3 +8,9 @@ export const DEFAULT_MEMORISING_DIRECTION = 'forwards' as const;
 
 /** Light or dark colours: follow the device by default. */
 export const DEFAULT_THEME = 'system' as const;
+
+/**
+ * What this app's files are called. The test app has its own name, so if both
+ * save to the same folder, test data can never be merged into the real data.
+ */
+export const SAVE_NAME = import.meta.env.VITE_IS_TEST_APP === 'yes' ? 'quran-tracker-test' : 'quran-tracker';

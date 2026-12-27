@@ -7,6 +7,7 @@
 
 import type { LocalDate } from './dates';
 import type { PagePart } from './parts';
+import type { EVERYTHING } from './recordIds';
 
 /** What every stored record has, whichever table it is in. */
 export interface StoredRecord {
@@ -131,11 +132,14 @@ export interface Facts {
 /**
  * "This record was deleted then." Kept so that something deleted on one
  * device does not come back from another device or an older file.
+ *
+ * One special deletion, with `everything` as its id, table and record, says
+ * "all data was replaced then": anything last changed before it is gone.
  */
 export interface Deletion {
   /** The table and record together, see deletionId in recordIds.ts. */
   id: string;
-  table: TableName;
+  table: TableName | typeof EVERYTHING;
   recordId: string;
   deletedAt: string;
 }

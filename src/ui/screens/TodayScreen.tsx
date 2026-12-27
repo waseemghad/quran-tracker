@@ -5,15 +5,18 @@ import { buildTodayView } from '../../logic/today';
 import { displayDate } from '../displayDate';
 import { LongTermSection } from '../components/LongTermSection';
 import { MemorisationSection } from '../components/MemorisationSection';
+import { SaveProgressButton } from '../components/SaveProgressButton';
 import { ShortTermSection } from '../components/ShortTermSection';
+import type { SaveProgress } from '../useSaveProgress';
 
 interface Props {
   today: LocalDate;
   data: StoredData;
+  progress: SaveProgress;
   onOpenSetup: () => void;
 }
 
-export function TodayScreen({ today, data, onOpenSetup }: Props) {
+export function TodayScreen({ today, data, progress, onOpenSetup }: Props) {
   const view = buildTodayView(today, data.facts, data.settings, answeredOn(today, data));
 
   return (
@@ -39,13 +42,19 @@ export function TodayScreen({ today, data, onOpenSetup }: Props) {
       <ShortTermSection view={view} />
       <LongTermSection view={view} />
 
-      {view.hasAnyMemorised && (
-        <p className="footer-link">
+      <footer className="today-footer">
+        <SaveProgressButton progress={progress} look="secondary" />
+        {view.hasAnyMemorised && (
           <button className="link" onClick={onOpenSetup}>
             Add pages I already know
           </button>
-        </p>
-      )}
+        )}
+        {progress.message && (
+          <p className="muted" role="status">
+            {progress.message}
+          </p>
+        )}
+      </footer>
     </main>
   );
 }

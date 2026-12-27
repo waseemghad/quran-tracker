@@ -18,7 +18,7 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - `src/quran/`: Quran data (generated JSON plus `quran.ts` accessors). Only `quran.ts` reads the JSON.
 - `src/logic/`: pure scheduling functions. No React, no database, no clock: today's date is always passed in.
 - `src/db/`: Dexie (IndexedDB) schema, `actions/` (one function per change), `records.ts` (the only place
-  records are written or removed), backup export/import.
+  a single record is written or removed), `allRecords.ts` (merging or replacing everything), save files and backups.
 - `src/ui/`: React screens and components. Tabs: Today, Progress, History, Portions, Settings.
   Styles are in `src/ui/styles/`; every colour is in `colours.css` and every animation in `motion.css`.
 - `src/config.ts`: changeable defaults (short-term days, direction). Never hardcode them elsewhere.
@@ -47,6 +47,12 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - Record ids are built from the fact (`src/logic/recordIds.ts`) so two devices make the same id; only custom
   portions have random ids. Every save goes through `saveRecord` and every delete through `removeRecord`,
   which stamp `updatedAt` and remember deletions.
+- Two sets of records are only ever put together by `mergeRecords` (`src/logic/merge.ts`): record by record, newest
+  change wins, and the result must not depend on which side is which. Overlapping memorisations are left as they are;
+  `pageStatus.ts` settles them. Replacing everything goes through `replaceRecords`, whose `everything` deletion makes
+  the other device follow.
+- What belongs to one device (the save folder, later the sync code) goes in `src/db/device.ts`, a separate database,
+  so it can never be in a save file, a merge or a commit. Preview builds name their files `quran-tracker-test-…`.
 - `src/logic/upgradeVersion1.ts` and its types describe data on real devices: never change them.
 - Dates are local `YYYY-MM-DD` strings (`src/logic/dates.ts`), never timestamps. `recordedAt` timestamps
   only order records made on the same date.
@@ -58,6 +64,7 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   `src/db/backup.ts` and convert older files in `readData`.
 - Prefer clear, ordinary code with descriptive names and small functions; comment the why.
 - Don't add features that weren't asked for. Not now: audio, Quran text, notifications, accounts, sync.
-- The repository is private. Never commit secrets or backup files (`*.backup.json`, `quran-tracker-backup*.json`, `quran-tracker-save*.json`).
+- The repository is private. Never commit secrets or backup files (`*.backup.json`, `quran-tracker-backup*.json`, `quran-tracker-save*.json`,
+  `quran-tracker-test*.json`).
 - Test in the browser on a separate port (`quran-tracker-test` in `.claude/launch.json`, port 5179) so the
   user's own data on port 5173 is never touched.

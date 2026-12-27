@@ -2,7 +2,8 @@
 // here means every change is stamped with its time and every deletion is
 // remembered, which is what lets two devices be put together correctly.
 
-import { deletionId } from '../logic/recordIds';
+import { deletionId, EVERYTHING } from '../logic/recordIds';
+import { stampAfter } from '../logic/timestamps';
 import type { AllRecords, TableName } from '../logic/types';
 import { db } from './database';
 
@@ -21,7 +22,8 @@ export async function saveRecord<Name extends TableName>(
   await change(async () => {
     const previous = (await db.table(table).get(record.id)) as RecordIn<Name> | undefined;
     const deletion = await db.deletions.get(deletionId(table, record.id));
-    const updatedAt = timeAfter(previous?.updatedAt ?? deletion?.deletedAt);
+    const replacement = await db.deletions.get(EVERYTHING);
+    const updatedAt = stampAfter(previous?.updatedAt ?? deletion?.deletedAt ?? replacement?.deletedAt, now());
     await db.table(table).put({ ...record, updatedAt });
     await db.deletions.delete(deletionId(table, record.id));
   });
@@ -32,22 +34,11 @@ export async function removeRecord(table: TableName, recordId: string): Promise<
     const previous = (await db.table(table).get(recordId)) as { updatedAt: string } | undefined;
     if (!previous) return;
     await db.table(table).delete(recordId);
-    await db.deletions.put({ id: deletionId(table, recordId), table, recordId, deletedAt: timeAfter(previous.updatedAt) });
+    await db.deletions.put({ id: deletionId(table, recordId), table, recordId, deletedAt: stampAfter(previous.updatedAt, now()) });
   });
 }
 
 /** Only used to order records made on the same date, never for day logic. */
 export function now(): string {
   return new Date().toISOString();
-}
-
-/**
- * The time now, but always later than the change being replaced. The newest
- * change wins, so without this a device whose clock had once run fast could
- * have its next edit ignored.
- */
-function timeAfter(previous: string | undefined): string {
-  const current = now();
-  if (!previous || current > previous) return current;
-  return new Date(new Date(previous).getTime() + 1).toISOString();
 }

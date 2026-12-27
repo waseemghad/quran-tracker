@@ -3,14 +3,15 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: version 2, phase 3.** Version 1 (`PROMPT.md`) is complete and
+**Status: version 2, phase 4.** Version 1 (`PROMPT.md`) is complete and
 tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
 branch. Phase 1 changed how the app stores and works things out: everything is
 now measured in parts of a page. Phase 2 lets you use those parts on every
 screen: when memorising, revising and correcting something by hand. Portions
 are chosen in whole pages, or as a quarter, half or three quarters of a juz.
 Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
-tiles, and more compact screens.
+tiles, and more compact screens. Phase 4 adds the save file: "Save progress", and
+merging two devices' records without losing anything from either.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -51,6 +52,8 @@ facts on the device and hands them to the screens.
 | `src/logic/juzParts.ts` | Quarters, halves and three quarters of a juz, always in whole pages. |
 | `src/logic/pageRanges.ts` | Ranges that can start and end partway through a page, such as page 440 to the first half of 446. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
+| `src/logic/merge.ts` | Puts two sets of records together, and works out what to store when everything is replaced. Used for the save file now and the cloud later. |
+| `src/logic/timestamps.ts` | The moments records were changed, which decide what is newest. |
 | `src/logic/settings.ts` | The settings' defaults, and putting saved changes on top of them. |
 | `src/logic/upgradeVersion1.ts` | Converts version 1 data to version 2, for both the database and old backup files. |
 | `src/logic/progress.ts` | Pages memorised overall and per juz. |
@@ -60,6 +63,9 @@ facts on the device and hands them to the screens.
 | `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
 | `src/db/actions/` | Every change the app can make, one function each, grouped by area: `memorisation.ts`, `shortTerm.ts`, `longTerm.ts`, `portions.ts`. |
 | `src/db/records.ts` | The only two ways a record changes: saved or removed. Stamps every change with its time and remembers every deletion. |
+| `src/db/allRecords.ts` | Everything at once: read it, merge other data into it, or replace it. |
+| `src/db/saveFolder.ts` | The save file in a chosen folder: merges in what is there, keeps the save before, writes the new one. |
+| `src/db/device.ts` | What belongs to this device only, such as the chosen folder. A separate database, so it can never end up in a save file. |
 | `src/db/loadAll.ts` | Reads every table at once for the screens. |
 | `src/db/settings.ts` | Loading and saving settings. |
 | `src/main.tsx` | Starts React. |
@@ -86,8 +92,11 @@ facts on the device and hands them to the screens.
 | `src/ui/components/Icons.tsx` | The drawings above the tab names. |
 | `src/ui/displayDate.ts` | Dates as words: "Tuesday 15 December 2026", or "15 Dec" where space is short. |
 | `src/ui/screens/SettingsScreen.tsx` | The list of settings. Each card is its own file in `src/ui/components/settings/`. |
+| `src/ui/useSaveProgress.ts` | "Save progress": picks between the folder and handing over a file, and merges in the folder's file when the app opens. |
+| `src/ui/giveFile.ts` | Hands over a file with the share sheet, or as a download. |
+| `src/ui/components/settings/LoadSaveFile.tsx` | "Load a save file", and the question whether to merge or replace. |
 | `src/ui/theme.ts` | Applies light, dark or the device's setting (Settings → Appearance). |
-| `src/db/backup.ts` | Backup files: create, read, restore. Has its own version number. |
+| `src/db/backup.ts` | Save files and backups, which are the same kind of file: create, read, restore. Has its own version number. |
 | `src/db/backupChecks.ts` | Checks every record in a backup file before it is used. |
 | `src/db/fixtures/` | Made-up version 1 data, and what version 1 showed for it. The upgrade tests compare against these. |
 | `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
@@ -168,12 +177,39 @@ just before the first portion that starts after it in the Quran.
 that are hidden. Moving a portion takes it out of that list and puts it
 just before (or after) the neighbour you can see, so nothing else moves.
 
-**Backups.** A backup file holds every table plus `backupVersion`. On
-import, `parseBackup` checks the file is ours, is not from a newer version,
-and that every record looks right (valid pages, dates and kinds) before
-anything is replaced, so a wrong file can't damage your data. A newer app can
-still read older backups: `readData` checks the file as the version that
-wrote it, then converts it.
+**Save files and backups.** Both are the same file: every table plus
+`backupVersion`. The save file always has the same name, so each save takes the
+place of the last; a backup has the date in its name. When one is loaded,
+`parseBackup` checks the file is ours, is not from a newer version, and that
+every record looks right (valid pages, dates and kinds) before anything is
+changed, so a wrong file can't damage your data. A newer app can still read
+older files: `readData` checks the file as the version that wrote it, then
+converts it.
+
+**Merging.** `mergeRecords` takes two sets of records and goes through them id by
+id. If only one side has a record, it is kept. If both do, the one changed last
+wins. A deletion counts as a change, so something you delete on the phone stays
+deleted when the laptop still has it. Because ids are built from the facts, the
+same tick on both devices is simply the same record. Merging again, or the other
+way round, gives the same result; the tests check this with thousands of made-up
+devices.
+
+Two records can be equally new, because version 1 did not note when you corrected
+a date. Then the side that was used most recently is believed.
+
+**Replacing.** "Replace everything" stores the records from the file as the newest
+change of all, plus one special deletion called `everything`: "all that was
+recorded before this moment is gone". When the other device merges, it follows,
+even for records this device never knew about. Without that marker, they would
+all come back. A backup is always saved first.
+
+**Save progress.** In Chrome on a Mac, the browser can remember a folder. The
+button reads the file already there, merges it in (the other device may have saved
+it), keeps it as `quran-tracker-save-previous.json`, and writes the new
+`quran-tracker-save.json`. When the app opens, it merges in the file from the
+folder too, if Chrome still allows it without asking. An iPhone can't open
+folders, so there the button opens the share sheet with the file. The test app
+calls its files `quran-tracker-test-…`, so its data can never be merged into yours.
 
 **Upgrading from version 1.** The first time version 2 opens on a device,
 Dexie sees a version 1 database and runs `convertVersion1Tables` in

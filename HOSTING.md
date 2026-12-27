@@ -56,10 +56,11 @@ and publish directory `dist`.
 Once installed, it works offline. When a new version is deployed, it updates
 itself the next time you open it with a connection.
 
-**Each device has its own data.** To move to a new phone, go to
-**Settings → Save a backup file** on the old one, then **Restore from a
-backup** on the new one. Back up now and then anyway. Backup files contain
-your records, so they are never committed (see `.gitignore`).
+**Each device has its own data.** To bring two together, or to move to a new
+phone, press **Save progress** on one and use **Settings → Load a save file** on
+the other. If both have data, choose **Merge** to keep what is in both. Save now
+and then anyway, as a backup. Save files and backups contain your records, so they
+are never committed (see `.gitignore`).
 
 **Safari note:** Safari may delete a website's data after weeks without a
 visit. Adding the app to the Home Screen avoids this, and the app also asks
