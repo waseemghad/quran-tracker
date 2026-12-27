@@ -46,6 +46,7 @@ export function mergeRecords(ours: AllRecords, theirs: AllRecords): AllRecords {
     customPortions: mergeTable('customPortions', ours.customPortions, theirs.customPortions),
     loopStarts: mergeTable('loopStarts', ours.loopStarts, theirs.loopStarts),
     dailyAnswers: mergeTable('dailyAnswers', ours.dailyAnswers, theirs.dailyAnswers),
+    breakDays: mergeTable('breakDays', ours.breakDays ?? [], theirs.breakDays ?? []),
     settings: mergeTable('settings', ours.settings, theirs.settings),
     // A deletion has done its job once the record was made again, or once a
     // later replacement covers it.
@@ -72,6 +73,7 @@ export function replaceRecords(current: AllRecords, chosen: AllRecords, now: str
     customPortions: restamp(chosen.customPortions),
     loopStarts: restamp(chosen.loopStarts),
     dailyAnswers: restamp(chosen.dailyAnswers),
+    breakDays: restamp(chosen.breakDays ?? []),
     settings: restamp(chosen.settings),
     deletions: [{ id: EVERYTHING, table: EVERYTHING, recordId: EVERYTHING, deletedAt: replacedAt }],
   };
@@ -86,7 +88,7 @@ export function followsReplacement(ours: AllRecords, theirs: AllRecords): boolea
   return theirTime > replacedAtOf(ours) && factsIn(ours).some((record) => record.updatedAt <= theirTime);
 }
 
-/** True if nothing about memorising or revising is recorded. Settings and daily answers do not count. */
+/** True if nothing about memorising or revising is recorded. Settings, break days and daily answers do not count. */
 export function isEmpty(records: AllRecords): boolean {
   return factsIn(records).length === 0;
 }
@@ -106,7 +108,7 @@ function replacedAtOf(records: AllRecords): string {
 
 function changeTimes(records: AllRecords): string[] {
   return [
-    ...[...factsIn(records), ...records.dailyAnswers, ...records.settings].map((record) => record.updatedAt),
+    ...[...factsIn(records), ...records.dailyAnswers, ...(records.breakDays ?? []), ...records.settings].map((record) => record.updatedAt),
     ...records.deletions.map((deletion) => deletion.deletedAt),
   ];
 }

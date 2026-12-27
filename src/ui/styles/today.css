@@ -57,6 +57,19 @@
   margin-top: 6px;
 }
 
+/* What is next, and a small button beside it, or under it where there is no room. */
+.break-day {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.break-day p {
+  margin: 0;
+}
+
 /* Slightly smaller words, so both fit on one line on a phone. */
 .today-footer {
   display: flex;

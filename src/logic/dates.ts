@@ -36,6 +36,11 @@ export function addDays(date: LocalDate, days: number): LocalDate {
   return formatUtcDate(new Date(parseAsUtc(date).getTime() + days * MILLISECONDS_PER_DAY));
 }
 
+/** 0 is Sunday, 6 is Saturday. */
+export function weekdayOf(date: LocalDate): number {
+  return parseAsUtc(date).getUTCDay();
+}
+
 /** Whole days from `from` to `to` (negative if `to` is earlier). */
 export function daysBetween(from: LocalDate, to: LocalDate): number {
   return Math.round((parseAsUtc(to).getTime() - parseAsUtc(from).getTime()) / MILLISECONDS_PER_DAY);

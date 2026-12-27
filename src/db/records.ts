@@ -7,7 +7,7 @@ import { stampAfter } from '../logic/timestamps';
 import type { AllRecords, TableName } from '../logic/types';
 import { db } from './database';
 
-type RecordIn<Name extends TableName> = AllRecords[Name][number];
+type RecordIn<Name extends TableName> = NonNullable<AllRecords[Name]>[number];
 
 /** Runs several changes together: either all of them are saved, or none. */
 export function change<Result>(work: () => Promise<Result>): Promise<Result> {

@@ -3,7 +3,7 @@
 import type { LocalDate } from './dates';
 import { partStatusesOn, type PartStatus } from './pageStatus';
 import { wholePage, wholePages, type PagePart } from './parts';
-import type { AllRecords, CustomPortion, Facts, LoopStart, Memorisation, RevisionRecord, ShortTermEvent } from './types';
+import type { AllRecords, BreakDayChange, CustomPortion, Facts, LoopStart, Memorisation, RevisionRecord, ShortTermEvent } from './types';
 
 let counter = 0;
 const nextId = () => `id-${++counter}`;
@@ -32,7 +32,7 @@ export function emptyFacts(): Facts {
 
 /** An app nobody has used yet. */
 export function noRecords(): AllRecords {
-  return { ...emptyFacts(), dailyAnswers: [], settings: [], deletions: [] };
+  return { ...emptyFacts(), dailyAnswers: [], breakDays: [], settings: [], deletions: [] };
 }
 
 export function memorised(page: number | PagePart, date: LocalDate | null): Memorisation {
@@ -66,6 +66,11 @@ export function loopStart(
   reason: LoopStart['reason'] = 'setup',
 ): LoopStart {
   return { id: nextId(), date, portionId, parts: wholePages(pages), reason, ...stamps() };
+}
+
+/** From `date`, these weekdays are breaks (0 is Sunday). */
+export function breakDaysFrom(date: LocalDate, weekdays: number[]): BreakDayChange {
+  return { id: date, date, weekdays, updatedAt: nextTimestamp() };
 }
 
 export function range(first: number, last: number): number[] {

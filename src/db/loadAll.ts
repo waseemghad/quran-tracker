@@ -12,18 +12,19 @@ export interface StoredData {
 /** Everything the screens need, read in one go so it is consistent. */
 export async function loadAll(): Promise<StoredData> {
   return db.transaction('r', db.tables, async () => {
-    const [memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings] =
+    const [memorisations, shortTermEvents, revisions, customPortions, loopStarts, breakDays, dailyAnswers, settings] =
       await Promise.all([
         db.memorisations.toArray(),
         db.shortTermEvents.toArray(),
         db.revisions.toArray(),
         db.customPortions.toArray(),
         db.loopStarts.toArray(),
+        db.breakDays.toArray(),
         db.dailyAnswers.toArray(),
         loadSettings(),
       ]);
     return {
-      facts: { memorisations, shortTermEvents, revisions, customPortions, loopStarts },
+      facts: { memorisations, shortTermEvents, revisions, customPortions, loopStarts, breakDays },
       settings,
       dailyAnswers,
     };

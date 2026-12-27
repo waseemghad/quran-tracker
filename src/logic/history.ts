@@ -1,6 +1,7 @@
 // The History screen: what happened on each day, worked out from the facts.
 // "Missed" is never stored; it is the absence of a revision on a day one was due.
 
+import { isBreakDay } from './breakDays';
 import { addDays, datesInRange, type LocalDate } from './dates';
 import { activeShortTermPeriod, piecesOf, statusOn } from './pageStatus';
 import { joinParts, subtractParts, type PagePart } from './parts';
@@ -24,6 +25,8 @@ export interface HistoryDay {
   shortTermMissed: PagePart[];
   /** True if long-term revision was due (something was in the loop) but nothing was completed. */
   longTermMissed: boolean;
+  /** The same, but on a break day, so nothing was missed. */
+  longTermBreak: boolean;
   /** What finished short-term revision that day (the last of its days). */
   finishedShortTerm: PagePart[];
 }
@@ -86,11 +89,12 @@ export function buildHistory(facts: Facts, options: HistoryOptions): HistoryDay[
 
     // Whether long-term was due depends on the whole loop, not one juz, so
     // it is only shown when History is not filtered.
-    const longTermMissed =
+    const longTermWaiting =
       juzFilter === null &&
-      canBeMissed &&
+      date >= trackingStart &&
       longTermToday.length === 0 &&
       allPieces.some((piece) => statusOn(piece, date).kind === 'long-term');
+    const breakDay = isBreakDay(date, facts.breakDays);
 
     const day: HistoryDay = {
       date,
@@ -98,7 +102,8 @@ export function buildHistory(facts: Facts, options: HistoryOptions): HistoryDay[
       shortTermRevised,
       longTermRevised,
       shortTermMissed,
-      longTermMissed,
+      longTermMissed: longTermWaiting && canBeMissed && !breakDay,
+      longTermBreak: longTermWaiting && breakDay,
       finishedShortTerm: joinParts(
         pieces.filter((piece) => piece.shortTermPeriods.some((period) => period.endDate === date)).map((piece) => piece.part),
       ),
@@ -106,7 +111,7 @@ export function buildHistory(facts: Facts, options: HistoryOptions): HistoryDay[
 
     const hasAnything =
       day.memorised.length + day.shortTermRevised.length + day.longTermRevised.length +
-        day.shortTermMissed.length + day.finishedShortTerm.length > 0 || day.longTermMissed;
+        day.shortTermMissed.length + day.finishedShortTerm.length > 0 || day.longTermMissed || day.longTermBreak;
     if (hasAnything) days.push(day);
   }
   return days;

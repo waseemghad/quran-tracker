@@ -96,6 +96,17 @@ export interface DailyAnswer extends StoredRecord {
   answer: 'yes' | 'not-yet';
 }
 
+/**
+ * "From this date, these weekdays have no long-term revision." Each change is
+ * its own record, so days before it keep the break days they had. Its id is
+ * its date.
+ */
+export interface BreakDayChange extends StoredRecord {
+  date: LocalDate;
+  /** 0 is Sunday, 6 is Saturday. Empty when there are no break days any more. */
+  weekdays: number[];
+}
+
 export type MemorisingDirection = 'forwards' | 'backwards';
 
 /** "system" follows the device's light or dark mode. */
@@ -127,6 +138,8 @@ export interface Facts {
   revisions: RevisionRecord[];
   customPortions: CustomPortion[];
   loopStarts: LoopStart[];
+  /** Missing in data from before break days existed. */
+  breakDays?: BreakDayChange[];
 }
 
 /**

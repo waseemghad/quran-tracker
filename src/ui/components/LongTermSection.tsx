@@ -3,11 +3,13 @@ import { completeLongTermPortion, swapTodaysPortion, undoSwap } from '../../db/a
 import { describeParts } from '../../logic/format';
 import type { Portion } from '../../logic/portions';
 import type { TodayView } from '../../logic/today';
+import { dayAhead } from '../displayDate';
 import { JobCard } from './JobCard';
 import { PortionSurahs } from './PortionSurahs';
 
 export function LongTermSection({ view }: { view: TodayView }) {
   const [choosingSwap, setChoosingSwap] = useState(false);
+  const [revisingAnyway, setRevisingAnyway] = useState(false);
   const loop = view.loop;
 
   if (!loop) {
@@ -18,21 +20,47 @@ export function LongTermSection({ view }: { view: TodayView }) {
     );
   }
 
+  const nextDay = dayAhead(view.nextRevisionDay, view.date);
+
+  if (view.isBreakDay && !loop.doneToday && !revisingAnyway) {
+    return (
+      <JobCard job="long-term" title="Long-term revision">
+        <div className="break-day">
+          <p>
+            Break day. {loop.portion.name} is next, {nextDay}.
+          </p>
+          <button className="secondary" onClick={() => setRevisingAnyway(true)}>
+            Revise anyway
+          </button>
+        </div>
+      </JobCard>
+    );
+  }
+
+  const breakTomorrow = loop.doneToday && nextDay !== 'tomorrow';
+
   async function swapTo(portion: Portion) {
     await swapTodaysPortion(view.date, portion);
     setChoosingSwap(false);
   }
 
   return (
-    <JobCard job="long-term" title="Long-term revision" finished={loop.doneToday ? loop.portion.name : null}>
+    <JobCard
+      job="long-term"
+      title="Long-term revision"
+      finished={loop.doneToday ? loop.portion.name : null}
+      note={breakTomorrow ? `Tomorrow is a break day. ${loop.next.name} is next, ${nextDay}.` : null}
+    >
       <PortionSummary portion={loop.portion} />
       <p className="loop-place muted small">
         <span>
           Portion {loop.position} of {loop.total}
         </span>
-        <span>
-          {loop.doneToday ? 'Tomorrow' : 'Next'}: {loop.next.name}
-        </span>
+        {!breakTomorrow && (
+          <span>
+            {loop.doneToday ? 'Tomorrow' : 'Next'}: {loop.next.name}
+          </span>
+        )}
       </p>
 
       {loop.doneToday ? null : choosingSwap ? (

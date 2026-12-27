@@ -1,6 +1,7 @@
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
 import { AppearanceSettings } from '../components/settings/AppearanceSettings';
+import { BreakDaySettings } from '../components/settings/BreakDaySettings';
 import { DirectionSettings } from '../components/settings/DirectionSettings';
 import { SaveSettings } from '../components/settings/SaveSettings';
 import { ShortTermSettings } from '../components/settings/ShortTermSettings';
@@ -28,6 +29,7 @@ export function SettingsScreen({ today, data, progress, sync, onOpenSetup }: Pro
       <AppearanceSettings settings={settings} />
       <DirectionSettings settings={settings} />
       <ShortTermSettings settings={settings} />
+      <BreakDaySettings today={today} changes={data.facts.breakDays} />
 
       <section className="card">
         <h2>Pages I already know</h2>

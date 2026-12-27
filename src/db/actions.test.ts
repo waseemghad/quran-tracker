@@ -18,6 +18,7 @@ import {
   answerNotYet,
   completeLongTermPortion,
   recordMemorised,
+  setBreakDay,
   setLoopStart,
   setShortTermRevised,
   swapTodaysPortion,
@@ -282,5 +283,21 @@ describe('records that can be matched between devices', () => {
     const [change] = await db.shortTermEvents.toArray();
     await deleteShortTermChange(change.id);
     expect((await todayView('2026-07-02')).shortTerm).toEqual([]);
+  });
+});
+
+describe('break days', () => {
+  const saved = async () => (await db.breakDays.toArray()).map(({ date, weekdays }) => [date, weekdays]);
+
+  it('saves each change with the date it starts from, once a day', async () => {
+    await setBreakDay('2027-01-01', 0, true);
+    await setBreakDay('2027-01-04', 0, false);
+    await setBreakDay('2027-01-04', 5, true);
+    expect(await saved()).toEqual([['2027-01-01', [0]], ['2027-01-04', [5]]]);
+  });
+
+  it('never lets all seven days be break days', async () => {
+    for (let weekday = 0; weekday < 7; weekday++) await setBreakDay('2027-01-01', weekday, true);
+    expect(await saved()).toEqual([['2027-01-01', [0, 1, 2, 3, 4, 5]]]);
   });
 });

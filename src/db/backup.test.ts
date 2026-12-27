@@ -10,6 +10,7 @@ import {
   completeLongTermPortion,
   createCustomPortion,
   recordMemorised,
+  setBreakDay,
   setShortTermRevised,
   swapTodaysPortion,
 } from './actions';
@@ -34,6 +35,7 @@ async function fillWithData() {
   await setShortTermRevised('2026-03-13', [firstHalf(242)], false); // leaves a remembered deletion
   await addShortTermChange(wholePage(5), '2026-03-14', 'add');
   await createCustomPortion('Yasin and As-Saffat', { juzs: [], surahs: [36, 37], parts: [firstHalf(453)] });
+  await setBreakDay('2026-03-14', 5, true);
   await updateSettings({ direction: 'backwards', shortTermDays: 10 });
   let view = buildTodayView('2026-03-14', (await loadAll()).facts, (await loadAll()).settings, false);
   await completeLongTermPortion('2026-03-14', view.loop!.portion);
@@ -58,7 +60,7 @@ describe('backup', () => {
       [...list].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
 
     expect(after.settings).toEqual(before.settings);
-    for (const table of ['memorisations', 'shortTermEvents', 'revisions', 'customPortions', 'loopStarts'] as const) {
+    for (const table of ['memorisations', 'shortTermEvents', 'revisions', 'customPortions', 'loopStarts', 'breakDays'] as const) {
       expect(sortById(after.facts[table] as object[])).toEqual(sortById(before.facts[table] as object[]));
     }
     expect(sortById(after.dailyAnswers)).toEqual(sortById(before.dailyAnswers));
@@ -75,7 +77,7 @@ describe('backup', () => {
 
   it('includes a version number', async () => {
     const backup = await createBackup();
-    expect(backup.backupVersion).toBe(2);
+    expect(backup.backupVersion).toBe(3);
     expect(backup.app).toBe('quran-tracker');
   });
 
@@ -104,6 +106,23 @@ describe('backup', () => {
     expect(() => parseBackup(JSON.stringify(missingTable))).toThrow('missing its revisions');
 
     expect(await db.memorisations.count()).toBe(3);
+  });
+
+  it('loads a version 2 file, from before break days, with none set', async () => {
+    await fillWithData();
+    const { data, ...file } = await createBackup();
+    const { breakDays, ...version2Data } = data;
+    expect(breakDays).toHaveLength(1);
+    await clearEverything();
+    await restoreBackup(parseBackup(JSON.stringify({ ...file, backupVersion: 2, data: version2Data })));
+    expect((await createBackup()).data).toEqual({ ...version2Data, breakDays: [] });
+  });
+
+  it('refuses break days on all seven days, which would leave no day to revise', async () => {
+    await setBreakDay('2026-03-14', 5, true);
+    const file = await createBackup();
+    file.data.breakDays![0].weekdays = [0, 1, 2, 3, 4, 5, 6];
+    expect(() => parseBackup(JSON.stringify(file))).toThrow('Record 1 in breakDays is damaged');
   });
 
   it('checks a version 1 file before converting it', () => {

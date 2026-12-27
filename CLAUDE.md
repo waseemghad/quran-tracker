@@ -31,7 +31,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 
 - Keep the three layers separate: Quran data → logic → UI. The database only stores and loads.
 - **Store facts, not conclusions.** Store memorisations (date or null), short-term add/remove events,
-  revision records, custom portion selections, loop starts (setup or swap), daily answers, and settings.
+  revision records, custom portion selections, loop starts (setup or swap), daily answers,
+  break day changes, and settings.
   Short-term/long-term status, due pages, "missed" and the loop's place are always calculated.
 - **Everything is measured in parts of a page** (`src/logic/parts.ts`): page, start and end in twelfths. A whole
   page is 0 to 12, never a special case. A status belongs to a piece of a page, not to a page.
@@ -69,6 +70,10 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - The loop's place is found from the latest completion (go to the next portion) or loop start (be at that
   portion), by portion id, never by position number. A swap is a loop start with `reason: 'swap'`;
   swapping back deletes it.
+- Break days (`src/logic/breakDays.ts`) affect long-term revision only, and only what is shown and what counts as missed:
+  `loop.ts` must never use them. Each change is a record with the date it starts from, so past days never change. They are a
+  small extra, so keep their wording short and off screens that don't need it. `Facts.breakDays` is optional because
+  version 1 data, which must not change, has none.
 - Database changes: add a new `this.version(n)` block in `src/db/database.ts` (with `.upgrade()` if
   needed); never edit a released version. If the backup shape changes, raise `BACKUP_VERSION` in
   `src/db/backup.ts` and convert older files in `readData`.

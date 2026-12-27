@@ -42,7 +42,7 @@ export function TodayScreen({ today, data, progress, sync, onOpenSetup }: Props)
         learned={data.facts.memorisations.map((record) => record.part)}
       />
       <ShortTermSection view={view} />
-      <LongTermSection view={view} />
+      <LongTermSection key={today} view={view} />
 
       <footer className="today-footer">
         <SaveProgressButton progress={progress} look="secondary" />

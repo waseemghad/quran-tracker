@@ -19,7 +19,7 @@ export function rowsOf(records: AllRecords): CloudRow[] {
   const { deletions, ...tables } = records;
   return [
     ...(Object.keys(tables) as TableName[]).flatMap((table) =>
-      tables[table].map((record) => ({ id: deletionId(table, record.id), content: asText(record) })),
+      (tables[table] ?? []).map((record) => ({ id: deletionId(table, record.id), content: asText(record) })),
     ),
     ...deletions.map((deletion) => ({ id: deletion.id, content: asText(deletion) })),
   ];
@@ -32,7 +32,7 @@ export function rowsOf(records: AllRecords): CloudRow[] {
  */
 export function recordsOf(rows: CloudRow[]): AllRecords {
   const records: AllRecords = {
-    memorisations: [], shortTermEvents: [], revisions: [], customPortions: [], loopStarts: [], dailyAnswers: [], settings: [], deletions: [],
+    memorisations: [], shortTermEvents: [], revisions: [], customPortions: [], loopStarts: [], dailyAnswers: [], breakDays: [], settings: [], deletions: [],
   };
   for (const row of rows) {
     const content = parse(row);

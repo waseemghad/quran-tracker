@@ -11,7 +11,7 @@ import { pagesOf, wholePage, wholePages } from '../logic/parts';
 import { shortTermRevisedOn } from '../logic/shortTerm';
 import type { AllRecords } from '../logic/types';
 import { pagesOfJuz } from '../quran/quran';
-import { addKnownParts, recordMemorised, setShortTermRevised } from './actions';
+import { addKnownParts, recordMemorised, setBreakDay, setShortTermRevised } from './actions';
 import { clearEverything, readAllRecords, replaceEverything, writeAllRecords } from './allRecords';
 import { looksLikeSyncCode, lookInCloud, SyncError, syncWithCloud } from './cloud';
 import { deviceStore, recallFromDevice, rememberOnDevice } from './device';
@@ -96,6 +96,17 @@ describe('syncing two devices', () => {
     await laptop.sync();
     await phone.sync();
     expect(shortTermRevisedOn(DAY, await phone.use(readAllRecords))).toEqual([]);
+  });
+
+  it('shares break days, keeping a change made on each', async () => {
+    const [phone, laptop] = [new Device(), new Device()];
+    await phone.use(() => setBreakDay('2027-01-01', 0, true));
+    await laptop.use(() => setBreakDay('2027-01-04', 5, true));
+    for (const device of [phone, laptop, phone]) await device.sync();
+    for (const device of [phone, laptop]) {
+      const { breakDays } = await device.use(readAllRecords);
+      expect(breakDays!.map(({ date, weekdays }) => [date, weekdays])).toEqual([['2027-01-01', [0]], ['2027-01-04', [5]]]);
+    }
   });
 
   it('syncs what was recorded offline once the connection returns', async () => {

@@ -28,6 +28,13 @@
   margin: 12px 0 0;
 }
 
+/* Two columns, so a week is not a long list. */
+.weekdays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 0;
+}
+
 /* How much is in a save file, beside how much is here. */
 .compare {
   display: grid;

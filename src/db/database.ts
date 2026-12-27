@@ -10,6 +10,7 @@
 
 import Dexie, { type EntityTable, type Transaction } from 'dexie';
 import type {
+  BreakDayChange,
   CustomPortion,
   DailyAnswer,
   Deletion,
@@ -30,6 +31,7 @@ export class TrackerDatabase extends Dexie {
   customPortions!: EntityTable<CustomPortion, 'id'>;
   loopStarts!: EntityTable<LoopStart, 'id'>;
   dailyAnswers!: EntityTable<DailyAnswer, 'date'>;
+  breakDays!: EntityTable<BreakDayChange, 'id'>;
   settings!: EntityTable<SettingRecord, 'id'>;
   deletions!: EntityTable<Deletion, 'id'>;
 
@@ -58,6 +60,9 @@ export class TrackerDatabase extends Dexie {
         deletions: 'id',
       })
       .upgrade(convertVersion1Tables);
+
+    // Version 3: break days. A new, empty table, so nothing needs converting.
+    this.version(3).stores({ breakDays: 'id' });
   }
 }
 

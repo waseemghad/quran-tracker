@@ -14,6 +14,7 @@ export async function readAllRecords(): Promise<AllRecords> {
     customPortions: await db.customPortions.toArray(),
     loopStarts: await db.loopStarts.toArray(),
     dailyAnswers: await db.dailyAnswers.toArray(),
+    breakDays: await db.breakDays.toArray(),
     settings: await db.settings.toArray(),
     deletions: await db.deletions.toArray(),
   }));
@@ -23,7 +24,7 @@ export async function readAllRecords(): Promise<AllRecords> {
 export async function writeAllRecords(records: AllRecords): Promise<void> {
   await change(async () => {
     await clearEverything();
-    for (const name of Object.keys(records) as (keyof AllRecords)[]) await db.table(name).bulkAdd(records[name]);
+    for (const name of Object.keys(records) as (keyof AllRecords)[]) await db.table(name).bulkAdd(records[name] ?? []);
   });
 }
 

@@ -1,6 +1,7 @@
 // Checks that what is read from a backup file really is backup data, record
 // by record, so a broken or unrelated file never reaches the database.
 
+import { MOST_BREAK_DAYS } from '../logic/breakDays';
 import { isLocalDate } from '../logic/dates';
 import { isPagePart } from '../logic/parts';
 import { EVERYTHING } from '../logic/recordIds';
@@ -45,9 +46,14 @@ const VERSION_1_CHECKS: Record<keyof Version1Data, Check> = {
   settings: (r) => r.id === 'settings' && (r.theme === undefined || isOneOf(r.theme, 'system', 'light', 'dark')),
 };
 
+const isWeekday = (value: unknown) => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 6;
+/** Never the whole week, or there would be no next day to revise on. */
+const isPartOfWeek = (value: unknown) => isListOf(value, isWeekday) && new Set(value as number[]).size <= MOST_BREAK_DAYS;
+
 const isStored: Check = (r) => isString(r.id) && isTimestamp(r.updatedAt);
 
 const CHECKS: Record<keyof AllRecords, Check> = {
+  breakDays: (r) => isStored(r) && isLocalDate(r.date) && isPartOfWeek(r.weekdays),
   memorisations: (r) => isStored(r) && isPagePart(r.part) && isDateOrNull(r.date),
   shortTermEvents: (r) => isStored(r) && isPagePart(r.part) && isLocalDate(r.date) && isOneOf(r.type, 'add', 'remove'),
   revisions: (r) =>

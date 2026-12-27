@@ -138,6 +138,11 @@ function HistoryDayCard({ day, onEdit }: { day: HistoryDay; onEdit: () => void }
             Missed
           </HistoryLine>
         )}
+        {day.longTermBreak && (
+          <HistoryLine job="long-term" label="Long-term">
+            Break day
+          </HistoryLine>
+        )}
         {day.finishedShortTerm.length > 0 && (
           <HistoryLine job="short-term" label="Finished short-term">
             <PageChips parts={day.finishedShortTerm} />

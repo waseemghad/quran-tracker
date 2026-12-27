@@ -23,7 +23,7 @@ export function PortionsScreen({ today, data }: Props) {
 
   const longTermParts = longTermPartsOn(today, facts, settings.shortTermDays);
   const allPortions = buildAllPortions(longTermParts, facts.customPortions, settings.portionOrder);
-  const loop = buildTodayView(today, facts, settings, answeredOn(today, data)).loop;
+  const { loop, isBreakDay } = buildTodayView(today, facts, settings, answeredOn(today, data));
   const memorising = portionBeingMemorised(allPortions, nextPartToMemorise(facts, settings));
   // Juz portions with nothing in long-term revision are left out, unless you
   // are memorising into them; custom portions always show.
@@ -90,7 +90,7 @@ export function PortionsScreen({ today, data }: Props) {
               key={portion.id}
               portion={portion}
               position={loopIds.includes(portion.id) ? loopIds.indexOf(portion.id) + 1 : null}
-              today={!isToday ? null : loop.doneToday ? 'done' : 'due'}
+              today={!isToday ? null : loop.doneToday ? 'done' : isBreakDay ? 'next' : 'due'}
               isMemorising={portion === memorising}
               brief={reordering}
             >

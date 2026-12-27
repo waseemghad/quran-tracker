@@ -97,6 +97,16 @@ describe('merging two devices', () => {
     }
   });
 
+  it('keeps break days changed on each, and the newest when both changed them on the same date', () => {
+    const change = (date: string, weekdays: number[], minute: number) => ({ id: date, date, weekdays, updatedAt: at(minute) });
+    const phone = records({ breakDays: [change('2027-01-01', [0], 1), change('2027-01-04', [5], 2)] });
+    const laptop = records({ breakDays: [change('2027-01-04', [6], 3)] });
+    const expected = [change('2027-01-01', [0], 1), change('2027-01-04', [6], 3)];
+    expect(mergeRecords(phone, laptop).breakDays).toEqual(expected);
+    expect(mergeRecords(laptop, phone).breakDays).toEqual(expected);
+    expect(replaceRecords(laptop, phone, at(9)).breakDays!.map(({ weekdays }) => weekdays)).toEqual([[0], [5]]);
+  });
+
   it('keeps a different setting changed on each', () => {
     const setting = (id: SettingRecord['id'], value: SettingRecord['value'], minute: number) => ({ id, value, updatedAt: at(minute) });
     const phone = records({ settings: [setting('direction', 'backwards', 1), setting('theme', 'dark', 1)] });

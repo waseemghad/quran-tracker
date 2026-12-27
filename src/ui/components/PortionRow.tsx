@@ -7,13 +7,16 @@ interface Props {
   portion: Portion;
   /** Its place in the loop, or null while it has nothing to revise. */
   position: number | null;
-  today: 'due' | 'done' | null;
+  /** 'next' when it is waiting but today is a break day. */
+  today: 'due' | 'done' | 'next' | null;
   isMemorising: boolean;
   /** Only the name and pages, to see more of the list while changing its order. */
   brief: boolean;
   /** The buttons at the end of the row. */
   children: ReactNode;
 }
+
+const TODAY_LABELS = { due: 'Today', done: 'Done today', next: 'Next' };
 
 /** One portion in the list: its name first, then its pages and surahs. */
 export function PortionRow({ portion, position, today, isMemorising, brief, children }: Props) {
@@ -24,7 +27,7 @@ export function PortionRow({ portion, position, today, isMemorising, brief, chil
       <div className="portion-main">
         <div className="line">
           <span className="page-title">{portion.name}</span>
-          {today && <span className="long-term job-label">{today === 'done' ? 'Done today' : 'Today'}</span>}
+          {today && <span className="long-term job-label">{TODAY_LABELS[today]}</span>}
           {isMemorising && <span className="memorise job-label">Memorising</span>}
           <span className="muted small">
             {portion.parts.length > 0 ? describeParts(portion.parts) : 'Nothing to revise yet'}

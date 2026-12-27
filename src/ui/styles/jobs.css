@@ -117,6 +117,11 @@
   transform: rotate(-135deg);
 }
 
+/* In line with the words above it, past the tick. */
+.finished-note {
+  margin: -6px 0 12px 32px;
+}
+
 .reopened {
   padding-bottom: 14px;
 }

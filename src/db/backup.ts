@@ -18,7 +18,7 @@ export class NewerVersionError extends BackupError {}
  * The backup file format version. Raise it only if the file's shape changes,
  * and teach `readData` to convert older files, so old backups still load.
  */
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 const APP_NAME = 'quran-tracker';
 
 export interface BackupFile {
@@ -82,10 +82,12 @@ function readData(version: number, data: unknown): AllRecords {
     checkVersion1Data(data);
     return upgradeVersion1(data);
   }
+  // Version 2 files are from before break days, so they have none.
+  if (version === 2 && isObject(data)) data = { ...data, breakDays: [] };
   checkData(data);
   // Only the known tables, so nothing unexpected in a file reaches the database.
-  const { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings, deletions } = data;
-  return { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, settings, deletions };
+  const { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, breakDays, settings, deletions } = data;
+  return { memorisations, shortTermEvents, revisions, customPortions, loopStarts, dailyAnswers, breakDays, settings, deletions };
 }
 
 /** The save file's name never changes, so each save takes the place of the one before. */

@@ -1,6 +1,7 @@
 // Everything the Today screen shows, worked out in one place from the facts
 // and today's date. Keeping it here (not in the screen) means it can be tested.
 
+import { isBreakDay, nextRevisionDay } from './breakDays';
 import type { LocalDate } from './dates';
 import { loopStateOn, type LoopState } from './loop';
 import { nextPartToMemorise } from './nextPage';
@@ -20,6 +21,10 @@ export interface TodayView {
   shortTerm: ShortTermItem[];
   shortTermSummary: string;
   loop: LoopState | null;
+  /** No long-term revision today, unless I choose to. */
+  isBreakDay: boolean;
+  /** The next day after today that is not a break day. */
+  nextRevisionDay: LocalDate;
   /** The loop's portions in order, for choosing a swap. */
   loopPortions: Portion[];
 }
@@ -43,6 +48,8 @@ export function buildTodayView(date: LocalDate, facts: Facts, settings: Settings
     shortTerm,
     shortTermSummary: describeShortTerm(shortTerm),
     loop: loopStateOn(date, facts, loopPortions, allPortions),
+    isBreakDay: isBreakDay(date, facts.breakDays),
+    nextRevisionDay: nextRevisionDay(date, facts.breakDays),
     loopPortions,
   };
 }

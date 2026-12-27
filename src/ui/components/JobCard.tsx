@@ -6,13 +6,15 @@ interface Props {
   title: string;
   /** What was finished, such as "5 pages". Null while there is work left. */
   finished?: string | null;
+  /** A line to keep in sight under a finished card. */
+  note?: string | null;
   /** Something small beside the heading. */
   aside?: ReactNode;
   children: ReactNode;
 }
 
 /** One of the three jobs on Today, in its own colour. A finished one shrinks to a line that opens again. */
-export function JobCard({ job, title, finished = null, aside, children }: Props) {
+export function JobCard({ job, title, finished = null, note = null, aside, children }: Props) {
   const [reopened, setReopened] = useState(false);
 
   if (finished === null) {
@@ -40,6 +42,7 @@ export function JobCard({ job, title, finished = null, aside, children }: Props)
           <span className="chevron" aria-hidden="true" />
         </button>
       </h2>
+      {note && <p className="finished-note muted small">{note}</p>}
       {reopened && <div className="reopened">{children}</div>}
     </section>
   );

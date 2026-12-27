@@ -147,6 +147,21 @@ Keep the calm feel: the warm paper background, the green, the Amiri font, the la
 
 Before changing any screens, show me screenshots of the new Today and one juz page, in light and dark, at iPhone size. Wait for my OK.
 
+## 6. Break days
+
+Added between phases 5 and 6.
+
+- In Settings I choose which weekdays are **break days**, such as every Sunday. None are chosen by default, and never all seven.
+- They affect long-term revision only. Memorising and short-term revision carry on as normal.
+- The loop still only moves when I complete a portion. A break day only changes what is shown and what counts as missed.
+- **Today**, on a break day: "Break day. Juz 5 is next, tomorrow." If tomorrow is a break day too, name the next day that isn't. A small "Revise anyway" button shows the portion as usual, and completing it moves the loop on as normal.
+- When I finish a portion the day before a break: "Tomorrow is a break day. Juz 6 is next, on Monday."
+- **History** says "Break day" for long-term, not "Missed". If I revised anyway, it shows what I revised.
+- **Portions** labels the waiting portion "Next" on a break day, not "Today".
+- Each change is saved with the date it starts from, so past days never change.
+- Break days are in the save file, merging and cloud sync. Older data and save files load with none set.
+- Keep the wording short and plain. This is a small extra, not the main point of the app.
+
 ## My data comes first
 
 - Upgrading must keep every version 1 record: whole pages become 0 to 12, and all dates, history, portions, their order and my place in the loop stay the same.
@@ -165,6 +180,7 @@ Before changing any screens, show me screenshots of the new Today and one juz pa
 - Two devices completing the same portion on the same day move the loop on once.
 - The save file loads into an empty browser exactly, and contains no sync code.
 - The server refuses a missing or wrong code.
+- Break days, with Sunday chosen: juz 4 is completed on Saturday 2 January 2027, Sunday 3 January is a break, and juz 5 is due on Monday 4 January. Changing to Friday that Monday leaves 3 January a break day, makes Friday 8 January one, and Sunday 10 January a normal day. "Revise anyway" moves the loop on once. Short-term revision is the same on a break day.
 - Offline changes sync once the connection returns.
 
 ## Phases

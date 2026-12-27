@@ -7,3 +7,4 @@ export * from './memorisation';
 export * from './shortTerm';
 export * from './longTerm';
 export * from './portions';
+export * from './breakDays';

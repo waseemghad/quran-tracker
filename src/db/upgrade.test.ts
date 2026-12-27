@@ -133,6 +133,32 @@ describe('upgrading from version 1', () => {
   });
 });
 
+describe('upgrading from before break days', () => {
+  it('keeps everything, with no break days set', async () => {
+    db.close();
+    await Dexie.delete(DATABASE_NAME);
+    const version2 = new Dexie(DATABASE_NAME);
+    version2.version(2).stores({
+      memorisations: 'id, part.page, date',
+      shortTermEvents: 'id, part.page, date',
+      revisions: 'id, date, kind',
+      customPortions: 'id',
+      loopStarts: 'id, date',
+      dailyAnswers: 'date',
+      settings: 'id',
+      deletions: 'id',
+    });
+    await version2.open();
+    for (const [table, records] of Object.entries(upgradeVersion1(example))) await version2.table(table).bulkAdd(records as object[]);
+    version2.close();
+
+    await db.open();
+    expect(await whatTheAppShows()).toEqual(expected);
+    expect(await db.breakDays.count()).toBe(0);
+    await clearEverything();
+  });
+});
+
 describe('upgrading two devices separately', () => {
   const page5 = { page: 5, date: '2026-01-01', recordedAt: '2026-01-01T08:00:00.000Z' };
   const empty: Version1Data = {

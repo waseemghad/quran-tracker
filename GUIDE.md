@@ -12,7 +12,8 @@ are chosen in whole pages, or as a quarter, half or three quarters of a juz.
 Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
 tiles, and more compact screens. Phase 4 adds the save file: "Save progress", and
 merging two devices' records without losing anything from either. Phase 5 adds
-syncing: your devices stay the same by themselves, through a small server.
+syncing: your devices stay the same by themselves, through a small server. After it
+came break days: weekdays without long-term revision.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -50,6 +51,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/logic/shortTerm.ts` | What is due for short-term revision on a date, one row per page, and the "Start from page 241, up to page 242" line. |
 | `src/logic/portions.ts` | Splits what is in long-term revision into portions: one per juz, minus anything taken by custom portions. |
 | `src/logic/loop.ts` | Which portion is due today, its place ("5 of 17") and what comes next. |
+| `src/logic/breakDays.ts` | Whether a date is a break day, and the next day that isn't. |
 | `src/logic/nextPage.ts` | What to memorise next: the rest of a page already started, or the next page. |
 | `src/logic/today.ts` | `buildTodayView`: everything the Today screen shows, in one object. |
 | `src/logic/partChoices.ts` | Which buttons to offer when you say how much of a page: whole, half, third, or the rest. |
@@ -67,7 +69,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/logic/statusRuns.ts` | Gathers neighbouring pages with the same status, so a juz's page list names each status once. |
 | `src/logic/history.ts` | What happened on each day, including what was **missed**, worked out rather than stored. |
 | `src/db/database.ts` | The IndexedDB tables (through Dexie) and the **versioned schema**. Read the comment at the top before changing it. |
-| `src/db/actions/` | Every change the app can make, one function each, grouped by area: `memorisation.ts`, `shortTerm.ts`, `longTerm.ts`, `portions.ts`. |
+| `src/db/actions/` | Every change the app can make, one function each, grouped by area: `memorisation.ts`, `shortTerm.ts`, `longTerm.ts`, `portions.ts`, `breakDays.ts`. |
 | `src/db/records.ts` | The only two ways a record changes: saved or removed. Stamps every change with its time and remembers every deletion. |
 | `src/db/allRecords.ts` | Everything at once: read it, merge other data into it, or replace it. |
 | `src/db/saveFolder.ts` | The save file in a chosen folder: merges in what is there, keeps the save before, writes the new one. |
@@ -281,6 +283,13 @@ day: if a page was in its short-term days but has no revision that day, it
 was missed; if something was in long-term revision but no portion was
 completed, long-term was missed. Days before the first record in the app,
 and today itself, never count as missed. A swap never causes a "missed".
+
+**Break days.** Weekdays without long-term revision, chosen in Settings. Each change
+is saved with the date it starts from: "from 4 January, Friday". `isBreakDay` finds the
+latest change on or before a date, so changing your break days never changes the
+past. The loop knows nothing about them. It simply waits for the next portion
+to be completed, as it does after a missed day. Only the words differ: Today says
+when the next portion is due, and History says "Break day" instead of "Missed".
 
 **Editing the past.** Every edit (changing a memorised date, removing a
 revision, putting a page back into short-term) changes one stored fact.
