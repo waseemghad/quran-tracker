@@ -5,7 +5,7 @@ import { wholePage } from '../logic/parts';
 import { addKnownParts, answerNotYet, forgetMemorised, recordMemorised } from './actions';
 import { clearEverything, readAllRecords, replaceEverything, writeAllRecords } from './allRecords';
 import { backupText, createBackup, NewerVersionError, parseBackup, restoreBackup } from './backup';
-import { deviceStore, rememberOnDevice } from './device';
+import { recallFromDevice, rememberOnDevice } from './device';
 import { mergeFromFolder, saveToFolder } from './saveFolder';
 
 const SAVE = 'quran-tracker-save.json';
@@ -146,13 +146,13 @@ describe('the save file', () => {
   });
 
   it('never holds what belongs to this device only', async () => {
-    await rememberOnDevice('saveFolder', { name: 'a-secret-only-this-device-knows' } as FileSystemDirectoryHandle);
+    await rememberOnDevice('syncCode', 'a-secret-only-this-device-knows');
     await addKnownParts([wholePage(1)]);
     const { folder, files } = fakeFolder();
     await saveToFolder(folder, TODAY);
     expect(files[SAVE]).not.toContain('a-secret-only-this-device-knows');
     // And loading or replacing data does not make the device forget it.
     await clearEverything();
-    expect(await deviceStore.table('values').count()).toBe(1);
+    expect(await recallFromDevice('syncCode')).toBe('a-secret-only-this-device-knows');
   });
 });

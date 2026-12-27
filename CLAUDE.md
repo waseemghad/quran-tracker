@@ -1,7 +1,7 @@
 # Quran Tracker: notes for future sessions
 
-A one-user, offline PWA for Quran memorisation and revision. No backend, no
-accounts. `PROMPT.md` is the full specification and `PROMPT-V2.md` what version 2
+A one-user, offline-first PWA for Quran memorisation and revision. No accounts; the
+only backend is a tiny optional sync server on Cloudflare. `PROMPT.md` is the full specification and `PROMPT-V2.md` what version 2
 changes (it wins where they differ); `GUIDE.md` explains the code in plain English
 (keep it updated when the structure changes).
 
@@ -11,6 +11,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
 - `npm run typecheck`: TypeScript
 - `npm run dev`: local app at http://localhost:5173
 - `npm run build`: production build into `dist/` (includes the service worker)
+- Syncing locally: `npm run build`, then `npx wrangler pages dev dist --ip 127.0.0.1 --port 5180 --d1 DB=local-test
+  --binding SYNC_CODE=<a made-up code>`. `localhost` and `127.0.0.1` keep separate data, so they act as two devices.
 - `npm run build-quran-data`: regenerate `src/quran/quran-data.json` from the Al Quran Cloud API (rarely needed)
 
 ## Structure
@@ -21,6 +23,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   a single record is written or removed), `allRecords.ts` (merging or replacing everything), save files and backups.
 - `src/ui/`: React screens and components. Tabs: Today, Progress, History, Portions, Settings.
   Styles are in `src/ui/styles/`; every colour is in `colours.css` and every animation in `motion.css`.
+- `server/sync.ts`: the sync server (Pages Functions in `functions/api/`, D1 for storage). Tested against real SQLite
+  through `server/fakeD1.ts`. Setup is in `HOSTING.md`.
 - `src/config.ts`: changeable defaults (short-term days, direction). Never hardcode them elsewhere.
 
 ## Rules
@@ -51,7 +55,13 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   change wins, and the result must not depend on which side is which. Overlapping memorisations are left as they are;
   `pageStatus.ts` settles them. Replacing everything goes through `replaceRecords`, whose `everything` deletion makes
   the other device follow.
-- What belongs to one device (the save folder, later the sync code) goes in `src/db/device.ts`, a separate database,
+- The server only stores rows and never merges: a push based on an old revision is refused and the device tries again.
+  `src/db/cloud.ts` holds the whole exchange. A row the app does not understand is an error, never skipped, or it would
+  be deleted from the cloud.
+- The sync code is checked before anything else. Never put it in a URL, a message body, a log, a save file, the
+  repository or the chat; the user sets the secrets (`SYNC_CODE`) in Cloudflare without showing them. Preview and
+  Production each have their own database and code. The service worker must never handle `/api/`.
+- What belongs to one device (the save folder, the sync code) goes in `src/db/device.ts`, a separate database,
   so it can never be in a save file, a merge or a commit. Preview builds name their files `quran-tracker-test-…`.
 - `src/logic/upgradeVersion1.ts` and its types describe data on real devices: never change them.
 - Dates are local `YYYY-MM-DD` strings (`src/logic/dates.ts`), never timestamps. `recordedAt` timestamps
@@ -63,7 +73,7 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   needed); never edit a released version. If the backup shape changes, raise `BACKUP_VERSION` in
   `src/db/backup.ts` and convert older files in `readData`.
 - Prefer clear, ordinary code with descriptive names and small functions; comment the why.
-- Don't add features that weren't asked for. Not now: audio, Quran text, notifications, accounts, sync.
+- Don't add features that weren't asked for. Not now: audio, Quran text, notifications, accounts.
 - The repository is private. Never commit secrets or backup files (`*.backup.json`, `quran-tracker-backup*.json`, `quran-tracker-save*.json`,
   `quran-tracker-test*.json`).
 - Test in the browser on a separate port (`quran-tracker-test` in `.claude/launch.json`, port 5179) so the

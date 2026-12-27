@@ -2,14 +2,12 @@ import { useState, type ChangeEvent } from 'react';
 import { mergeIn, readAllRecords, replaceEverything } from '../../../db/allRecords';
 import { BackupError, parseBackup, restoreBackup, type BackupFile } from '../../../db/backup';
 import { localDateOf, type LocalDate } from '../../../logic/dates';
-import { countPages } from '../../../logic/format';
 import { followsReplacement, isEmpty } from '../../../logic/merge';
-import { progressSummary } from '../../../logic/progress';
-import { settingsFrom } from '../../../logic/settings';
 import type { AllRecords } from '../../../logic/types';
 import { briefDate, displayDate } from '../../displayDate';
 import type { SaveProgress } from '../../useSaveProgress';
 import { Sheet } from '../Sheet';
+import { Comparison } from './Comparison';
 
 interface Props {
   today: LocalDate;
@@ -85,18 +83,13 @@ function MergeOrReplace({ file, here, today, progress, onDone }: MergeOrReplaceP
 
   return (
     <Sheet title="Merge or replace?" onClose={onDone}>
-      <dl className="compare">
-        <div>
-          <dt>In the file</dt>
-          <dd>{countPages(pagesMemorised(file.data, today))}</dd>
-          <dd className="muted small">saved {briefDate(localDateOf(new Date(file.exportedAt)), today)}</dd>
-        </div>
-        <div>
-          <dt>On this device</dt>
-          <dd>{countPages(pagesMemorised(here, today))}</dd>
-          <dd className="muted small">now</dd>
-        </div>
-      </dl>
+      <Comparison
+        label="In the file"
+        note={`saved ${briefDate(localDateOf(new Date(file.exportedAt)), today)}`}
+        theirs={file.data}
+        here={here}
+        today={today}
+      />
 
       <div className="edit-block">
         <h3>Merge</h3>
@@ -128,8 +121,4 @@ function MergeOrReplace({ file, here, today, progress, onDone }: MergeOrReplaceP
 
 function dayOf(file: BackupFile): string {
   return displayDate(localDateOf(new Date(file.exportedAt)), false);
-}
-
-function pagesMemorised(records: AllRecords, today: LocalDate): number {
-  return progressSummary(today, records, settingsFrom(records.settings).shortTermDays).memorisedPages;
 }

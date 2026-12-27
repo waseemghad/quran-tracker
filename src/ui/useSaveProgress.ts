@@ -25,9 +25,10 @@ export interface SaveProgress {
 /**
  * "Save progress". Where the browser can open folders (Chrome on the Mac) it
  * writes to the folder I chose once, and merges in the file from there when
- * the app opens. Everywhere else it hands me the file.
+ * the app opens. Everywhere else it hands me the file. Either way it also syncs,
+ * if this device is connected.
  */
-export function useSaveProgress(today: LocalDate): SaveProgress {
+export function useSaveProgress(today: LocalDate, syncNow: () => Promise<void>): SaveProgress {
   const [folder, setFolder] = useState<FileSystemDirectoryHandle | null>(null);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
@@ -88,6 +89,7 @@ export function useSaveProgress(today: LocalDate): SaveProgress {
     saving,
     save: () =>
       attempt(async () => {
+        void syncNow(); // not waited for: an iPhone only opens the share sheet straight after a tap
         if (canOpenFolders) await saveTo(folder ?? (await chooseFolder()));
         else await give(SAVE_FILE_NAME);
       }),

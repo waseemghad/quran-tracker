@@ -107,6 +107,7 @@ select,
 input[type='number'],
 input[type='search'],
 input[type='text'],
+input[type='password'],
 input[type='date'],
 select {
   min-height: var(--tap);

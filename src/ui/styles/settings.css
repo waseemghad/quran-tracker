@@ -48,3 +48,11 @@
   font-size: var(--text-heading);
   font-weight: 600;
 }
+
+.sync-code {
+  flex: 1;
+}
+
+.sync-code input {
+  width: 100%;
+}

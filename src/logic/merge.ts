@@ -133,7 +133,7 @@ function newestOfEach<Item extends { id: string }>(
 }
 
 /** The same text for the same contents, whatever order the fields were saved in. */
-function asText(value: unknown): string {
+export function asText(value: unknown): string {
   return JSON.stringify(value, (_key, inner: unknown) =>
     typeof inner === 'object' && inner !== null && !Array.isArray(inner)
       ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => (a < b ? -1 : 1)))

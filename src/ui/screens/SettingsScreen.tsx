@@ -4,17 +4,20 @@ import { AppearanceSettings } from '../components/settings/AppearanceSettings';
 import { DirectionSettings } from '../components/settings/DirectionSettings';
 import { SaveSettings } from '../components/settings/SaveSettings';
 import { ShortTermSettings } from '../components/settings/ShortTermSettings';
+import { SyncSettings } from '../components/settings/SyncSettings';
+import type { CloudSync } from '../useCloudSync';
 import type { SaveProgress } from '../useSaveProgress';
 
 interface Props {
   today: LocalDate;
   data: StoredData;
   progress: SaveProgress;
+  sync: CloudSync;
   onOpenSetup: () => void;
 }
 
 /** One card per setting. Each card looks after itself in components/settings. */
-export function SettingsScreen({ today, data, progress, onOpenSetup }: Props) {
+export function SettingsScreen({ today, data, progress, sync, onOpenSetup }: Props) {
   const { settings } = data;
   return (
     <main className="screen">
@@ -36,6 +39,7 @@ export function SettingsScreen({ today, data, progress, onOpenSetup }: Props) {
         </div>
       </section>
 
+      <SyncSettings today={today} sync={sync} progress={progress} />
       <SaveSettings today={today} progress={progress} />
     </main>
   );

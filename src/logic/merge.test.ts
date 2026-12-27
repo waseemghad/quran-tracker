@@ -7,7 +7,7 @@ import { buildAllPortions, buildLoopPortions } from './portions';
 import { progressSummary } from './progress';
 import { deletionId, longTermRevisionId, memorisationId, shortTermRevisionId } from './recordIds';
 import { shortTermRevisedOn } from './shortTerm';
-import { firstHalf } from './testHelpers';
+import { firstHalf, noRecords } from './testHelpers';
 import { upgradeVersion1, type Version1Data } from './upgradeVersion1';
 import type { AllRecords, Deletion, Memorisation, RevisionRecord, SettingRecord, TableName } from './types';
 
@@ -15,10 +15,7 @@ import type { AllRecords, Deletion, Memorisation, RevisionRecord, SettingRecord,
 const at = (minute: number) => new Date(Date.UTC(2026, 2, 1, 8, minute)).toISOString();
 
 function records(some: Partial<AllRecords> = {}): AllRecords {
-  return {
-    memorisations: [], shortTermEvents: [], revisions: [], customPortions: [],
-    loopStarts: [], dailyAnswers: [], settings: [], deletions: [], ...some,
-  };
+  return { ...noRecords(), ...some };
 }
 
 function learned(part: PagePart, date: string | null, minute: number): Memorisation {

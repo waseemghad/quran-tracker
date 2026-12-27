@@ -7,16 +7,18 @@ import { LongTermSection } from '../components/LongTermSection';
 import { MemorisationSection } from '../components/MemorisationSection';
 import { SaveProgressButton } from '../components/SaveProgressButton';
 import { ShortTermSection } from '../components/ShortTermSection';
+import type { CloudSync } from '../useCloudSync';
 import type { SaveProgress } from '../useSaveProgress';
 
 interface Props {
   today: LocalDate;
   data: StoredData;
   progress: SaveProgress;
+  sync: CloudSync;
   onOpenSetup: () => void;
 }
 
-export function TodayScreen({ today, data, progress, onOpenSetup }: Props) {
+export function TodayScreen({ today, data, progress, sync, onOpenSetup }: Props) {
   const view = buildTodayView(today, data.facts, data.settings, answeredOn(today, data));
 
   return (
@@ -54,6 +56,7 @@ export function TodayScreen({ today, data, progress, onOpenSetup }: Props) {
             {progress.message}
           </p>
         )}
+        {sync.message && <p className="muted">{sync.message}</p>}
       </footer>
     </main>
   );

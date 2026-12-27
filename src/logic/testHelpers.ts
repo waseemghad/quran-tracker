@@ -3,7 +3,7 @@
 import type { LocalDate } from './dates';
 import { partStatusesOn, type PartStatus } from './pageStatus';
 import { wholePage, wholePages, type PagePart } from './parts';
-import type { CustomPortion, Facts, LoopStart, Memorisation, RevisionRecord, ShortTermEvent } from './types';
+import type { AllRecords, CustomPortion, Facts, LoopStart, Memorisation, RevisionRecord, ShortTermEvent } from './types';
 
 let counter = 0;
 const nextId = () => `id-${++counter}`;
@@ -28,6 +28,11 @@ const asPart = (page: number | PagePart) => (typeof page === 'number' ? wholePag
 
 export function emptyFacts(): Facts {
   return { memorisations: [], shortTermEvents: [], revisions: [], customPortions: [], loopStarts: [] };
+}
+
+/** An app nobody has used yet. */
+export function noRecords(): AllRecords {
+  return { ...emptyFacts(), dailyAnswers: [], settings: [], deletions: [] };
 }
 
 export function memorised(page: number | PagePart, date: LocalDate | null): Memorisation {

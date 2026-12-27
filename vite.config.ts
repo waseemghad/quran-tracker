@@ -35,10 +35,12 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png}'],
+        // Syncing must always reach the real server, never the offline copy.
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'server/**/*.test.ts'],
   },
 });

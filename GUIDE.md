@@ -3,7 +3,7 @@
 This explains, in plain English, how the app is put together. It is updated
 at the end of every phase.
 
-**Status: version 2, phase 4.** Version 1 (`PROMPT.md`) is complete and
+**Status: version 2, phase 5.** Version 1 (`PROMPT.md`) is complete and
 tagged `v1.0`. Version 2 (`PROMPT-V2.md`) is being built on the `version-2`
 branch. Phase 1 changed how the app stores and works things out: everything is
 now measured in parts of a page. Phase 2 lets you use those parts on every
@@ -11,7 +11,8 @@ screen: when memorising, revising and correcting something by hand. Portions
 are chosen in whole pages, or as a quarter, half or three quarters of a juz.
 Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
 tiles, and more compact screens. Phase 4 adds the save file: "Save progress", and
-merging two devices' records without losing anything from either.
+merging two devices' records without losing anything from either. Phase 5 adds
+syncing: your devices stay the same by themselves, through a small server.
 `HOSTING.md` explains how to put it online and install it on your phone.
 
 ## The three layers
@@ -28,6 +29,9 @@ The code is split into three layers that only talk in one direction:
 
 Between the logic and the UI sits the **database** (`src/db/`): it saves
 facts on the device and hands them to the screens.
+
+Beside the app is a very small **server** (`server/`, started by `functions/`).
+It runs on Cloudflare, not on your device, and is only used for syncing.
 
 ## Folders and main files
 
@@ -53,6 +57,8 @@ facts on the device and hands them to the screens.
 | `src/logic/pageRanges.ts` | Ranges that can start and end partway through a page, such as page 440 to the first half of 446. |
 | `src/logic/format.ts` | Small text helpers such as "Pages 1–3, 7", "Page 241 (first half)" and "241½". |
 | `src/logic/merge.ts` | Puts two sets of records together, and works out what to store when everything is replaced. Used for the save file now and the cloud later. |
+| `src/logic/cloudRows.ts` | Turns records into rows for the cloud and back, and works out which rows differ. |
+| `src/logic/cloudMessages.ts` | What the app and the server say to each other. |
 | `src/logic/timestamps.ts` | The moments records were changed, which decide what is newest. |
 | `src/logic/settings.ts` | The settings' defaults, and putting saved changes on top of them. |
 | `src/logic/upgradeVersion1.ts` | Converts version 1 data to version 2, for both the database and old backup files. |
@@ -65,7 +71,8 @@ facts on the device and hands them to the screens.
 | `src/db/records.ts` | The only two ways a record changes: saved or removed. Stamps every change with its time and remembers every deletion. |
 | `src/db/allRecords.ts` | Everything at once: read it, merge other data into it, or replace it. |
 | `src/db/saveFolder.ts` | The save file in a chosen folder: merges in what is there, keeps the save before, writes the new one. |
-| `src/db/device.ts` | What belongs to this device only, such as the chosen folder. A separate database, so it can never end up in a save file. |
+| `src/db/cloud.ts` | Syncing: fetch what is new, merge it, send what is new here. |
+| `src/db/device.ts` | What belongs to this device only, such as the chosen folder and the sync code. A separate database, so it can never end up in a save file. |
 | `src/db/loadAll.ts` | Reads every table at once for the screens. |
 | `src/db/settings.ts` | Loading and saving settings. |
 | `src/main.tsx` | Starts React. |
@@ -93,17 +100,22 @@ facts on the device and hands them to the screens.
 | `src/ui/displayDate.ts` | Dates as words: "Tuesday 15 December 2026", or "15 Dec" where space is short. |
 | `src/ui/screens/SettingsScreen.tsx` | The list of settings. Each card is its own file in `src/ui/components/settings/`. |
 | `src/ui/useSaveProgress.ts` | "Save progress": picks between the folder and handing over a file, and merges in the folder's file when the app opens. |
+| `src/ui/useCloudSync.ts` | When to sync, and the status in words. `oneAtATime.ts` beside it makes sure two syncs never overlap. |
+| `src/ui/components/settings/SyncSettings.tsx` | Connecting a device, with a backup and a comparison before the first merge. |
 | `src/ui/giveFile.ts` | Hands over a file with the share sheet, or as a download. |
 | `src/ui/components/settings/LoadSaveFile.tsx` | "Load a save file", and the question whether to merge or replace. |
 | `src/ui/theme.ts` | Applies light, dark or the device's setting (Settings → Appearance). |
 | `src/db/backup.ts` | Save files and backups, which are the same kind of file: create, read, restore. Has its own version number. |
 | `src/db/backupChecks.ts` | Checks every record in a backup file before it is used. |
 | `src/db/fixtures/` | Made-up version 1 data, and what version 1 showed for it. The upgrade tests compare against these. |
+| `server/sync.ts` | The server: checks the sync code, stores rows, hands out what changed. |
+| `functions/api/` | Tells Cloudflare which addresses run the server: `/api/pull` and `/api/push`. |
+| `public/_routes.json` | Keeps the server to `/api/`, so opening the app never uses up the free requests. |
 | `src/assets/fonts/` | Amiri, the bundled Arabic font, with its licence. |
 | `public/` | App icons (drawn by `scripts/make-icons.py`). |
 | `vite.config.ts` | Build settings, including the offline/install setup (service worker and manifest). |
 | `CLAUDE.md` | Short notes for future AI-assisted sessions: commands, structure, rules. |
-| `HOSTING.md` | Free hosting and installing on your phone. |
+| `HOSTING.md` | Free hosting, setting up syncing, and installing on your phone. |
 | `src/ui/components/` | The pieces of the screens: the three Today sections, the form for recording pages, and page and surah labels. |
 | `src/ui/styles/` | All styling. `colours.css` holds every colour, `jobs.css` gives the three jobs theirs, `shared.css` and `controls.css` hold what every screen uses, `motion.css` every movement, then one file per area. `index.css` lists them in order. |
 | `src/**/*.test.ts` | Tests, run with `npm test`. `testHelpers.ts` has small builders the tests share. |
@@ -211,6 +223,38 @@ folder too, if Chrome still allows it without asking. An iPhone can't open
 folders, so there the button opens the share sheet with the file. The test app
 calls its files `quran-tracker-test-…`, so its data can never be merged into yours.
 
+**Syncing.** The device's own records always come first: a tick is saved here at
+once, and the cloud catches up a second later. A sync is four steps:
+
+1. *Pull:* ask the server for the rows that changed since last time.
+2. *Merge* them in with `mergeRecords`, the same function the save file uses.
+3. *Compare:* `changesToSend` finds the rows that differ from the cloud's.
+4. *Push* those rows.
+
+To know what changed, each device remembers what the cloud held when it last looked
+(the `cloudCopy` in `device.ts`). The server gives every accepted push the next
+**revision** number and marks the rows with it, so "what is new since revision 12?"
+is easy to answer.
+
+The server never merges. If the iPhone and the Mac push at the same moment, the
+second one's push is based on an old revision, so the server saves nothing and says
+so. That device pulls again, merges, and pushes again. So there is only one set of
+merging rules, in one place.
+
+It syncs when the app opens, comes into view or gets its connection back, and
+shortly after each change. While there is no connection nothing is lost: the
+differences are simply still there the next time.
+
+**The sync code.** The server compares the code with Cloudflare's secret before it
+does anything else. The app sends it in a header, never in an address, and keeps it
+in the device-only database, so it can't end up in a save file. The test app and the
+real app give the server different names, and a database only ever answers the first
+name it heard, so test data can't reach the real database by mistake.
+
+**Following a replacement.** When the other device replaced everything, this one
+follows by itself. It first keeps a copy of what it had, which Settings → Sync offers
+to save as a file.
+
 **Upgrading from version 1.** The first time version 2 opens on a device,
 Dexie sees a version 1 database and runs `convertVersion1Tables` in
 `database.ts`. It reads every table, passes them to `upgradeVersion1`, and
@@ -220,7 +264,8 @@ browser would undo it and leave the version 1 data untouched.
 **Offline.** `vite-plugin-pwa` writes a service worker when you build. It
 keeps a copy of every file on the device, so the app opens without a
 connection, and quietly fetches new files when a new version is deployed.
-Your data is in IndexedDB, which the service worker never touches.
+Your data is in IndexedDB, which the service worker never touches, and it leaves
+everything under `/api/` alone, so syncing always reaches the real server.
 
 **The loop's place.** The app never stores "you are on portion 5". It looks
 for the most recent of these facts:
