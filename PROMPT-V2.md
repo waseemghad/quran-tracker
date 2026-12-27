@@ -151,7 +151,7 @@ Before changing any screens, show me screenshots of the new Today and one juz pa
 
 Added between phases 5 and 6.
 
-- In Settings I choose which weekdays are **break days**, such as every Sunday. None are chosen by default, and never all seven.
+- A "Break days" button on Portions, next to "Change order", opens a page where I choose which weekdays are **break days**, such as every Sunday, in one column. None are chosen by default, and never all seven.
 - They affect long-term revision only. Memorising and short-term revision carry on as normal.
 - The loop still only moves when I complete a portion. A break day only changes what is shown and what counts as missed.
 - **Today**, on a break day: "Break day. Juz 5 is next, tomorrow." If tomorrow is a break day too, name the next day that isn't. A small "Revise anyway" button shows the portion as usual, and completing it moves the loop on as normal.

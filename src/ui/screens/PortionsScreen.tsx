@@ -7,6 +7,7 @@ import { longTermPartsOn } from '../../logic/pageStatus';
 import { buildAllPortions, portionBeingMemorised, type Portion } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
 import { PortionRow } from '../components/PortionRow';
+import { BreakDaysScreen } from './BreakDaysScreen';
 import { PortionEditor } from './PortionEditor';
 
 interface Props {
@@ -19,6 +20,7 @@ export function PortionsScreen({ today, data }: Props) {
   // null: the list. 'new': creating a portion. Otherwise the id being edited.
   const [editing, setEditing] = useState<string | null>(null);
   const [reordering, setReordering] = useState(false);
+  const [choosingBreakDays, setChoosingBreakDays] = useState(false);
   const { facts, settings } = data;
 
   const longTermParts = longTermPartsOn(today, facts, settings.shortTermDays);
@@ -41,6 +43,10 @@ export function PortionsScreen({ today, data }: Props) {
         onClose={() => setEditing(null)}
       />
     );
+  }
+
+  if (choosingBreakDays) {
+    return <BreakDaysScreen today={today} changes={facts.breakDays} onClose={() => setChoosingBreakDays(false)} />;
   }
 
   /**
@@ -76,6 +82,11 @@ export function PortionsScreen({ today, data }: Props) {
         {shown.length > 1 && (
           <button className={reordering ? 'primary' : 'secondary'} onClick={() => setReordering(!reordering)}>
             {reordering ? 'Done' : 'Change order'}
+          </button>
+        )}
+        {!reordering && (
+          <button className="secondary" onClick={() => setChoosingBreakDays(true)}>
+            Break days
           </button>
         )}
       </div>

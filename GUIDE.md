@@ -93,6 +93,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/ui/components/BottomNav.tsx` | The tabs at the bottom. |
 | `src/ui/screens/PortionsScreen.tsx` | The loop in order. "Change order" shows the arrows; custom portions are edited and deleted in the editor. |
 | `src/ui/screens/PortionEditor.tsx` | Creating or editing a custom portion, with what it takes from the juz portions and which pages are still waiting. |
+| `src/ui/screens/BreakDaysScreen.tsx` | Choosing break days, opened from Portions. |
 | `src/ui/components/SelectionPicker.tsx` | Choosing juz, surahs and page ranges; shared by setup and the portion editor. |
 | `src/ui/components/PortionRow.tsx` | One portion in that list. |
 | `src/ui/components/SurahNames.tsx` | A surah's name in its tile, English and Arabic. Used everywhere a surah is named. `PortionSurahs.tsx` beside it shortens the list when there are many. |
@@ -284,7 +285,7 @@ was missed; if something was in long-term revision but no portion was
 completed, long-term was missed. Days before the first record in the app,
 and today itself, never count as missed. A swap never causes a "missed".
 
-**Break days.** Weekdays without long-term revision, chosen in Settings. Each change
+**Break days.** Weekdays without long-term revision, chosen from Portions. Each change
 is saved with the date it starts from: "from 4 January, Friday". `isBreakDay` finds the
 latest change on or before a date, so changing your break days never changes the
 past. The loop knows nothing about them. It simply waits for the next portion
