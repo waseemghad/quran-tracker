@@ -6,7 +6,7 @@
    "number": 1,
    "englishName": "Al-Faatiha",
    "englishMeaning": "The Opening",
-   "arabicName": "سُورَةُ ٱلْفَاتِحَةِ",
+   "arabicName": "ٱلْفَاتِحَةِ",
    "numberOfAyahs": 7,
    "pages": [
     1
@@ -16,7 +16,7 @@
    "number": 2,
    "englishName": "Al-Baqara",
    "englishMeaning": "The Cow",
-   "arabicName": "سُورَةُ البَقَرَةِ",
+   "arabicName": "البَقَرَةِ",
    "numberOfAyahs": 286,
    "pages": [
     2,
@@ -73,7 +73,7 @@
    "number": 3,
    "englishName": "Aal-i-Imraan",
    "englishMeaning": "The Family of Imraan",
-   "arabicName": "سُورَةُ آلِ عِمۡرَانَ",
+   "arabicName": "آلِ عِمۡرَانَ",
    "numberOfAyahs": 200,
    "pages": [
     50,
@@ -109,7 +109,7 @@
    "number": 4,
    "englishName": "An-Nisaa",
    "englishMeaning": "The Women",
-   "arabicName": "سُورَةُ النِّسَاءِ",
+   "arabicName": "النِّسَاءِ",
    "numberOfAyahs": 176,
    "pages": [
     77,
@@ -148,7 +148,7 @@
    "number": 5,
    "englishName": "Al-Maaida",
    "englishMeaning": "The Table",
-   "arabicName": "سُورَةُ المَائـِدَةِ",
+   "arabicName": "المَائـِدَةِ",
    "numberOfAyahs": 120,
    "pages": [
     106,
@@ -179,7 +179,7 @@
    "number": 6,
    "englishName": "Al-An'aam",
    "englishMeaning": "The Cattle",
-   "arabicName": "سُورَةُ الأَنۡعَامِ",
+   "arabicName": "الأَنۡعَامِ",
    "numberOfAyahs": 165,
    "pages": [
     128,
@@ -211,7 +211,7 @@
    "number": 7,
    "englishName": "Al-A'raaf",
    "englishMeaning": "The Heights",
-   "arabicName": "سُورَةُ الأَعۡرَافِ",
+   "arabicName": "الأَعۡرَافِ",
    "numberOfAyahs": 206,
    "pages": [
     151,
@@ -246,7 +246,7 @@
    "number": 8,
    "englishName": "Al-Anfaal",
    "englishMeaning": "The Spoils of War",
-   "arabicName": "سُورَةُ الأَنفَالِ",
+   "arabicName": "الأَنفَالِ",
    "numberOfAyahs": 75,
    "pages": [
     177,
@@ -265,7 +265,7 @@
    "number": 9,
    "englishName": "At-Tawba",
    "englishMeaning": "The Repentance",
-   "arabicName": "سُورَةُ التَّوۡبَةِ",
+   "arabicName": "التَّوۡبَةِ",
    "numberOfAyahs": 129,
    "pages": [
     187,
@@ -295,7 +295,7 @@
    "number": 10,
    "englishName": "Yunus",
    "englishMeaning": "Jonas",
-   "arabicName": "سُورَةُ يُونُسَ",
+   "arabicName": "يُونُسَ",
    "numberOfAyahs": 109,
    "pages": [
     208,
@@ -318,7 +318,7 @@
    "number": 11,
    "englishName": "Hud",
    "englishMeaning": "Hud",
-   "arabicName": "سُورَةُ هُودٍ",
+   "arabicName": "هُودٍ",
    "numberOfAyahs": 123,
    "pages": [
     221,
@@ -342,7 +342,7 @@
    "number": 12,
    "englishName": "Yusuf",
    "englishMeaning": "Joseph",
-   "arabicName": "سُورَةُ يُوسُفَ",
+   "arabicName": "يُوسُفَ",
    "numberOfAyahs": 111,
    "pages": [
     235,
@@ -365,7 +365,7 @@
    "number": 13,
    "englishName": "Ar-Ra'd",
    "englishMeaning": "The Thunder",
-   "arabicName": "سُورَةُ الرَّعۡدِ",
+   "arabicName": "الرَّعۡدِ",
    "numberOfAyahs": 43,
    "pages": [
     249,
@@ -381,7 +381,7 @@
    "number": 14,
    "englishName": "Ibrahim",
    "englishMeaning": "Abraham",
-   "arabicName": "سُورَةُ إِبۡرَاهِيمَ",
+   "arabicName": "إِبۡرَاهِيمَ",
    "numberOfAyahs": 52,
    "pages": [
     255,
@@ -397,7 +397,7 @@
    "number": 15,
    "englishName": "Al-Hijr",
    "englishMeaning": "The Rock",
-   "arabicName": "سُورَةُ الحِجۡرِ",
+   "arabicName": "الحِجۡرِ",
    "numberOfAyahs": 99,
    "pages": [
     262,
@@ -412,7 +412,7 @@
    "number": 16,
    "englishName": "An-Nahl",
    "englishMeaning": "The Bee",
-   "arabicName": "سُورَةُ النَّحۡلِ",
+   "arabicName": "النَّحۡلِ",
    "numberOfAyahs": 128,
    "pages": [
     267,
@@ -436,7 +436,7 @@
    "number": 17,
    "englishName": "Al-Israa",
    "englishMeaning": "The Night Journey",
-   "arabicName": "سُورَةُ الإِسۡرَاءِ",
+   "arabicName": "الإِسۡرَاءِ",
    "numberOfAyahs": 111,
    "pages": [
     282,
@@ -457,7 +457,7 @@
    "number": 18,
    "englishName": "Al-Kahf",
    "englishMeaning": "The Cave",
-   "arabicName": "سُورَةُ الكَهۡفِ",
+   "arabicName": "الكَهۡفِ",
    "numberOfAyahs": 110,
    "pages": [
     293,
@@ -478,7 +478,7 @@
    "number": 19,
    "englishName": "Maryam",
    "englishMeaning": "Mary",
-   "arabicName": "سُورَةُ مَرۡيَمَ",
+   "arabicName": "مَرۡيَمَ",
    "numberOfAyahs": 98,
    "pages": [
     305,
@@ -495,7 +495,7 @@
    "number": 20,
    "englishName": "Taa-Haa",
    "englishMeaning": "Taa-Haa",
-   "arabicName": "سُورَةُ طه",
+   "arabicName": "طه",
    "numberOfAyahs": 135,
    "pages": [
     312,
@@ -514,7 +514,7 @@
    "number": 21,
    "englishName": "Al-Anbiyaa",
    "englishMeaning": "The Prophets",
-   "arabicName": "سُورَةُ الأَنبِيَاءِ",
+   "arabicName": "الأَنبِيَاءِ",
    "numberOfAyahs": 112,
    "pages": [
     322,
@@ -533,7 +533,7 @@
    "number": 22,
    "englishName": "Al-Hajj",
    "englishMeaning": "The Pilgrimage",
-   "arabicName": "سُورَةُ الحَجِّ",
+   "arabicName": "الحَجِّ",
    "numberOfAyahs": 78,
    "pages": [
     332,
@@ -552,7 +552,7 @@
    "number": 23,
    "englishName": "Al-Muminoon",
    "englishMeaning": "The Believers",
-   "arabicName": "سُورَةُ المُؤۡمِنُونَ",
+   "arabicName": "المُؤۡمِنُونَ",
    "numberOfAyahs": 118,
    "pages": [
     342,
@@ -569,7 +569,7 @@
    "number": 24,
    "englishName": "An-Noor",
    "englishMeaning": "The Light",
-   "arabicName": "سُورَةُ النُّورِ",
+   "arabicName": "النُّورِ",
    "numberOfAyahs": 64,
    "pages": [
     350,
@@ -588,7 +588,7 @@
    "number": 25,
    "englishName": "Al-Furqaan",
    "englishMeaning": "The Criterion",
-   "arabicName": "سُورَةُ الفُرۡقَانِ",
+   "arabicName": "الفُرۡقَانِ",
    "numberOfAyahs": 77,
    "pages": [
     359,
@@ -605,7 +605,7 @@
    "number": 26,
    "englishName": "Ash-Shu'araa",
    "englishMeaning": "The Poets",
-   "arabicName": "سُورَةُ الشُّعَرَاءِ",
+   "arabicName": "الشُّعَرَاءِ",
    "numberOfAyahs": 227,
    "pages": [
     367,
@@ -624,7 +624,7 @@
    "number": 27,
    "englishName": "An-Naml",
    "englishMeaning": "The Ant",
-   "arabicName": "سُورَةُ النَّمۡلِ",
+   "arabicName": "النَّمۡلِ",
    "numberOfAyahs": 93,
    "pages": [
     377,
@@ -642,7 +642,7 @@
    "number": 28,
    "englishName": "Al-Qasas",
    "englishMeaning": "The Stories",
-   "arabicName": "سُورَةُ القَصَصِ",
+   "arabicName": "القَصَصِ",
    "numberOfAyahs": 88,
    "pages": [
     385,
@@ -663,7 +663,7 @@
    "number": 29,
    "englishName": "Al-Ankaboot",
    "englishMeaning": "The Spider",
-   "arabicName": "سُورَةُ العَنكَبُوتِ",
+   "arabicName": "العَنكَبُوتِ",
    "numberOfAyahs": 69,
    "pages": [
     396,
@@ -681,7 +681,7 @@
    "number": 30,
    "englishName": "Ar-Room",
    "englishMeaning": "The Romans",
-   "arabicName": "سُورَةُ الرُّومِ",
+   "arabicName": "الرُّومِ",
    "numberOfAyahs": 60,
    "pages": [
     404,
@@ -697,7 +697,7 @@
    "number": 31,
    "englishName": "Luqman",
    "englishMeaning": "Luqman",
-   "arabicName": "سُورَةُ لُقۡمَانَ",
+   "arabicName": "لُقۡمَانَ",
    "numberOfAyahs": 34,
    "pages": [
     411,
@@ -710,7 +710,7 @@
    "number": 32,
    "englishName": "As-Sajda",
    "englishMeaning": "The Prostration",
-   "arabicName": "سُورَةُ السَّجۡدَةِ",
+   "arabicName": "السَّجۡدَةِ",
    "numberOfAyahs": 30,
    "pages": [
     415,
@@ -722,7 +722,7 @@
    "number": 33,
    "englishName": "Al-Ahzaab",
    "englishMeaning": "The Clans",
-   "arabicName": "سُورَةُ الأَحۡزَابِ",
+   "arabicName": "الأَحۡزَابِ",
    "numberOfAyahs": 73,
    "pages": [
     418,
@@ -741,7 +741,7 @@
    "number": 34,
    "englishName": "Saba",
    "englishMeaning": "Sheba",
-   "arabicName": "سُورَةُ سَبَإٍ",
+   "arabicName": "سَبَإٍ",
    "numberOfAyahs": 54,
    "pages": [
     428,
@@ -757,7 +757,7 @@
    "number": 35,
    "englishName": "Faatir",
    "englishMeaning": "The Originator",
-   "arabicName": "سُورَةُ فَاطِرٍ",
+   "arabicName": "فَاطِرٍ",
    "numberOfAyahs": 45,
    "pages": [
     434,
@@ -773,7 +773,7 @@
    "number": 36,
    "englishName": "Yaseen",
    "englishMeaning": "Yaseen",
-   "arabicName": "سُورَةُ يسٓ",
+   "arabicName": "يسٓ",
    "numberOfAyahs": 83,
    "pages": [
     440,
@@ -788,7 +788,7 @@
    "number": 37,
    "englishName": "As-Saaffaat",
    "englishMeaning": "Those drawn up in Ranks",
-   "arabicName": "سُورَةُ الصَّافَّاتِ",
+   "arabicName": "الصَّافَّاتِ",
    "numberOfAyahs": 182,
    "pages": [
     446,
@@ -804,7 +804,7 @@
    "number": 38,
    "englishName": "Saad",
    "englishMeaning": "The letter Saad",
-   "arabicName": "سُورَةُ صٓ",
+   "arabicName": "صٓ",
    "numberOfAyahs": 88,
    "pages": [
     453,
@@ -819,7 +819,7 @@
    "number": 39,
    "englishName": "Az-Zumar",
    "englishMeaning": "The Groups",
-   "arabicName": "سُورَةُ الزُّمَرِ",
+   "arabicName": "الزُّمَرِ",
    "numberOfAyahs": 75,
    "pages": [
     458,
@@ -838,7 +838,7 @@
    "number": 40,
    "englishName": "Ghafir",
    "englishMeaning": "The Forgiver",
-   "arabicName": "سُورَةُ غَافِرٍ",
+   "arabicName": "غَافِرٍ",
    "numberOfAyahs": 85,
    "pages": [
     467,
@@ -857,7 +857,7 @@
    "number": 41,
    "englishName": "Fussilat",
    "englishMeaning": "Explained in detail",
-   "arabicName": "سُورَةُ فُصِّلَتۡ",
+   "arabicName": "فُصِّلَتۡ",
    "numberOfAyahs": 54,
    "pages": [
     477,
@@ -872,7 +872,7 @@
    "number": 42,
    "englishName": "Ash-Shura",
    "englishMeaning": "Consultation",
-   "arabicName": "سُورَةُ الشُّورَىٰ",
+   "arabicName": "الشُّورَىٰ",
    "numberOfAyahs": 53,
    "pages": [
     483,
@@ -888,7 +888,7 @@
    "number": 43,
    "englishName": "Az-Zukhruf",
    "englishMeaning": "Ornaments of gold",
-   "arabicName": "سُورَةُ الزُّخۡرُفِ",
+   "arabicName": "الزُّخۡرُفِ",
    "numberOfAyahs": 89,
    "pages": [
     489,
@@ -904,7 +904,7 @@
    "number": 44,
    "englishName": "Ad-Dukhaan",
    "englishMeaning": "The Smoke",
-   "arabicName": "سُورَةُ الدُّخَانِ",
+   "arabicName": "الدُّخَانِ",
    "numberOfAyahs": 59,
    "pages": [
     496,
@@ -916,7 +916,7 @@
    "number": 45,
    "englishName": "Al-Jaathiya",
    "englishMeaning": "Crouching",
-   "arabicName": "سُورَةُ الجَاثِيَةِ",
+   "arabicName": "الجَاثِيَةِ",
    "numberOfAyahs": 37,
    "pages": [
     499,
@@ -929,7 +929,7 @@
    "number": 46,
    "englishName": "Al-Ahqaf",
    "englishMeaning": "The Dunes",
-   "arabicName": "سُورَةُ الأَحۡقَافِ",
+   "arabicName": "الأَحۡقَافِ",
    "numberOfAyahs": 35,
    "pages": [
     502,
@@ -943,7 +943,7 @@
    "number": 47,
    "englishName": "Muhammad",
    "englishMeaning": "Muhammad",
-   "arabicName": "سُورَةُ مُحَمَّدٍ",
+   "arabicName": "مُحَمَّدٍ",
    "numberOfAyahs": 38,
    "pages": [
     507,
@@ -956,7 +956,7 @@
    "number": 48,
    "englishName": "Al-Fath",
    "englishMeaning": "The Victory",
-   "arabicName": "سُورَةُ الفَتۡحِ",
+   "arabicName": "الفَتۡحِ",
    "numberOfAyahs": 29,
    "pages": [
     511,
@@ -970,7 +970,7 @@
    "number": 49,
    "englishName": "Al-Hujuraat",
    "englishMeaning": "The Inner Apartments",
-   "arabicName": "سُورَةُ الحُجُرَاتِ",
+   "arabicName": "الحُجُرَاتِ",
    "numberOfAyahs": 18,
    "pages": [
     515,
@@ -982,7 +982,7 @@
    "number": 50,
    "englishName": "Qaaf",
    "englishMeaning": "The letter Qaaf",
-   "arabicName": "سُورَةُ قٓ",
+   "arabicName": "قٓ",
    "numberOfAyahs": 45,
    "pages": [
     518,
@@ -994,7 +994,7 @@
    "number": 51,
    "englishName": "Adh-Dhaariyat",
    "englishMeaning": "The Winnowing Winds",
-   "arabicName": "سُورَةُ الذَّارِيَاتِ",
+   "arabicName": "الذَّارِيَاتِ",
    "numberOfAyahs": 60,
    "pages": [
     520,
@@ -1007,7 +1007,7 @@
    "number": 52,
    "englishName": "At-Tur",
    "englishMeaning": "The Mount",
-   "arabicName": "سُورَةُ الطُّورِ",
+   "arabicName": "الطُّورِ",
    "numberOfAyahs": 49,
    "pages": [
     523,
@@ -1019,7 +1019,7 @@
    "number": 53,
    "englishName": "An-Najm",
    "englishMeaning": "The Star",
-   "arabicName": "سُورَةُ النَّجۡمِ",
+   "arabicName": "النَّجۡمِ",
    "numberOfAyahs": 62,
    "pages": [
     526,
@@ -1031,7 +1031,7 @@
    "number": 54,
    "englishName": "Al-Qamar",
    "englishMeaning": "The Moon",
-   "arabicName": "سُورَةُ القَمَرِ",
+   "arabicName": "القَمَرِ",
    "numberOfAyahs": 55,
    "pages": [
     528,
@@ -1044,7 +1044,7 @@
    "number": 55,
    "englishName": "Ar-Rahmaan",
    "englishMeaning": "The Beneficent",
-   "arabicName": "سُورَةُ الرَّحۡمَٰن",
+   "arabicName": "الرَّحۡمَٰن",
    "numberOfAyahs": 78,
    "pages": [
     531,
@@ -1057,7 +1057,7 @@
    "number": 56,
    "englishName": "Al-Waaqia",
    "englishMeaning": "The Inevitable",
-   "arabicName": "سُورَةُ الوَاقِعَةِ",
+   "arabicName": "الوَاقِعَةِ",
    "numberOfAyahs": 96,
    "pages": [
     534,
@@ -1070,7 +1070,7 @@
    "number": 57,
    "englishName": "Al-Hadid",
    "englishMeaning": "The Iron",
-   "arabicName": "سُورَةُ الحَدِيدِ",
+   "arabicName": "الحَدِيدِ",
    "numberOfAyahs": 29,
    "pages": [
     537,
@@ -1084,7 +1084,7 @@
    "number": 58,
    "englishName": "Al-Mujaadila",
    "englishMeaning": "The Pleading Woman",
-   "arabicName": "سُورَةُ المُجَادلَةِ",
+   "arabicName": "المُجَادلَةِ",
    "numberOfAyahs": 22,
    "pages": [
     542,
@@ -1097,7 +1097,7 @@
    "number": 59,
    "englishName": "Al-Hashr",
    "englishMeaning": "The Exile",
-   "arabicName": "سُورَةُ الحَشۡرِ",
+   "arabicName": "الحَشۡرِ",
    "numberOfAyahs": 24,
    "pages": [
     545,
@@ -1110,7 +1110,7 @@
    "number": 60,
    "englishName": "Al-Mumtahana",
    "englishMeaning": "She that is to be examined",
-   "arabicName": "سُورَةُ المُمۡتَحنَةِ",
+   "arabicName": "المُمۡتَحنَةِ",
    "numberOfAyahs": 13,
    "pages": [
     549,
@@ -1122,7 +1122,7 @@
    "number": 61,
    "englishName": "As-Saff",
    "englishMeaning": "The Ranks",
-   "arabicName": "سُورَةُ الصَّفِّ",
+   "arabicName": "الصَّفِّ",
    "numberOfAyahs": 14,
    "pages": [
     551,
@@ -1133,7 +1133,7 @@
    "number": 62,
    "englishName": "Al-Jumu'a",
    "englishMeaning": "Friday",
-   "arabicName": "سُورَةُ الجُمُعَةِ",
+   "arabicName": "الجُمُعَةِ",
    "numberOfAyahs": 11,
    "pages": [
     553,
@@ -1144,7 +1144,7 @@
    "number": 63,
    "englishName": "Al-Munaafiqoon",
    "englishMeaning": "The Hypocrites",
-   "arabicName": "سُورَةُ المُنَافِقُونَ",
+   "arabicName": "المُنَافِقُونَ",
    "numberOfAyahs": 11,
    "pages": [
     554,
@@ -1155,7 +1155,7 @@
    "number": 64,
    "englishName": "At-Taghaabun",
    "englishMeaning": "Mutual Disillusion",
-   "arabicName": "سُورَةُ التَّغَابُنِ",
+   "arabicName": "التَّغَابُنِ",
    "numberOfAyahs": 18,
    "pages": [
     556,
@@ -1166,7 +1166,7 @@
    "number": 65,
    "englishName": "At-Talaaq",
    "englishMeaning": "Divorce",
-   "arabicName": "سُورَةُ الطَّلَاقِ",
+   "arabicName": "الطَّلَاقِ",
    "numberOfAyahs": 12,
    "pages": [
     558,
@@ -1177,7 +1177,7 @@
    "number": 66,
    "englishName": "At-Tahrim",
    "englishMeaning": "The Prohibition",
-   "arabicName": "سُورَةُ التَّحۡرِيمِ",
+   "arabicName": "التَّحۡرِيمِ",
    "numberOfAyahs": 12,
    "pages": [
     560,
@@ -1188,7 +1188,7 @@
    "number": 67,
    "englishName": "Al-Mulk",
    "englishMeaning": "The Sovereignty",
-   "arabicName": "سُورَةُ المُلۡكِ",
+   "arabicName": "المُلۡكِ",
    "numberOfAyahs": 30,
    "pages": [
     562,
@@ -1200,7 +1200,7 @@
    "number": 68,
    "englishName": "Al-Qalam",
    "englishMeaning": "The Pen",
-   "arabicName": "سُورَةُ القَلَمِ",
+   "arabicName": "القَلَمِ",
    "numberOfAyahs": 52,
    "pages": [
     564,
@@ -1212,7 +1212,7 @@
    "number": 69,
    "englishName": "Al-Haaqqa",
    "englishMeaning": "The Reality",
-   "arabicName": "سُورَةُ الحَاقَّةِ",
+   "arabicName": "الحَاقَّةِ",
    "numberOfAyahs": 52,
    "pages": [
     566,
@@ -1224,7 +1224,7 @@
    "number": 70,
    "englishName": "Al-Ma'aarij",
    "englishMeaning": "The Ascending Stairways",
-   "arabicName": "سُورَةُ المَعَارِجِ",
+   "arabicName": "المَعَارِجِ",
    "numberOfAyahs": 44,
    "pages": [
     568,
@@ -1236,7 +1236,7 @@
    "number": 71,
    "englishName": "Nooh",
    "englishMeaning": "Noah",
-   "arabicName": "سُورَةُ نُوحٍ",
+   "arabicName": "نُوحٍ",
    "numberOfAyahs": 28,
    "pages": [
     570,
@@ -1247,7 +1247,7 @@
    "number": 72,
    "englishName": "Al-Jinn",
    "englishMeaning": "The Jinn",
-   "arabicName": "سُورَةُ الجِنِّ",
+   "arabicName": "الجِنِّ",
    "numberOfAyahs": 28,
    "pages": [
     572,
@@ -1258,7 +1258,7 @@
    "number": 73,
    "englishName": "Al-Muzzammil",
    "englishMeaning": "The Enshrouded One",
-   "arabicName": "سُورَةُ المُزَّمِّلِ",
+   "arabicName": "المُزَّمِّلِ",
    "numberOfAyahs": 20,
    "pages": [
     574,
@@ -1269,7 +1269,7 @@
    "number": 74,
    "englishName": "Al-Muddaththir",
    "englishMeaning": "The Cloaked One",
-   "arabicName": "سُورَةُ المُدَّثِّرِ",
+   "arabicName": "المُدَّثِّرِ",
    "numberOfAyahs": 56,
    "pages": [
     575,
@@ -1281,7 +1281,7 @@
    "number": 75,
    "englishName": "Al-Qiyaama",
    "englishMeaning": "The Resurrection",
-   "arabicName": "سُورَةُ القِيَامَةِ",
+   "arabicName": "القِيَامَةِ",
    "numberOfAyahs": 40,
    "pages": [
     577,
@@ -1292,7 +1292,7 @@
    "number": 76,
    "englishName": "Al-Insaan",
    "englishMeaning": "Man",
-   "arabicName": "سُورَةُ الإِنسَانِ",
+   "arabicName": "الإِنسَانِ",
    "numberOfAyahs": 31,
    "pages": [
     578,
@@ -1304,7 +1304,7 @@
    "number": 77,
    "englishName": "Al-Mursalaat",
    "englishMeaning": "The Emissaries",
-   "arabicName": "سُورَةُ المُرۡسَلَاتِ",
+   "arabicName": "المُرۡسَلَاتِ",
    "numberOfAyahs": 50,
    "pages": [
     580,
@@ -1315,7 +1315,7 @@
    "number": 78,
    "englishName": "An-Naba",
    "englishMeaning": "The Announcement",
-   "arabicName": "سُورَةُ النَّبَإِ",
+   "arabicName": "النَّبَإِ",
    "numberOfAyahs": 40,
    "pages": [
     582,
@@ -1326,7 +1326,7 @@
    "number": 79,
    "englishName": "An-Naazi'aat",
    "englishMeaning": "Those who drag forth",
-   "arabicName": "سُورَةُ النَّازِعَاتِ",
+   "arabicName": "النَّازِعَاتِ",
    "numberOfAyahs": 46,
    "pages": [
     583,
@@ -1337,7 +1337,7 @@
    "number": 80,
    "englishName": "Abasa",
    "englishMeaning": "He frowned",
-   "arabicName": "سُورَةُ عَبَسَ",
+   "arabicName": "عَبَسَ",
    "numberOfAyahs": 42,
    "pages": [
     585
@@ -1347,7 +1347,7 @@
    "number": 81,
    "englishName": "At-Takwir",
    "englishMeaning": "The Overthrowing",
-   "arabicName": "سُورَةُ التَّكۡوِيرِ",
+   "arabicName": "التَّكۡوِيرِ",
    "numberOfAyahs": 29,
    "pages": [
     586
@@ -1357,7 +1357,7 @@
    "number": 82,
    "englishName": "Al-Infitaar",
    "englishMeaning": "The Cleaving",
-   "arabicName": "سُورَةُ الانفِطَارِ",
+   "arabicName": "الانفِطَارِ",
    "numberOfAyahs": 19,
    "pages": [
     587
@@ -1367,7 +1367,7 @@
    "number": 83,
    "englishName": "Al-Mutaffifin",
    "englishMeaning": "Defrauding",
-   "arabicName": "سُورَةُ المُطَفِّفِينَ",
+   "arabicName": "المُطَفِّفِينَ",
    "numberOfAyahs": 36,
    "pages": [
     587,
@@ -1379,7 +1379,7 @@
    "number": 84,
    "englishName": "Al-Inshiqaaq",
    "englishMeaning": "The Splitting Open",
-   "arabicName": "سُورَةُ الانشِقَاقِ",
+   "arabicName": "الانشِقَاقِ",
    "numberOfAyahs": 25,
    "pages": [
     589
@@ -1389,7 +1389,7 @@
    "number": 85,
    "englishName": "Al-Burooj",
    "englishMeaning": "The Constellations",
-   "arabicName": "سُورَةُ البُرُوجِ",
+   "arabicName": "البُرُوجِ",
    "numberOfAyahs": 22,
    "pages": [
     590
@@ -1399,7 +1399,7 @@
    "number": 86,
    "englishName": "At-Taariq",
    "englishMeaning": "The Morning Star",
-   "arabicName": "سُورَةُ الطَّارِقِ",
+   "arabicName": "الطَّارِقِ",
    "numberOfAyahs": 17,
    "pages": [
     591
@@ -1409,7 +1409,7 @@
    "number": 87,
    "englishName": "Al-A'laa",
    "englishMeaning": "The Most High",
-   "arabicName": "سُورَةُ الأَعۡلَىٰ",
+   "arabicName": "الأَعۡلَىٰ",
    "numberOfAyahs": 19,
    "pages": [
     591,
@@ -1420,7 +1420,7 @@
    "number": 88,
    "englishName": "Al-Ghaashiya",
    "englishMeaning": "The Overwhelming",
-   "arabicName": "سُورَةُ الغَاشِيَةِ",
+   "arabicName": "الغَاشِيَةِ",
    "numberOfAyahs": 26,
    "pages": [
     592
@@ -1430,7 +1430,7 @@
    "number": 89,
    "englishName": "Al-Fajr",
    "englishMeaning": "The Dawn",
-   "arabicName": "سُورَةُ الفَجۡرِ",
+   "arabicName": "الفَجۡرِ",
    "numberOfAyahs": 30,
    "pages": [
     593,
@@ -1441,7 +1441,7 @@
    "number": 90,
    "englishName": "Al-Balad",
    "englishMeaning": "The City",
-   "arabicName": "سُورَةُ البَلَدِ",
+   "arabicName": "البَلَدِ",
    "numberOfAyahs": 20,
    "pages": [
     594
@@ -1451,7 +1451,7 @@
    "number": 91,
    "englishName": "Ash-Shams",
    "englishMeaning": "The Sun",
-   "arabicName": "سُورَةُ الشَّمۡسِ",
+   "arabicName": "الشَّمۡسِ",
    "numberOfAyahs": 15,
    "pages": [
     595
@@ -1461,7 +1461,7 @@
    "number": 92,
    "englishName": "Al-Lail",
    "englishMeaning": "The Night",
-   "arabicName": "سُورَةُ اللَّيۡلِ",
+   "arabicName": "اللَّيۡلِ",
    "numberOfAyahs": 21,
    "pages": [
     595,
@@ -1472,7 +1472,7 @@
    "number": 93,
    "englishName": "Ad-Dhuhaa",
    "englishMeaning": "The Morning Hours",
-   "arabicName": "سُورَةُ الضُّحَىٰ",
+   "arabicName": "الضُّحَىٰ",
    "numberOfAyahs": 11,
    "pages": [
     596
@@ -1482,7 +1482,7 @@
    "number": 94,
    "englishName": "Ash-Sharh",
    "englishMeaning": "The Consolation",
-   "arabicName": "سُورَةُ الشَّرۡحِ",
+   "arabicName": "الشَّرۡحِ",
    "numberOfAyahs": 8,
    "pages": [
     596
@@ -1492,7 +1492,7 @@
    "number": 95,
    "englishName": "At-Tin",
    "englishMeaning": "The Fig",
-   "arabicName": "سُورَةُ التِّينِ",
+   "arabicName": "التِّينِ",
    "numberOfAyahs": 8,
    "pages": [
     597
@@ -1502,7 +1502,7 @@
    "number": 96,
    "englishName": "Al-Alaq",
    "englishMeaning": "The Clot",
-   "arabicName": "سُورَةُ العَلَقِ",
+   "arabicName": "العَلَقِ",
    "numberOfAyahs": 19,
    "pages": [
     597
@@ -1512,7 +1512,7 @@
    "number": 97,
    "englishName": "Al-Qadr",
    "englishMeaning": "The Power, Fate",
-   "arabicName": "سُورَةُ القَدۡرِ",
+   "arabicName": "القَدۡرِ",
    "numberOfAyahs": 5,
    "pages": [
     598
@@ -1522,7 +1522,7 @@
    "number": 98,
    "englishName": "Al-Bayyina",
    "englishMeaning": "The Evidence",
-   "arabicName": "سُورَةُ البَيِّنَةِ",
+   "arabicName": "البَيِّنَةِ",
    "numberOfAyahs": 8,
    "pages": [
     598,
@@ -1533,7 +1533,7 @@
    "number": 99,
    "englishName": "Az-Zalzala",
    "englishMeaning": "The Earthquake",
-   "arabicName": "سُورَةُ الزَّلۡزَلَةِ",
+   "arabicName": "الزَّلۡزَلَةِ",
    "numberOfAyahs": 8,
    "pages": [
     599
@@ -1543,7 +1543,7 @@
    "number": 100,
    "englishName": "Al-Aadiyaat",
    "englishMeaning": "The Chargers",
-   "arabicName": "سُورَةُ العَادِيَاتِ",
+   "arabicName": "العَادِيَاتِ",
    "numberOfAyahs": 11,
    "pages": [
     599,
@@ -1554,7 +1554,7 @@
    "number": 101,
    "englishName": "Al-Qaari'a",
    "englishMeaning": "The Calamity",
-   "arabicName": "سُورَةُ القَارِعَةِ",
+   "arabicName": "القَارِعَةِ",
    "numberOfAyahs": 11,
    "pages": [
     600
@@ -1564,7 +1564,7 @@
    "number": 102,
    "englishName": "At-Takaathur",
    "englishMeaning": "Competition",
-   "arabicName": "سُورَةُ التَّكَاثُرِ",
+   "arabicName": "التَّكَاثُرِ",
    "numberOfAyahs": 8,
    "pages": [
     600
@@ -1574,7 +1574,7 @@
    "number": 103,
    "englishName": "Al-Asr",
    "englishMeaning": "The Declining Day, Epoch",
-   "arabicName": "سُورَةُ العَصۡرِ",
+   "arabicName": "العَصۡرِ",
    "numberOfAyahs": 3,
    "pages": [
     601
@@ -1584,7 +1584,7 @@
    "number": 104,
    "englishName": "Al-Humaza",
    "englishMeaning": "The Traducer",
-   "arabicName": "سُورَةُ الهُمَزَةِ",
+   "arabicName": "الهُمَزَةِ",
    "numberOfAyahs": 9,
    "pages": [
     601
@@ -1594,7 +1594,7 @@
    "number": 105,
    "englishName": "Al-Fil",
    "englishMeaning": "The Elephant",
-   "arabicName": "سُورَةُ الفِيلِ",
+   "arabicName": "الفِيلِ",
    "numberOfAyahs": 5,
    "pages": [
     601
@@ -1604,7 +1604,7 @@
    "number": 106,
    "englishName": "Quraish",
    "englishMeaning": "Quraysh",
-   "arabicName": "سُورَةُ قُرَيۡشٍ",
+   "arabicName": "قُرَيۡشٍ",
    "numberOfAyahs": 4,
    "pages": [
     602
@@ -1614,7 +1614,7 @@
    "number": 107,
    "englishName": "Al-Maa'un",
    "englishMeaning": "Almsgiving",
-   "arabicName": "سُورَةُ المَاعُونِ",
+   "arabicName": "المَاعُونِ",
    "numberOfAyahs": 7,
    "pages": [
     602
@@ -1624,7 +1624,7 @@
    "number": 108,
    "englishName": "Al-Kawthar",
    "englishMeaning": "Abundance",
-   "arabicName": "سُورَةُ الكَوۡثَرِ",
+   "arabicName": "الكَوۡثَرِ",
    "numberOfAyahs": 3,
    "pages": [
     602
@@ -1634,7 +1634,7 @@
    "number": 109,
    "englishName": "Al-Kaafiroon",
    "englishMeaning": "The Disbelievers",
-   "arabicName": "سُورَةُ الكَافِرُونَ",
+   "arabicName": "الكَافِرُونَ",
    "numberOfAyahs": 6,
    "pages": [
     603
@@ -1644,7 +1644,7 @@
    "number": 110,
    "englishName": "An-Nasr",
    "englishMeaning": "Divine Support",
-   "arabicName": "سُورَةُ النَّصۡرِ",
+   "arabicName": "النَّصۡرِ",
    "numberOfAyahs": 3,
    "pages": [
     603
@@ -1654,7 +1654,7 @@
    "number": 111,
    "englishName": "Al-Masad",
    "englishMeaning": "The Palm Fibre",
-   "arabicName": "سُورَةُ المَسَدِ",
+   "arabicName": "المَسَدِ",
    "numberOfAyahs": 5,
    "pages": [
     603
@@ -1664,7 +1664,7 @@
    "number": 112,
    "englishName": "Al-Ikhlaas",
    "englishMeaning": "Sincerity",
-   "arabicName": "سُورَةُ الإِخۡلَاصِ",
+   "arabicName": "الإِخۡلَاصِ",
    "numberOfAyahs": 4,
    "pages": [
     604
@@ -1674,7 +1674,7 @@
    "number": 113,
    "englishName": "Al-Falaq",
    "englishMeaning": "The Dawn",
-   "arabicName": "سُورَةُ الفَلَقِ",
+   "arabicName": "الفَلَقِ",
    "numberOfAyahs": 5,
    "pages": [
     604
@@ -1684,7 +1684,7 @@
    "number": 114,
    "englishName": "An-Naas",
    "englishMeaning": "Mankind",
-   "arabicName": "سُورَةُ النَّاسِ",
+   "arabicName": "النَّاسِ",
    "numberOfAyahs": 6,
    "pages": [
     604

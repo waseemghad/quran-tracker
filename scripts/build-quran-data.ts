@@ -92,6 +92,12 @@ function toAyahReference(ayahNumber: number, surahRanges: AyahRange[]): AyahRefe
   return { surah: surahIndex + 1, ayah: ayahNumber - surahRanges[surahIndex].first + 1 };
 }
 
+// The API writes every name as "surah ...". The app shows only the name itself.
+function withoutSurahWord(arabicName: string): string {
+  const surahWord = 'سُورَةُ ';
+  return arabicName.startsWith(surahWord) ? arabicName.slice(surahWord.length) : arabicName;
+}
+
 async function main() {
   const meta = await fetchMeta();
   const numberOf = makeAyahNumberer(meta.surahs.references);
@@ -122,7 +128,7 @@ async function main() {
     number: surah.number,
     englishName: surah.englishName,
     englishMeaning: surah.englishNameTranslation,
-    arabicName: surah.name,
+    arabicName: withoutSurahWord(surah.name),
     numberOfAyahs: surah.numberOfAyahs,
     pages: pagesWhere((page) => page.surahs.includes(surah.number)),
   }));

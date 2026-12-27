@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getPage, getSurah, juzOfPage, pagesOfJuz, pagesOfSurah, TOTAL_PAGES } from './quran';
+import { getPage, getSurah, juzOfPage, pagesOfJuz, pagesOfSurah, TOTAL_PAGES, TOTAL_SURAHS } from './quran';
 
 describe('Quran data', () => {
   it('has 604 pages, each in exactly one juz', () => {
@@ -7,6 +7,14 @@ describe('Quran data', () => {
     const allJuzPages = Array.from({ length: 30 }, (_, index) => pagesOfJuz(index + 1)).flat();
     expect(allJuzPages).toHaveLength(604);
     expect(new Set(allJuzPages).size).toBe(604);
+  });
+
+  it('names each surah in Arabic without the word "surah" in front', () => {
+    const names = Array.from({ length: TOTAL_SURAHS }, (_, index) => getSurah(index + 1).arabicName);
+    expect(names).toHaveLength(114);
+    expect(names.filter((name) => name === '' || name.startsWith('سُورَةُ'))).toEqual([]);
+    // "آ" can be stored as one character or two; normalize() makes both the same.
+    expect(names[2].normalize()).toBe('آلِ عِمۡرَانَ'.normalize());
   });
 
   it('puts page 62 (3:92 to 3:100) in juz 4', () => {
