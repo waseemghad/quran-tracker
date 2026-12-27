@@ -70,18 +70,25 @@
   margin: 0;
 }
 
-/* Slightly smaller words, so both fit on one line on a phone. */
+/* What was saved and synced on the left, the button on the right, in line with the cards' words. */
 .today-footer {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 4px 8px;
+  gap: 12px;
+  padding: 0 17px 0 20px;
   font-size: var(--text-small);
 }
 
+.today-footer div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .today-footer p {
-  flex-basis: 100%;
   margin: 0;
-  text-align: center;
+}
+
+.today-footer button {
+  flex-shrink: 0;
 }

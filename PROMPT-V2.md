@@ -97,9 +97,9 @@ Write one function that merges two sets of data, and use it for both the cloud a
 - The first time I connect a device that already has data, save a backup file first. Then show me how much is on each side before merging.
 - Show a small, quiet status: "Synced", "Saved on this device, will sync later", or a clear reason if something is wrong.
 
-### Save file and "Save progress"
+### Save file and "Save locally"
 
-- Put a simple **Save progress** button on Today and in Settings. It writes one file, `quran-tracker-save.json`, and also syncs with the cloud if it can.
+- Put a simple **Save locally** button on Today and in Settings. It writes one file, `quran-tracker-save.json`, and also syncs with the cloud if it can.
 - **On the Mac in Chrome:** I choose my iCloud `BACKUP` folder once. After that the button writes straight to the file there, keeping the previous save as a second file. When the app opens, it also merges in the file from that folder if the browser still allows access.
 - **On the iPhone, and in browsers that cannot open folders:** the button opens the share sheet so I can choose Save to Files. If sharing a file is not supported, download it instead.
 - **Load a save file:** works in any browser, by choosing the file. If the app is empty, load it straight away. If it has data, ask whether to **merge** or **replace**, and save a backup before replacing. After a replace, my other device should follow it and not bring the old data back.
@@ -188,7 +188,7 @@ Added between phases 5 and 6.
 1. Branch, tag, restructure, the part page model and the upgrade from version 1. The app should look and work the same as now.
 2. Part pages on every screen: memorising, short-term, portions, progress, history and manual editing.
 3. Colours, surah tiles and the sleeker look, starting with the screenshots.
-4. The merge function, the save file and "Save progress".
+4. The merge function, the save file and "Save locally".
 5. Cloud sync, tested on the preview with my iPhone and MacBook.
 6. Full check on both devices. Update `GUIDE.md`, `HOSTING.md`, `README.md` and `CLAUDE.md` (which currently says not to build sync). Then ask me before merging to `main`.
 

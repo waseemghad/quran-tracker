@@ -108,7 +108,7 @@ Once installed, it works offline. When a new version is deployed, it updates
 itself the next time you open it with a connection.
 
 **Each device has its own data.** To bring two together, or to move to a new
-phone, press **Save progress** on one and use **Settings → Load a save file** on
+phone, press **Save locally** on one and use **Settings → Load a save file** on
 the other. If both have data, choose **Merge** to keep what is in both. Save now
 and then anyway, as a backup. Save files and backups contain your records, so they
 are never committed (see `.gitignore`).

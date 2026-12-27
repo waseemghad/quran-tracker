@@ -23,7 +23,7 @@ export interface SaveProgress {
 }
 
 /**
- * "Save progress". Where the browser can open folders (Chrome on the Mac) it
+ * "Save locally". Where the browser can open folders (Chrome on the Mac) it
  * writes to the folder I chose once, and merges in the file from there when
  * the app opens. Everywhere else it hands me the file. Either way it also syncs,
  * if this device is connected.

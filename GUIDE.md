@@ -10,7 +10,7 @@ now measured in parts of a page. Phase 2 lets you use those parts on every
 screen: when memorising, revising and correcting something by hand. Portions
 are chosen in whole pages, or as a quarter, half or three quarters of a juz.
 Phase 3 changes how it looks: a colour for each of the three jobs, surah names in
-tiles, and more compact screens. Phase 4 adds the save file: "Save progress", and
+tiles, and more compact screens. Phase 4 adds the save file: "Save locally", and
 merging two devices' records without losing anything from either. Phase 5 adds
 syncing: your devices stay the same by themselves, through a small server. After it
 came break days: weekdays without long-term revision.
@@ -102,7 +102,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/ui/components/Icons.tsx` | The drawings above the tab names. |
 | `src/ui/displayDate.ts` | Dates as words: "Tuesday 15 December 2026", or "15 Dec" where space is short. |
 | `src/ui/screens/SettingsScreen.tsx` | The list of settings. Each card is its own file in `src/ui/components/settings/`. |
-| `src/ui/useSaveProgress.ts` | "Save progress": picks between the folder and handing over a file, and merges in the folder's file when the app opens. |
+| `src/ui/useSaveProgress.ts` | "Save locally": picks between the folder and handing over a file, and merges in the folder's file when the app opens. |
 | `src/ui/useCloudSync.ts` | When to sync, and the status in words. `oneAtATime.ts` beside it makes sure two syncs never overlap. |
 | `src/ui/components/settings/SyncSettings.tsx` | Connecting a device, with a backup and a comparison before the first merge. |
 | `src/ui/giveFile.ts` | Hands over a file with the share sheet, or as a download. |
@@ -218,7 +218,7 @@ recorded before this moment is gone". When the other device merges, it follows,
 even for records this device never knew about. Without that marker, they would
 all come back. A backup is always saved first.
 
-**Save progress.** In Chrome on a Mac, the browser can remember a folder. The
+**Save locally.** In Chrome on a Mac, the browser can remember a folder. The
 button reads the file already there, merges it in (the other device may have saved
 it), keeps it as `quran-tracker-save-previous.json`, and writes the new
 `quran-tracker-save.json`. When the app opens, it merges in the file from the

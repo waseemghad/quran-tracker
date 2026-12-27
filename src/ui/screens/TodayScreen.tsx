@@ -45,18 +45,11 @@ export function TodayScreen({ today, data, progress, sync, onOpenSetup }: Props)
       <LongTermSection key={today} view={view} />
 
       <footer className="today-footer">
+        <div className="muted">
+          {progress.message && <p role="status">{progress.message}</p>}
+          {sync.message && <p>{sync.message}</p>}
+        </div>
         <SaveProgressButton progress={progress} look="secondary" />
-        {view.hasAnyMemorised && (
-          <button className="link" onClick={onOpenSetup}>
-            Add pages I already know
-          </button>
-        )}
-        {progress.message && (
-          <p className="muted" role="status">
-            {progress.message}
-          </p>
-        )}
-        {sync.message && <p className="muted">{sync.message}</p>}
       </footer>
     </main>
   );
