@@ -42,6 +42,18 @@
 
 body {
   margin: 0;
+  /* A portion's name can be one long word. It is only broken where it does not fit on a line. */
+  overflow-wrap: break-word;
+}
+
+/* Side by side, a box is never narrower than its longest word unless it is told it may be. */
+.line > *,
+.loop-place > *,
+.break-day p,
+.row-label,
+.portion-footer > .small,
+.tick-text {
+  min-width: 0;
 }
 
 .screen {
