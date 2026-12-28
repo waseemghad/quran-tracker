@@ -3,7 +3,7 @@
 // quarters that differ by one page: juz 30 has 23 pages, split 6, 6, 5 and 6.
 
 import { juzOfPage, pagesOfJuz } from '../quran/quran';
-import type { PageRange } from './pageRanges';
+import { isSameRange, type PageRange } from './pageRanges';
 import { TWELFTHS_IN_PAGE } from './parts';
 
 export interface JuzPart {
@@ -48,4 +48,22 @@ export function juzPartName(range: PageRange): string | null {
     .flatMap((choice) => choice.options)
     .find((option) => option.range.fromPage === range.fromPage && option.range.toPage === range.toPage);
   return match ? `Juz ${juz} (${match.name.toLowerCase()})` : null;
+}
+
+/** The ranges that are a quarter, half or three quarters of this juz. */
+export function chosenPartsOfJuz(juz: number, ranges: PageRange[]): PageRange[] {
+  return ranges.filter((range) => juzPartName(range) !== null && juzOfPage(range.fromPage) === juz);
+}
+
+/**
+ * Adds a part of a juz to the chosen ranges, or takes it away if it is there.
+ * It takes the place of other parts of the juz that it shares pages with, so
+ * choosing the first half after the first quarter does what you would expect.
+ */
+export function toggleJuzPart(ranges: PageRange[], juzPart: PageRange): PageRange[] {
+  if (ranges.some((range) => isSameRange(range, juzPart))) return ranges.filter((range) => !isSameRange(range, juzPart));
+  const replaced = chosenPartsOfJuz(juzOfPage(juzPart.fromPage), ranges).filter(
+    (range) => range.fromPage <= juzPart.toPage && juzPart.fromPage <= range.toPage,
+  );
+  return [...ranges.filter((range) => !replaced.includes(range)), juzPart];
 }

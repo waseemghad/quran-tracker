@@ -165,7 +165,7 @@ describe('changing portions mid-loop', () => {
     // A portion that starts lower down the same page comes after it.
     const rest = customPortion('Bottom of 241', { parts: [secondHalf(241)] });
     facts.customPortions.push(rest);
-    expect(stateOn(addDays(FIRST_DAY, 1), facts).portion.name).toBe('Bottom of 241');
+    expect(stateOn(addDays(FIRST_DAY, 1), facts).portion.id).toBe(rest.id);
     expect(stateOn(FIRST_DAY, facts).portion.parts).not.toContainEqual(wholePage(241));
   });
 });

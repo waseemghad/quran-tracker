@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pagesOfJuz } from '../quran/quran';
-import { buildAllPortions, buildLoopPortions, defaultPortionOrder, partsTakenByOtherPortions, portionBeingMemorised, suggestPortionName } from './portions';
+import { buildAllPortions, buildLoopPortions, defaultPortionOrder, isInPageOrder, pagesNotMemorised, partsTakenByOtherPortions, portionBeingMemorised, suggestPortionName, wholeJuzIn } from './portions';
 import { overlapOf, pagesOf, wholePage, wholePages } from './parts';
 import { customPortion, firstHalf, firstThird, part, range, secondHalf } from './testHelpers';
 
@@ -65,7 +65,7 @@ describe('long-term portions', () => {
   it('reports pages another custom portion already holds', () => {
     const yasin = customPortion('Yasin', { surahs: [36] });
     const taken = partsTakenByOtherPortions({ juzs: [], surahs: [], parts: wholePages([445, 446]) }, [yasin], null);
-    expect(taken).toEqual([{ parts: [wholePage(445)], portionId: yasin.id, portionName: 'Yasin' }]);
+    expect(taken).toEqual([{ parts: [wholePage(445)], portionId: yasin.id }]);
   });
 
   it('suggests a name from the selection', () => {
@@ -130,5 +130,101 @@ describe('portions with part pages', () => {
     const portions = buildAllPortions(everything, [custom], defaultPortionOrder());
     expect(portionBeingMemorised(portions, secondHalf(250))?.id).toBe(custom.id);
     expect(portionBeingMemorised(portions, firstHalf(250))?.id).toBe('juz-13');
+  });
+});
+
+describe('a juz split into several portions', () => {
+  const everything = pagesOfJuzRange(1, 30);
+  const titles = (custom: ReturnType<typeof customPortion>[], longTerm = everything) =>
+    buildLoopPortions(longTerm, custom, defaultPortionOrder()).map((portion) => portion.name);
+
+  it('numbers both by where they begin: Ar-Rahmaan is the second portion of juz 27', () => {
+    const rahman = customPortion('Ar-Rahmaan', { surahs: [55] });
+    const loop = buildLoopPortions(everything, [rahman], defaultPortionOrder());
+    const first = loop.find((portion) => portion.id === 'juz-27')!;
+    const second = loop.find((portion) => portion.id === rahman.id)!;
+    expect([first.name, second.name]).toEqual(['Juz 27 (first portion)', 'Juz 27 (second portion)']);
+    expect(first.parts[0].page).toBe(522);
+    expect(loop.indexOf(second)).toBe(loop.indexOf(first) + 1);
+  });
+
+  it('makes the rest of the juz second when the custom portion holds its beginning', () => {
+    const firstQuarter = customPortion('Juz 29 (first quarter)', { parts: wholePages(range(562, 566)) });
+    const loop = buildLoopPortions(everything, [firstQuarter], defaultPortionOrder());
+    expect(loop.find((portion) => portion.id === firstQuarter.id)!.name).toBe('Juz 29 (first portion)');
+    expect(loop.find((portion) => portion.id === 'juz-29')!.name).toBe('Juz 29 (second portion)');
+  });
+
+  it('keeps a name that was typed, and says which portion it is', () => {
+    expect(titles([customPortion('For Fridays', { surahs: [55] })])).toContain('For Fridays (Juz 27, second portion)');
+  });
+
+  it('counts on when there are more than two', () => {
+    const custom = [
+      customPortion('Juz 29 (second quarter)', { parts: wholePages(range(567, 571)) }),
+      customPortion('Juz 29 (last quarter)', { parts: wholePages(range(577, 581)) }),
+    ];
+    expect(titles(custom).slice(28, 31)).toEqual([
+      'Juz 29 (first portion)', 'Juz 29 (second portion)', 'Juz 29 (third portion)',
+    ]);
+  });
+
+  it('leaves names alone when the juz is not split', () => {
+    // All of a juz, more than one juz, and a juz of which nothing else is known.
+    expect(titles([customPortion('Juz 29', { juzs: [29] })]).filter((name) => name.includes('29'))).toEqual(['Juz 29']);
+    expect(titles([customPortion('Yaseen and As-Saaffaat', { surahs: [36, 37] })]).slice(21, 24)).toEqual([
+      'Juz 22', 'Yaseen and As-Saaffaat', 'Juz 23',
+    ]);
+    expect(titles([customPortion('Ar-Rahmaan', { surahs: [55] })], wholePages(range(531, 534)))).toEqual(['Ar-Rahmaan']);
+  });
+});
+
+describe('portions in page order', () => {
+  const everything = pagesOfJuzRange(1, 30);
+
+  it('are always sorted by their first page, however many there are', () => {
+    // Juz 5 is emptied by a portion of its own, which must not pull others to its place.
+    const custom = [
+      customPortion('Juz 29 (second quarter)', { parts: wholePages(range(567, 571)) }),
+      customPortion('Juz 5', { juzs: [5] }),
+      customPortion('Yaseen', { surahs: [36] }),
+      customPortion('Juz 29 (first quarter)', { parts: wholePages(range(562, 566)) }),
+    ];
+    const loop = buildLoopPortions(everything, custom, defaultPortionOrder());
+    const firstPages = loop.map((portion) => portion.parts[0].page);
+    expect(firstPages).toEqual([...firstPages].sort((a, b) => a - b));
+    expect(isInPageOrder(loop)).toBe(true);
+  });
+
+  it('go by the pages being revised, not ones still to be memorised', () => {
+    const custom = customPortion('Start of what I know', { parts: wholePages(range(452, 455)) });
+    const loop = buildLoopPortions(wholePages(range(452, 461)), [custom], defaultPortionOrder());
+    expect(loop.map((portion) => portion.parts[0].page)).toEqual([452, 456]);
+    expect(loop.map((portion) => portion.name)).toEqual(['Start of what I know (Juz 23, first portion)', 'Juz 23 (second portion)']);
+  });
+
+  it('notices an order that was changed by hand', () => {
+    const order = ['juz-2', 'juz-1', ...defaultPortionOrder().slice(2)];
+    expect(isInPageOrder(buildLoopPortions(everything, [], order))).toBe(false);
+  });
+});
+
+describe('pages not memorised yet', () => {
+  it('finds the pages of which nothing is memorised', () => {
+    expect(pagesNotMemorised(wholePages(range(1, 4)), [wholePage(1), firstThird(3)])).toEqual([2, 4]);
+  });
+});
+
+describe('a portion that is exactly one juz', () => {
+  it('is recognised, however its pages were chosen', () => {
+    expect(wholeJuzIn(wholePages(pagesOfJuz(16)))).toBe(16);
+    expect(wholeJuzIn(wholePages(range(582, 604)))).toBe(30);
+  });
+
+  it('is not part of a juz, more than one, or nothing', () => {
+    expect(wholeJuzIn(wholePages(pagesOfJuz(16).slice(1)))).toBeNull();
+    expect(wholeJuzIn([...wholePages(pagesOfJuz(16).slice(1)), firstHalf(pagesOfJuz(16)[0])])).toBeNull();
+    expect(wholeJuzIn(pagesOfJuzRange(16, 17))).toBeNull();
+    expect(wholeJuzIn([])).toBeNull();
   });
 });

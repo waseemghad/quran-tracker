@@ -9,6 +9,7 @@ import {
   createCustomPortion,
   deleteCustomPortion,
   savePortionOrder,
+  updateCustomPortion,
   addKnownParts,
   addShortTermChange,
   changeMemorised,
@@ -130,6 +131,20 @@ describe('manual editing', () => {
 
 describe('custom portions', () => {
   const allPages = Array.from({ length: 604 }, (_, index) => index + 1);
+
+  it('moves to where its pages are when they change, but not when only its name does', async () => {
+    await addKnownParts(wholePages([...pagesOfJuz(28), ...pagesOfJuz(29), ...pagesOfJuz(30)]));
+    const pages = (first: number) => ({ juzs: [], surahs: [], parts: wholePages([first, first + 1]) });
+    const id = await createCustomPortion('Two pages', pages(562));
+    await savePortionOrder([id, 'juz-28', 'juz-29', 'juz-30']);
+    const place = async () => (await todayView('2026-01-01')).loopPortions.findIndex((portion) => portion.id === id);
+
+    await updateCustomPortion(id, 'New name', pages(562));
+    expect(await place()).toBe(0);
+
+    await updateCustomPortion(id, 'New name', pages(570));
+    expect(await place()).toBe(2);
+  });
 
   it('a Yasin + As-Saffat portion is one daily portion, and deleting it gives the pages back', async () => {
     await addKnownParts(wholePages(allPages));

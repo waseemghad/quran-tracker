@@ -98,6 +98,6 @@
 }
 
 /* The portion editor sits above the bottom tabs, so its footer stops above them. */
-.sticky-footer.portion-footer {
+.sticky-footer.above-tabs {
   bottom: calc(61px + env(safe-area-inset-bottom));
 }

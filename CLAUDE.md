@@ -40,6 +40,10 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   `PartPicker`.
 - Portions are chosen by juz, part of a juz, surah or whole pages. The user does not want fractions of a page
   offered there (this replaces that part of `PROMPT-V2.md`), though the logic still handles them.
+- A custom portion can't be given a page of which nothing is memorised, or one another custom portion holds (this replaces
+  that part of `PROMPT.md`). Short-term pages are allowed and wait. What is already in a portion may stay.
+- Portions go in page order unless the user changes it by hand. The names of a split juz ("Juz 27 (first portion)") and
+  the order are worked out in `src/logic/portions.ts`, never stored.
 - One colour per job: the classes `memorise` (purple), `short-term` (yellow) and `long-term` (brown) in `jobs.css` set
   `--job…` for everything inside; buttons, ticks and notes use it and fall back to green. The user chose this
   brighter yellow and darker brown, so the values in `colours.css` replace the table in `PROMPT-V2.md`. Text

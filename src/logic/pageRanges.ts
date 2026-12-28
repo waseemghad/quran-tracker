@@ -19,6 +19,10 @@ export function isValidRange({ fromPage, start, toPage, end }: PageRange): boole
   return fromPage < toPage || (fromPage === toPage && start < end);
 }
 
+export function isSameRange(a: PageRange, b: PageRange): boolean {
+  return a.fromPage === b.fromPage && a.start === b.start && a.toPage === b.toPage && a.end === b.end;
+}
+
 export function partsOfRange({ fromPage, start, toPage, end }: PageRange): PagePart[] {
   return Array.from({ length: toPage - fromPage + 1 }, (_, index) => {
     const page = fromPage + index;

@@ -52,6 +52,13 @@ export function isSamePart(a: PagePart, b: PagePart): boolean {
   return a.page === b.page && a.start === b.start && a.end === b.end;
 }
 
+/** True if both lists hold exactly the same, however each is divided up. */
+export function holdTheSame(parts: PagePart[], others: PagePart[]): boolean {
+  const joined = joinParts(parts);
+  const joinedOthers = joinParts(others);
+  return joined.length === joinedOthers.length && joined.every((part, index) => isSamePart(part, joinedOthers[index]));
+}
+
 export function partsOverlap(a: PagePart, b: PagePart): boolean {
   return a.page === b.page && a.start < b.end && b.start < a.end;
 }

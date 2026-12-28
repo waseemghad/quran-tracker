@@ -84,7 +84,7 @@ It runs on Cloudflare, not on your device, and is only used for syncing.
 | `src/ui/screens/ProgressScreen.tsx` | The total, the 30 juz, and each juz's pages with their dates. |
 | `src/ui/screens/HistoryScreen.tsx` | Days, newest first, filterable by juz, 30 days at a time. |
 | `src/ui/components/PartPicker.tsx` | The buttons for choosing part of a page. The same component is used everywhere a part is chosen. |
-| `src/ui/components/PageRangeForm.tsx` | Adding a page or a range of pages, in setup and custom portions. `JuzPartForm.tsx` beside it adds part of a juz. |
+| `src/ui/components/PageRangeForm.tsx` | Adding a page or a range of pages, in setup and custom portions. `JuzPicker.tsx` beside it chooses juz, whole or in part. |
 | `src/ui/components/PageSheet.tsx` | A page's details, opened by tapping a page in Progress or History. It puts together `PageDates.tsx` (the dates), `MemorisationEditor.tsx` (change the memorised date) and `ShortTermEditor.tsx` (put it back into short-term). |
 | `src/ui/components/DayEditor.tsx` | Editing everything recorded on one date. |
 | `src/ui/openPage.ts` | Lets any page number open its details without passing callbacks through every component. |
@@ -184,12 +184,26 @@ Anything a custom portion holds is removed from the juz portions.
 selection, nothing else. The next time anything is shown, `buildAllPortions`
 gives its pages to it first and builds the juz portions from what is left,
 so its pages leave Juz 22 and 23 at once; deleting it gives them back the
-same way. A new portion has no place in the saved order yet, so it is shown
-just before the first portion that starts after it in the Quran.
+same way. A page of which nothing is memorised can't be put in a portion
+(`pagesNotMemorised`), and neither can one that another custom portion holds.
+Pages still in short-term revision can, and join in once they are long-term.
+A new portion that is exactly one juz is already there, so saving it does nothing.
+
+**A split juz.** When a juz is shared between portions, `nameSplitJuzs` numbers
+them by where they begin: "Juz 27 (first portion)" and "Juz 27 (second
+portion)". A name you typed is kept: "For Fridays (Juz 27, second portion)".
+This is worked out each time and never stored, so the names go back when a
+portion is deleted. A portion with pages from several juz is not numbered.
+
+**Page order.** Portions go by the first page being revised. A new portion, or
+one whose pages were changed, is not in the saved order, so it is shown just
+before the first portion that starts after it in the Quran.
 
 **Reordering.** The saved order lists every portion id, including empty juz
 that are hidden. Moving a portion takes it out of that list and puts it
 just before (or after) the neighbour you can see, so nothing else moves.
+"Put in page order" saves the default order again, without custom portions in
+it, so they all go back to where their pages are.
 
 **Save files and backups.** Both are the same file: every table plus
 `backupVersion`. The save file always has the same name, so each save takes the

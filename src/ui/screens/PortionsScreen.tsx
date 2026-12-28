@@ -4,7 +4,7 @@ import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
 import { nextPartToMemorise } from '../../logic/nextPage';
 import { longTermPartsOn } from '../../logic/pageStatus';
-import { buildAllPortions, portionBeingMemorised, type Portion } from '../../logic/portions';
+import { buildAllPortions, defaultPortionOrder, isInPageOrder, portionBeingMemorised, type Portion } from '../../logic/portions';
 import { buildTodayView } from '../../logic/today';
 import { PortionRow } from '../components/PortionRow';
 import { BreakDaysScreen } from './BreakDaysScreen';
@@ -82,6 +82,11 @@ export function PortionsScreen({ today, data }: Props) {
         {shown.length > 1 && (
           <button className={reordering ? 'primary' : 'secondary'} onClick={() => setReordering(!reordering)}>
             {reordering ? 'Done' : 'Change order'}
+          </button>
+        )}
+        {reordering && !isInPageOrder(shown) && (
+          <button className="secondary" onClick={() => savePortionOrder(defaultPortionOrder())}>
+            Put in page order
           </button>
         )}
         {!reordering && (

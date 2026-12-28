@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { addKnownParts, setLoopStart } from '../../db/actions';
 import { answeredOn, type StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
@@ -28,8 +28,25 @@ export function SetupScreen({ today, data, onClose }: Props) {
   );
 }
 
-function ChoosePages({ data, onSaved, onCancel }: { data: StoredData; onSaved: () => void; onCancel: () => void }) {
-  const [picked, setPicked] = useState<PickerValue>(emptyPicker);
+interface ChoosePagesProps {
+  data: StoredData;
+  /** What is chosen when it opens. Nothing unless given. */
+  startWith?: PickerValue;
+  /** True when the tabs are showing below, so the footer stops above them. */
+  aboveTabs?: boolean;
+  onSaved: () => void;
+  onCancel: () => void;
+}
+
+/** Also opened from the portion editor, when a portion has pages that are not memorised yet. */
+export function ChoosePages({ data, startWith, aboveTabs = false, onSaved, onCancel }: ChoosePagesProps) {
+  const [picked, setPicked] = useState<PickerValue>(startWith ?? emptyPicker());
+
+  // It looks much like the portion editor, so its title must be in view when it opens from there.
+  // The braces matter: newer browsers return a promise from scrollTo, which an effect must not.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const selected = partsOfSelection(pickerToSelection(picked));
   const newParts = subtractParts(selected, data.facts.memorisations.map((record) => record.part));
@@ -53,7 +70,7 @@ function ChoosePages({ data, onSaved, onCancel }: { data: StoredData; onSaved: (
 
       <SelectionPicker value={picked} onChange={setPicked} />
 
-      <div className="sticky-footer">
+      <div className={aboveTabs ? 'sticky-footer above-tabs' : 'sticky-footer'}>
         <p>
           {countPages(newCount)} to add
           {alreadyKnownCount > 0 && <span className="muted"> ({formatPageCount(alreadyKnownCount)} already recorded)</span>}

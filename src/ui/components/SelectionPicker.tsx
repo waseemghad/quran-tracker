@@ -4,8 +4,8 @@ import { juzPartName } from '../../logic/juzParts';
 import { partsOfRange, rangesOf, type PageRange } from '../../logic/pageRanges';
 import { joinParts, wholePages } from '../../logic/parts';
 import type { PortionSelection } from '../../logic/types';
-import { getSurah, TOTAL_JUZ, TOTAL_SURAHS } from '../../quran/quran';
-import { JuzPartForm } from './JuzPartForm';
+import { getSurah, TOTAL_SURAHS } from '../../quran/quran';
+import { JuzPicker } from './JuzPicker';
 import { PageRangeForm } from './PageRangeForm';
 import { SurahArabicName } from './SurahNames';
 
@@ -32,7 +32,7 @@ function toggle(list: number[], value: number): number[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value].sort((a, b) => a - b);
 }
 
-/** Choose any mix of whole juz, surahs and page ranges. Used by setup and by custom portions. */
+/** Choose any mix of juz or parts of them, surahs and page ranges. Used by setup and by custom portions. */
 export function SelectionPicker({ value, onChange }: { value: PickerValue; onChange: (value: PickerValue) => void }) {
   const [surahFilter, setSurahFilter] = useState('');
 
@@ -46,24 +46,13 @@ export function SelectionPicker({ value, onChange }: { value: PickerValue; onCha
   return (
     <>
       <section className="card">
-        <h2>Whole juz</h2>
-        <div className="juz-grid">
-          {numbersFrom(TOTAL_JUZ).map((juz) => (
-            <button
-              key={juz}
-              className={value.juzs.includes(juz) ? 'juz-button selected' : 'juz-button'}
-              aria-pressed={value.juzs.includes(juz)}
-              onClick={() => onChange({ ...value, juzs: toggle(value.juzs, juz) })}
-            >
-              {juz}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="card">
-        <h2>Part of a juz</h2>
-        <JuzPartForm onAdd={addRange} />
+        <h2>Juz</h2>
+        <p className="muted small">Tap a juz to choose it, then choose how much of it.</p>
+        <JuzPicker
+          juzs={value.juzs}
+          pageRanges={value.pageRanges}
+          onChange={(juzs, pageRanges) => onChange({ ...value, juzs, pageRanges })}
+        />
       </section>
 
       <section className="card">
