@@ -3,7 +3,7 @@
 
 import { SAVE_NAME } from '../config';
 import type { Problem, PullAnswer, PullRequest, PushAnswer, PushRequest } from '../logic/cloudMessages';
-import { changesToSend, inSmallMessages, recordsOf, rowsOf, UnreadableRows } from '../logic/cloudRows';
+import { changesToSend, deletionsFirst, inSmallMessages, recordsOf, rowsOf, UnreadableRows } from '../logic/cloudRows';
 import { followsReplacement } from '../logic/merge';
 import type { AllRecords } from '../logic/types';
 import { mergeIn, readAllRecords } from './allRecords';
@@ -41,18 +41,30 @@ export async function lookInCloud(code: string): Promise<AllRecords> {
 export async function syncWithCloud(code: string): Promise<void> {
   const known = (await recallFromDevice('cloudCopy')) ?? NOTHING_SEEN;
   let copy = known;
+  let isFull = false;
   for (let attempt = 0; attempt < TRIES; attempt++) {
     copy = await catchUp(code, copy);
     const inCloud = readRecords(copy);
     if (followsReplacement(await readAllRecords(), inCloud)) await rememberOnDevice('beforeReplacement', await createBackup());
     await mergeIn(inCloud);
 
-    const sent = await send(code, copy, await readAllRecords());
-    if (sent) {
-      if (sent !== known) await rememberOnDevice('cloudCopy', sent);
-      return;
+    try {
+      const sent = await send(code, copy, await readAllRecords(), isFull);
+      if (sent) {
+        if (sent !== known) await rememberOnDevice('cloudCopy', sent);
+        return;
+      }
+      // Another device saved something in between, so look again first.
+    } catch (error) {
+      if (!(error instanceof SyncError && error.reason === 'storage-full')) throw error;
+      if (isFull) {
+        // It may stay full for long, so don't fetch the same rows again every time.
+        if (copy !== known) await rememberOnDevice('cloudCopy', copy);
+        throw error;
+      }
+      // Once more, with the deletions first: they are always accepted, and may make enough room.
+      isFull = true;
     }
-    // Another device saved something in between, so look again first.
   }
   throw new SyncError('server');
 }
@@ -77,12 +89,13 @@ async function catchUp(code: string, copy: CloudCopy): Promise<CloudCopy> {
 }
 
 /** Makes the cloud hold `records`. Returns what it holds then, or null if another device saved first. */
-async function send(code: string, copy: CloudCopy, records: AllRecords): Promise<CloudCopy | null> {
+async function send(code: string, copy: CloudCopy, records: AllRecords, isFull: boolean): Promise<CloudCopy | null> {
   const rows = rowsOf(records);
-  const messages = inSmallMessages(changesToSend(rows, copy.rows));
+  const changes = changesToSend(rows, copy.rows);
+  const messages = (isFull ? deletionsFirst(changes) : [changes]).flatMap((step) => inSmallMessages(step));
   let { revision } = copy;
-  for (const changes of messages) {
-    const message = { app: SAVE_NAME, store: copy.store, base: revision, ...changes };
+  for (const part of messages) {
+    const message = { app: SAVE_NAME, store: copy.store, base: revision, ...part };
     const { accepted } = await ask<PushRequest, PushAnswer>('push', code, message);
     if (!accepted) return null;
     revision += 1;

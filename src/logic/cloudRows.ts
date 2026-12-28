@@ -2,7 +2,7 @@
 // note that it was deleted. Both use the same id, so in the cloud, as on the
 // device, one always takes the place of the other.
 
-import { MOST_ROWS, type CloudRow } from './cloudMessages';
+import { isDeletion, MOST_ROWS, type CloudRow } from './cloudMessages';
 import { asText } from './merge';
 import { deletionId, EVERYTHING } from './recordIds';
 import type { AllRecords, Deletion, TableName } from './types';
@@ -65,6 +65,19 @@ export function changesToSend(ours: CloudRow[], inCloud: CloudRow[]): Changes {
     put: [...put.filter((row) => row.id !== EVERYTHING), ...put.filter((row) => row.id === EVERYTHING)],
     remove: inCloud.filter((row) => !ourIds.has(row.id)).map((row) => row.id),
   };
+}
+
+/**
+ * The same changes in two steps: first what was deleted, then the rest. For when
+ * the cloud is full: it always accepts deletions, but not mixed with new records.
+ * The mark that everything was replaced stays at the very end, as above.
+ */
+export function deletionsFirst({ put, remove }: Changes): Changes[] {
+  const makesRoom = (row: CloudRow) => isDeletion(row) && row.id !== EVERYTHING;
+  return [
+    { put: put.filter(makesRoom), remove },
+    { put: put.filter((row) => !makesRoom(row)), remove: [] },
+  ];
 }
 
 const LIMITS = { mostRows: MOST_ROWS, mostCharacters: 500_000 };

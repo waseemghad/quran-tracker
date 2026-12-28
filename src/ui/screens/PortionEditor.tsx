@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LONGEST_PORTION_NAME } from '../../config';
 import { createCustomPortion, deleteCustomPortion, updateCustomPortion } from '../../db/actions';
 import type { StoredData } from '../../db/loadAll';
 import type { LocalDate } from '../../logic/dates';
@@ -70,6 +71,7 @@ export function PortionEditor({ portionId, today, data, onClose }: Props) {
             type="text"
             className="wide"
             value={name}
+            maxLength={LONGEST_PORTION_NAME}
             placeholder={parts.length > 0 ? suggestPortionName(selection) : 'For example: Yasin and As-Saffat'}
             onChange={(event) => setName(event.target.value)}
           />

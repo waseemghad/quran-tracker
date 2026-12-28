@@ -6,6 +6,9 @@ export const DEFAULT_SHORT_TERM_DAYS = 14;
 /** Which way the suggested next page moves through the Quran by default. */
 export const DEFAULT_MEMORISING_DIRECTION = 'forwards' as const;
 
+/** The most characters that can be typed as a custom portion's name. Longer names saved before this stay as they are. */
+export const LONGEST_PORTION_NAME = 100;
+
 /** Light or dark colours: follow the device by default. */
 export const DEFAULT_THEME = 'system' as const;
 

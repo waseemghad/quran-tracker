@@ -61,6 +61,8 @@ changes (it wins where they differ); `GUIDE.md` explains the code in plain Engli
   be deleted from the cloud.
 - Each person has one secret, `SYNC_CODE` or `SYNC_CODE_<NAME>`, and its name is the person (`whoseCode` in `server/sync.ts`).
   Every query in the server must name the person, taken from the code and never from the message. Keep the tests that prove it.
+- Each person can store 10 MB (`MOST_BYTES` in `server/sync.ts`). The running total in `stored_sizes` counts only for the
+  revision it names; never add up all rows on every push. Deletions must always get through, also when the storage is full.
 - The sync code is checked before anything else. Never put it in a URL, a message body, a log, a save file, the
   repository or the chat; the user sets the secrets (`SYNC_CODE`) in Cloudflare without showing them. Preview and
   Production each have their own database and code. The service worker must never handle `/api/`.

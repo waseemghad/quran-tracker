@@ -10,6 +10,16 @@ export interface CloudRow {
   content: string;
 }
 
+/** True for the note that a record was deleted. It takes the place of the record, in the same row. */
+export function isDeletion(row: CloudRow): boolean {
+  try {
+    const content: unknown = JSON.parse(row.content);
+    return typeof content === 'object' && content !== null && 'deletedAt' in content;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Every accepted change gives the store the next revision number, and marks
  * the rows it touched with it. So "what is new since revision 12?" is quick to
@@ -45,7 +55,7 @@ export interface PushAnswer {
 }
 
 /** Why the server refused. */
-export type Problem = 'wrong-code' | 'not-set-up' | 'wrong-app' | 'bad-request' | 'server';
+export type Problem = 'wrong-code' | 'not-set-up' | 'wrong-app' | 'storage-full' | 'bad-request' | 'server';
 
 /**
  * The most rows in one message. Cloudflare's free plan allows 10 ms of work for

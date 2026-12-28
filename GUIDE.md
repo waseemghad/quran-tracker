@@ -254,6 +254,15 @@ Every row is stored with its person, and every query asks for one person's rows 
 Each person also has their own store name and revision number, so to the app it looks
 like a database of its own. The app never says who it is: only the code decides.
 
+**The storage limit.** Each person can store 10 MB (`MOST_BYTES` in `server/sync.ts`). Adding
+up all their rows for every push would use up Cloudflare's free plan, so the server keeps
+a running total in the table `stored_sizes` and only looks at the rows a push touches. The
+total notes which revision it belongs to. If that is not the current one, everything is
+added up again once. A push that makes the total smaller is always accepted. So is one that
+only deletes, up to twice the limit, because the note that a record was deleted can be a
+little bigger than the record. When the app hears that the storage is full, it tries once
+more with the deletions first (`deletionsFirst` in `cloudRows.ts`), as they may make room.
+
 **The sync code.** The server compares the code with Cloudflare's secrets before it
 does anything else. The app sends it in a header, never in an address, and keeps it
 in the device-only database, so it can't end up in a save file. The test app and the

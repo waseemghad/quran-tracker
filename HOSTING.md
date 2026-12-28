@@ -118,6 +118,30 @@ DELETE FROM person_records WHERE person = 'SYNC_CODE_AHMED';
 DELETE FROM stores WHERE person = 'SYNC_CODE_AHMED';
 ```
 
+```sql
+DELETE FROM stored_sizes WHERE person = 'SYNC_CODE_AHMED';
+```
+
+### The storage limit
+
+Each person can store up to **10 MB** in the cloud, so nobody can fill the database for
+everyone else. Normal use stays far below that. The limit needs no setting up, and
+people who already sync are counted from their next change.
+
+Someone who reaches it sees "Your cloud storage is full. Everything is still saved on this
+device." Their app keeps working and still receives changes from their other devices, but
+new records stay on the device where they were made. Deleting is always possible, and
+syncing goes on by itself once there is room. Nobody else notices anything.
+
+To see how much each person stores, run this in the database's **Console**:
+
+```sql
+SELECT person, bytes / 1000000.0 AS megabytes FROM stored_sizes;
+```
+
+The limit is `MOST_BYTES` in `server/sync.ts`. The database itself holds 500 MB on the free
+plan, so keep the limit times the number of people well below that.
+
 **Free limits** (checked December 2026): 100,000 requests a day, 100,000 rows written
 and 5 million rows read a day, and 500 MB for each database. Everyone who syncs
 shares these, but one person's records use a tiny part of them. If a limit is ever reached, the app keeps working and syncs later.

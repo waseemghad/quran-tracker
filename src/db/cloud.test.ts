@@ -4,17 +4,20 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Env } from '../../server/cloudflare';
 import { fakeD1 } from '../../server/fakeD1';
-import { pull, push } from '../../server/sync';
+import { MOST_BYTES, pull, push } from '../../server/sync';
 import { MOST_ROWS } from '../logic/cloudMessages';
 import { firstHalf, noRecords } from '../logic/testHelpers';
 import { pagesOf, wholePage, wholePages } from '../logic/parts';
 import { shortTermRevisedOn } from '../logic/shortTerm';
 import type { AllRecords } from '../logic/types';
 import { pagesOfJuz } from '../quran/quran';
-import { addKnownParts, recordMemorised, setBreakDay, setShortTermRevised } from './actions';
+import { addKnownParts, createCustomPortion, deleteCustomPortion, recordMemorised, setBreakDay, setShortTermRevised } from './actions';
 import { clearEverything, readAllRecords, replaceEverything, writeAllRecords } from './allRecords';
+import { backupText, createBackup, parseBackup } from './backup';
 import { looksLikeSyncCode, lookInCloud, SyncError, syncWithCloud } from './cloud';
 import { deviceStore, recallFromDevice, rememberOnDevice } from './device';
+import { loadAll } from './loadAll';
+import { SYNC_WORDS } from '../ui/useCloudSync';
 
 // Made up for these tests; it opens nothing.
 const CODE = 'a-made-up-code-only-for-these-tests';
@@ -205,6 +208,104 @@ describe('two people with a code each', () => {
     expect(await mine.pages()).toEqual([241]);
     expect(await myLaptop.pages()).toEqual([241]);
     expect(await ahmeds.pages()).toEqual([]);
+  });
+});
+
+describe('when the storage in the cloud is full', () => {
+  const YASIN = { juzs: [], surahs: [36], parts: [] };
+  const full = { reason: 'storage-full' };
+  const cloud = () => (env.DB as ReturnType<typeof fakeD1>).sqlite;
+  /** Pretends this much is stored, which is quicker than storing it. */
+  const pretendStored = (bytes: number) => cloud().prepare("UPDATE stored_sizes SET bytes = ? WHERE person = 'SYNC_CODE'").run(bytes);
+
+  it('says so, and keeps everything on this device', async () => {
+    const phone = new Device();
+    await phone.use(() => recordMemorised(DAY, [wholePage(241)]));
+    await phone.sync();
+    pretendStored(MOST_BYTES);
+    await phone.use(() => recordMemorised(DAY, [wholePage(242)]));
+    await expect(phone.sync()).rejects.toMatchObject(full);
+    expect(await phone.pages()).toEqual([241, 242]);
+    expect(SYNC_WORDS['storage-full']).toBe('Your cloud storage is full. Everything is still saved on this device.');
+  });
+
+  it('still brings in what the other device recorded, and only once', async () => {
+    const [phone, laptop] = [new Device(), new Device()];
+    await laptop.use(() => recordMemorised(DAY, [wholePage(300)]));
+    await laptop.sync();
+    pretendStored(MOST_BYTES);
+    await phone.use(() => recordMemorised(DAY, [wholePage(241)]));
+    await expect(phone.sync()).rejects.toMatchObject(full);
+    expect(await phone.pages()).toEqual([241, 300]);
+    expect((await phone.use(() => recallFromDevice('cloudCopy')))!.revision).toBe(1);
+  });
+
+  it('sends a deletion even when something new is waiting too, and the rest once there is room', async () => {
+    const [phone, laptop] = [new Device(), new Device()];
+    const id = await phone.use(() => createCustomPortion('x'.repeat(5000), YASIN));
+    await phone.sync();
+    await laptop.sync();
+    pretendStored(MOST_BYTES);
+
+    await phone.use(() => createCustomPortion('y'.repeat(6000), YASIN));
+    await expect(phone.sync()).rejects.toMatchObject(full);
+    await phone.use(() => deleteCustomPortion(id));
+    await expect(phone.sync()).rejects.toMatchObject(full); // still too much, but the deletion got through
+    await laptop.sync();
+    expect((await laptop.use(readAllRecords)).customPortions).toEqual([]);
+
+    pretendStored(MOST_BYTES - 7000);
+    await phone.sync();
+    await laptop.sync();
+    expect((await laptop.use(readAllRecords)).customPortions).toHaveLength(1);
+  });
+
+  it('can be solved by replacing everything with less, even when that takes several messages', async () => {
+    const [phone, laptop] = [new Device(), new Device()];
+    const fewerPages = Array.from({ length: MOST_ROWS + 50 }, (_, index) => index + 1);
+    await phone.use(() => createCustomPortion('x'.repeat(190_000), YASIN));
+    await phone.sync();
+    await laptop.sync();
+    pretendStored(MOST_BYTES);
+    const less = await new Device().use(async () => {
+      await addKnownParts(wholePages(fewerPages));
+      return readAllRecords();
+    });
+    await phone.use(() => replaceEverything(less));
+    await phone.sync();
+    await laptop.sync();
+    expect(await laptop.pages()).toEqual(fewerPages);
+    expect((await laptop.use(readAllRecords)).customPortions).toEqual([]);
+  });
+
+  it('does not stop anyone else from syncing', async () => {
+    const ahmedsCode = 'another-made-up-code-only-for-tests';
+    env.SYNC_CODE_AHMED = ahmedsCode;
+    const [mine, ahmeds, ahmedsLaptop] = [new Device(), new Device(), new Device()];
+    await mine.use(() => recordMemorised(DAY, [wholePage(241)]));
+    await mine.sync();
+    pretendStored(MOST_BYTES);
+    await mine.use(() => recordMemorised(DAY, [wholePage(242)]));
+    await expect(mine.sync()).rejects.toMatchObject(full);
+
+    await ahmeds.use(() => recordMemorised(DAY, [wholePage(300)]));
+    await ahmeds.sync(ahmedsCode);
+    await ahmedsLaptop.sync(ahmedsCode);
+    expect(await ahmedsLaptop.pages()).toEqual([300]);
+  });
+});
+
+describe('a portion name longer than can be typed now', () => {
+  it('still loads, syncs and is saved to a file as it is', async () => {
+    const name = 'A long name '.repeat(30);
+    const [phone, laptop] = [new Device(), new Device()];
+    await phone.use(() => createCustomPortion(name, { juzs: [], surahs: [36], parts: [] }));
+    await phone.sync();
+    await laptop.sync();
+    const nameOn = async () => (await loadAll()).facts.customPortions[0].name;
+    expect(await laptop.use(nameOn)).toBe(name);
+    const file = parseBackup(backupText(await phone.use(createBackup)));
+    expect(file.data.customPortions[0].name).toBe(name);
   });
 });
 

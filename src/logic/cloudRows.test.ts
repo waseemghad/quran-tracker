@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CloudRow } from './cloudMessages';
-import { changesToSend, inSmallMessages, recordsOf, rowsOf, UnreadableRows } from './cloudRows';
+import { changesToSend, deletionsFirst, inSmallMessages, recordsOf, rowsOf, UnreadableRows } from './cloudRows';
 import { hasSameRecords, mergeRecords, replaceRecords } from './merge';
 import { wholePage } from './parts';
 import { EVERYTHING } from './recordIds';
@@ -56,5 +56,14 @@ describe('what to send', () => {
     expect(byNumber.map(({ put, remove }) => [put.map((row) => row.id).join(''), remove.join('')])).toEqual([['abc', ''], ['de', 'f'], ['', 'g']]);
     expect(inSmallMessages({ put: rows, remove: [] }, { mostRows: 100, mostCharacters: 25 }).map(({ put }) => put.length)).toEqual([2, 2, 1]);
     expect(inSmallMessages({ put: [], remove: [] })).toEqual([]);
+  });
+
+  it('can start with what makes room, still with the replacement mark last', () => {
+    const [memorisation, setting, deletion] = rowsOf(some);
+    const [mark] = rowsOf(replaceRecords(noRecords(), noRecords(), time));
+    expect(deletionsFirst({ put: [memorisation, deletion, setting, mark], remove: ['old'] })).toEqual([
+      { put: [deletion], remove: ['old'] },
+      { put: [memorisation, setting, mark], remove: [] },
+    ]);
   });
 });

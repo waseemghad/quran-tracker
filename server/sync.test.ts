@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { MOST_ROWS, type CloudRow, type PullAnswer, type PushRequest } from '../src/logic/cloudMessages';
 import type { Env } from './cloudflare';
 import { fakeD1 } from './fakeD1';
-import { pull, push } from './sync';
+import { MOST_BYTES, pull, push } from './sync';
 
 // Made up for these tests; they open nothing.
 const CODE = 'a-made-up-code-only-for-these-tests';
@@ -239,5 +239,130 @@ describe('several people sharing one database', () => {
       INSERT INTO store VALUES (1, 'old-name', '${APP}', 7);`);
     expect(await pullAll()).toMatchObject({ revision: 0, rows: [] });
     expect(await send({ put: [row('a')] })).toBe(true);
+  });
+});
+
+describe('the storage limit', () => {
+  const OTHER = { name: 'SYNC_CODE_AHMED', code: AHMEDS_CODE };
+  beforeEach(() => {
+    env.SYNC_CODE_AHMED = OTHER.code;
+  });
+
+  /** Rows that take up exactly this many bytes together, ids included. */
+  function rowsOfSize(bytes: number, name = 'big'): CloudRow[] {
+    const most = 200_000;
+    return Array.from({ length: Math.ceil(bytes / most) }, (_, index) => {
+      const id = `${name}-${String(index).padStart(3, '0')}`;
+      return row(id, 'x'.repeat(Math.min(most, bytes - index * most) - id.length));
+    });
+  }
+  const note = (id: string) => row(id, JSON.stringify({ id, deletedAt: '2026-03-01T08:00:00.000Z' }));
+  const fill = (code = CODE) => send({ put: rowsOfSize(MOST_BYTES) }, code);
+
+  async function answerTo(changes: Partial<PushRequest>, code = CODE) {
+    const { store, revision } = await pullAll(everything.after, code);
+    const response = await push(ask({ app: APP, store, base: revision, put: [], remove: [], ...changes }, code), env);
+    return { status: response.status, body: await response.json() };
+  }
+  const FULL = { status: 507, body: { problem: 'storage-full' } };
+  const ACCEPTED = { status: 200, body: { accepted: true } };
+
+  /** What is really stored, to compare with the total the server keeps. */
+  const reallyStored = (person = 'SYNC_CODE') =>
+    db.sqlite.prepare('SELECT SUM(length(CAST(id AS BLOB)) + length(CAST(content AS BLOB))) AS bytes FROM person_records WHERE person = ?').get(person)!.bytes;
+  const keptTotal = (person = 'SYNC_CODE') => db.sqlite.prepare('SELECT bytes FROM stored_sizes WHERE person = ?').get(person)!.bytes;
+
+  it('is 10 MB, and lets someone use all of it but not a byte more', async () => {
+    expect(MOST_BYTES).toBe(10_000_000);
+    expect(await fill()).toBe(true);
+    const before = await pullAll({ revision: 1, id: 'big-049' });
+    expect(await answerTo({ put: [row('a', '')] })).toEqual(FULL);
+    expect(await pullAll({ revision: 1, id: 'big-049' })).toEqual(before);
+    expect(reallyStored()).toBe(MOST_BYTES);
+  });
+
+  it('counts bytes, not characters', async () => {
+    await send({ put: rowsOfSize(MOST_BYTES - 10) });
+    expect(await answerTo({ put: [row('a', 'سسسسس')] })).toEqual(FULL); // 1 + 5 × 2 bytes
+    expect(await answerTo({ put: [row('a', 'سسسس')] })).toEqual(ACCEPTED);
+  });
+
+  it('refuses a change that makes a record bigger, and allows one that makes it smaller', async () => {
+    await fill();
+    const [{ id, content }] = rowsOfSize(200_000);
+    expect(await answerTo({ put: [row('a'), row(id, `${content.slice(1)}`)] })).toEqual(FULL);
+    expect(await answerTo({ put: [row(id, content.slice(1))] })).toEqual(ACCEPTED);
+    expect(await answerTo({ put: [row(id, content)] })).toEqual(ACCEPTED);
+  });
+
+  it('always allows removing, which makes room again', async () => {
+    await fill();
+    expect(await answerTo({ remove: ['big-000'] })).toEqual(ACCEPTED);
+    expect(await answerTo({ put: [row('a')] })).toEqual(ACCEPTED);
+  });
+
+  it('allows shrinking while still over the limit', async () => {
+    await fill();
+    db.sqlite.prepare("INSERT INTO person_records VALUES ('SYNC_CODE', 'extra', ?, 1)").run('x'.repeat(500_000));
+    db.sqlite.exec('DELETE FROM stored_sizes');
+    expect(await answerTo({ remove: ['big-000'] })).toEqual(ACCEPTED);
+    expect(reallyStored()).toBeGreaterThan(MOST_BYTES);
+    expect(await answerTo({ put: [row('a')] })).toEqual(FULL);
+  });
+
+  it('allows the note that something was deleted, even where it is bigger than the record', async () => {
+    await send({ put: [row('small', '{}'), ...rowsOfSize(MOST_BYTES - 7)] });
+    expect(await answerTo({ put: [note('small')] })).toEqual(ACCEPTED);
+    expect(reallyStored()).toBeGreaterThan(MOST_BYTES);
+    expect(await answerTo({ put: [note('big-000'), row('a')] })).toEqual(ACCEPTED); // smaller in all
+  });
+
+  it('does not let deletion notes be used to store without end', async () => {
+    await fill();
+    const fake = (name: string) =>
+      rowsOfSize(MOST_BYTES, name).map(({ id, content }) => row(id, JSON.stringify({ deletedAt: content.slice(40) })));
+    expect(await answerTo({ put: fake('one') })).toEqual(ACCEPTED);
+    expect(await answerTo({ put: fake('two') })).toEqual(FULL);
+  });
+
+  it('keeps a right total through every kind of change', async () => {
+    await send({ put: [row('a'), row('b', 'قرآن'), row('c')] });
+    await send({ put: [row('a', 'first'), row('a', 'the last one counts'), row('d')], remove: ['b', 'b', 'd', 'never-there'] });
+    expect(keptTotal()).toBe(reallyStored());
+    await send({ base: 0, put: [row('late')] });
+    expect(keptTotal()).toBe(reallyStored());
+  });
+
+  it('adds up what was stored before there was a limit, once', async () => {
+    await fill();
+    db.sqlite.exec('DROP TABLE stored_sizes');
+    expect(await answerTo({ put: [row('a')] })).toEqual(FULL);
+    await send({ remove: ['big-000'] });
+    expect(keptTotal()).toBe(reallyStored());
+  });
+
+  it('adds up again if an older version of the server saved something in between', async () => {
+    await send({ put: [row('a')] });
+    db.sqlite.prepare("INSERT INTO person_records VALUES ('SYNC_CODE', 'older', ?, 2)").run('x'.repeat(1000));
+    db.sqlite.exec('UPDATE stores SET revision = 2');
+    await send({ put: [row('b')] });
+    expect(keptTotal()).toBe(reallyStored());
+  });
+
+  it('asks a device that is behind to look again, rather than calling the storage full', async () => {
+    await fill();
+    expect(await answerTo({ base: 0, put: [row('a')] })).toEqual({ status: 200, body: { accepted: false } });
+  });
+
+  it('affects nobody else when one person reaches it', async () => {
+    await send({ put: [row('mine')] }, OTHER.code);
+    await fill();
+    expect(await answerTo({ put: [row('a')] })).toEqual(FULL);
+    expect(await answerTo({ put: [row('a')] }, OTHER.code)).toEqual(ACCEPTED);
+    expect((await pullAll(everything.after, OTHER.code)).rows.map(({ id }) => id)).toEqual(['mine', 'a']);
+    expect(keptTotal(OTHER.name)).toBe(reallyStored(OTHER.name));
+    // And the other person has a full 10 MB of their own.
+    expect(await answerTo({ put: rowsOfSize(MOST_BYTES - Number(reallyStored(OTHER.name))) }, OTHER.code)).toEqual(ACCEPTED);
+    expect(await answerTo({ put: [row('b')] }, OTHER.code)).toEqual(FULL);
   });
 });

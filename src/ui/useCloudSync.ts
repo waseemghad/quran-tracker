@@ -17,6 +17,7 @@ export const SYNC_WORDS: Record<SyncState, string> = {
   'wrong-code': 'Not syncing: the sync code was not accepted. Stop syncing in Settings, then connect again.',
   'not-set-up': 'Not syncing: the cloud is not set up at this address yet.',
   'wrong-app': 'Not syncing: the test app and the real app cannot share one cloud database.',
+  'storage-full': 'Your cloud storage is full. Everything is still saved on this device.',
   unreadable: 'Not syncing: the cloud holds something this version of the app cannot read. Reopen the app to update it.',
 };
 
