@@ -48,6 +48,14 @@ The app works fully without syncing. If you would like the same progress on more
 - Your records are kept apart from everyone else's, but as the host I can see what is stored in the database.
 - Without a code, you can still move your progress yourself: press **Save locally** on one device, then choose **Load a save file** in Settings on the other.
 
+### Using it on a Mac
+
+The first time you press **Save locally**, you choose a folder, and after that your progress saves straight to that folder every time you press save, however for this feature you would have to use Chrome or Edge; Safari doesn't let websites save to a folder automatically, so you would have to save the file yourself each time.
+
+Note that this is only for not having to choose the right folder everytime when **saving locally** - if you have a **cloud syncing code**, it will be saved online anyway through an internet connection.
+
+You can also install it as an app: open it in Chrome or Edge and click the install icon in the address bar, or on Safari click Share > Add to dock (or Add to home screen).
+
 ## Running it yourself
 
 `HOSTING.md` explains how to put up your own copy, including syncing.

@@ -13,3 +13,5 @@
 Your records could suggest your religion, so I only set up syncing once you've agreed to this note. You can change your mind at any time.
 
 **To get a copy of your records or have them deleted from the database,** email **w.h.ghadari@hotmail.com**. Deleted records can stay in Cloudflare's backups for about a week.
+
+**Visitor numbers:** I use Cloudflare Web Analytics to see roughly how many visits the app gets, from which countries and on what types of device. It doesn't use cookies, and it never includes your Quran progress.
